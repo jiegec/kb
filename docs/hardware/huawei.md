@@ -294,7 +294,7 @@
 
 #### 麒麟 9010S
 
-- 搭载于：Pura 80、Pura 80 Pro、Pura 80 Pro+、Pura 80 Ultra、Pura 90、nova 15 Pro、nova 15 Ultra、nova 16、nova 16 Pro、nova 16 Ultra
+- 搭载于：Pura 80、Pura 90、nova 15 Pro、nova 15 Ultra、nova 16、nova 16 Pro、nova 16 Ultra
 - 1x 大核（0xd05，2.50 GHz），3x 中核（0xd46，2.05 GHz），4x 小核（0xd23，1.50 GHz，无 SMT）
 - 8 核 12 线程
 - Maleoon 920C, 2CU
@@ -307,7 +307,7 @@
 
 #### 麒麟 9020
 
-- 搭载于：Mate 70、Mate 70 Pro、Mate 70 Pro+、Mate 70 RS 非凡大师、Mate 80、Mate 90 Air、Mate X6、Mate X6 典藏版、Mate XTs 非凡大师、Pura X、Pura X 典藏版
+- 搭载于：Mate 70、Mate 70 Pro、Mate 70 Pro+、Mate 70 RS 非凡大师、Mate 80、Mate 90 Air、Mate X6、Mate X6 典藏版、Mate XTs 非凡大师、Pura 80 Pro、Pura 80 Pro+、Pura 80 Ultra、Pura X、Pura X 典藏版
 - 1x 大核（0xd05，带 SMT, 2.50 GHz），3x 中核（0xd46，带 SMT, 2.15 GHz），4x 小核（0xd23，无 SMT, 1.60 GHz）
 - 大核中核有超线程，共 8 核 12 线程
 - Maleoon 920, 4CU, 1024 ALU
@@ -321,6 +321,7 @@
 - [华为 Mate70 Pro+ 性能分析：麒麟 9020 来啦！](https://www.bilibili.com/video/BV1j6iYYHEYG)
 - [HUAWEI PLA-AL10](https://browser.geekbench.com/v6/cpu/9233574)
 - [nova 14 ultra 的 cpu 信息](https://www.coolapk.com/feed/64975023)
+- [Pura 80 系列手机芯片相关问题汇总（官方支持页）](https://consumer.huawei.com/cn/support/content/zh-cn16061257/)
 
 Pura X 版本：丝印 Hi36C0 GFCV111
 
@@ -772,9 +773,9 @@ Hi36 系列：
 | 2025.05 | nova 14 Pro                             | MIA-AL00                     | 麒麟 8020       | [华为商城](https://www.vmall.com/product/10086182296668.html)                                                                                         |
 | 2025.05 | nova 14 Ultra                           | MRT-AL10                     | 麒麟 8020       | [华为商城](https://www.vmall.com/product/10086980597404.html)                                                                                         |
 | 2025.06 | Pocket 2 优享版                            | LEM-AL50                     | 麒麟 9010E      | [华为商城](https://www.vmall.com/product/10086475962232.html)                                                                                         |
-| 2025.06 | Pura 80 Pro                             | LMR-AL00                     | 麒麟 9010S      | [华为商城](https://www.vmall.com/product/10086316355082.html)                                                                                         |
-| 2025.06 | Pura 80 Pro+                            | LMR-AL10                     | 麒麟 9010S      | [华为商城](https://www.vmall.com/product/10086153236238.html)                                                                                         |
-| 2025.06 | Pura 80 Ultra                           | LMU-AL10                     | 麒麟 9010S      | [华为商城](https://www.vmall.com/product/10086839537149.html)                                                                                         |
+| 2025.06 | Pura 80 Pro                             | LMR-AL00                     | 麒麟 9020       | [华为商城](https://www.vmall.com/product/10086316355082.html)                                                                                         |
+| 2025.06 | Pura 80 Pro+                            | LMR-AL10                     | 麒麟 9020       | [华为商城](https://www.vmall.com/product/10086153236238.html)                                                                                         |
+| 2025.06 | Pura 80 Ultra                           | LMU-AL10                     | 麒麟 9020       | [华为商城](https://www.vmall.com/product/10086839537149.html)                                                                                         |
 | 2025.07 | MatePad Pro 12.2（2025）                  | MRDI-W00                     | 麒麟 T92A       | [华为支持页](https://consumer.huawei.com/cn/support/tablets/matepad-pro-12-2/)                                                                         |
 | 2025.07 | MatePad Pro 12.2（2025）柔光版               | MRDI-W10                     | 麒麟 T92A       | [华为支持页](https://consumer.huawei.com/cn/support/tablets/matepad-pro-12-2/)                                                                         |
 | 2025.07 | MatePad Pro 12.2（2025）流金典藏版             | MRDI-W20                     | 麒麟 T92A       | [华为支持页](https://consumer.huawei.com/cn/support/tablets/matepad-pro-12-2/)                                                                         |
