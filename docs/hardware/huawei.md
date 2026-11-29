@@ -1241,7 +1241,11 @@ part id:
 - 双宽扩高全长 PCIe 卡, 295mm x 39.04mm x 137mm
 - 950PR
 - 84GB, 1.4TB/s ECC 内存
-- PCIe 5.0 x16
+- PCIe 5.0 x16，双向 128GBps, 19e5:d806
+- UB:
+    - 4 卡全互连：3 * x4 UB端口/卡，双向 318GB/s
+    - 2 卡互连：4 * x4 UB端口/卡，双向 424GB/s
+    - 单 lane 106.25GB/s
 - 600W
 - 1650 MHz
 - 算力：
@@ -1253,7 +1257,30 @@ part id:
     - INT8: 756.9TOPS + 47.3TOPS (Vector, 56 * 256 * 2 * 1650)
     - MXFP4: 1513.9TFLOPS + 47.3TFLOPS (Vector, 56 * 256 * 2 * 1650)
 
-
 来源：
 
 - [Atlas 150 加速卡](https://e.huawei.com/cn/documents/solutions/computing/7b4e0c7982f7477787c7b35debca9a25)
+
+### Atlas 350
+
+- 双宽扩高全长 PCIe 卡, 295mm x 39.04mm x 137mm
+- 950PR
+- 112GB, 1.4TB/s ECC 内存
+- PCIe 5.0 x16，双向 128GBps
+- 600W
+- 1650 MHz
+- UB:
+    - 4 卡全互连：3 * x4 UB端口/卡，双向 318GB/s
+    - 2 卡互连：4 * x4 UB端口/卡，双向 424GB/s
+- 算力：
+    - 28 Cube Core, 56 Vector Core (128 FP32, 256 FP16)
+    - TF32: 189.2TFLOPS + 23.7TFLOPS (Vector, 56 * 128 * 2 * 1650)
+    - FP32: 23.7TFLOPS (Vector, 56 * 128 * 2 * 1650)
+    - FP16/BF16: 378.5TFLOPS (Cube, 28 * 16 * 16 * 16 * 2 * 1650) + 47.3TFLOPS (Vector, 56 * 256 * 2 * 1650)
+    - FP8/HiF8/MXFP8: 756.9TFLOPS + 47.3TFLOPS (Vector, 56 * 256 * 2 * 1650)
+    - INT8: 756.9TOPS + 47.3TOPS (Vector, 56 * 256 * 2 * 1650)
+    - MXFP4: 1513.9TFLOPS + 47.3TFLOPS (Vector, 56 * 256 * 2 * 1650)
+
+来源：
+
+- [Atlas 350 加速卡](https://www.hiascend.com/hardware/accelerator-card)

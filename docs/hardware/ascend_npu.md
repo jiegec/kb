@@ -24,6 +24,8 @@ NPU 架构版本 3510(950) 的架构图，来自 cann/asc-devkit：
 | Kirin X90       | 3003 | L300 |
 | Kirin 9030      | 3113 | L311 |
 
+[昇腾产品形态说明](https://www.hiascend.com/document/detail/zh/Glossary/productform/hardwaredesc_0001.html)
+
 ## CANN 安装
 
 <https://www.hiascend.com/cann/download>
