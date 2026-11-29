@@ -1236,6 +1236,23 @@ part id:
 
 ## Atlas
 
+### Atlas 300I A2
+
+- 双宽全高全长 PCIe 卡, 266.7mm x 39.04mm x 111.15mm
+- 910B
+- 两种内存配置：
+    - 32GB HBM, 0.8TB/s ECC
+    - 64GB HBM, 1.6TB/s ECC
+- PCIe 5.0, 19e5:d802
+- 300W
+- 算力：
+    - INT8: 560 TOPS
+    - FP16: 280 TFLOPS
+
+来源：
+
+- [Atlas 300I A2 推理卡](https://www.hiascend.com/hardware/accelerator-card?tag=300I-A2)
+
 ### Atlas 150
 
 - 双宽扩高全长 PCIe 卡, 295mm x 39.04mm x 137mm
