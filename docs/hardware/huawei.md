@@ -1260,6 +1260,7 @@ part id:
 来源：
 
 - [Atlas 150 加速卡](https://e.huawei.com/cn/documents/solutions/computing/7b4e0c7982f7477787c7b35debca9a25)
+- [Atlas 150 加速卡](https://www.hiascend.com/hardware/accelerator-card?tag=150)
 
 ### Atlas 350
 
@@ -1283,4 +1284,4 @@ part id:
 
 来源：
 
-- [Atlas 350 加速卡](https://www.hiascend.com/hardware/accelerator-card)
+- [Atlas 350 加速卡](https://www.hiascend.com/hardware/accelerator-card?tag=350)
