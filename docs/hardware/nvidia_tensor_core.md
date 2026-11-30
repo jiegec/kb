@@ -200,15 +200,17 @@ yy.yyyyyy * exp(2, 30)
 
 所以，Tensor Core 快是快，但代价就是精度。
 
-See Also: ARM 的论文 [Fused FP8 4-Way Dot Product With Scaling and FP32 Accumulation](https://ieeexplore.ieee.org/document/10579354/) ([Mirror](https://www.ac.uma.es/arith2024/papers/Fused%20FP8%204-Way%20Dot%20Product%20with%20Scaling%20and%20FP32%20Accumulation.pdf))
 
 另一方面，以 ARM SME 为代表的，则是另一种计算模式：按照 SVE 的向量宽度，比如 512 位，变成一个 512x512 位的矩阵寄存器，C 和 D 矩阵都在这个寄存器上。计算模式：
 
 - FP64：FMOPA 计算的是 8x8x1 的矩阵乘，用 8x1 的矩阵乘以 1x8，累加到 8x8 的 FP64 矩阵，这里 8x1 的矩阵是 A 的一列，1x8 是 B 的一行，8x1 矩阵正好可以放到一个 512 位的 SVE 寄存器里
 - FP32: FMOPA 计算的是 16x16x1 的矩阵乘，累加到 16x16 的 FP32，16x1 FP32 矩阵正好可以放到一个 512 位的 SVE 寄存器里
 - FP16->FP32: FMOPA 计算的是 16x16x2 的矩阵乘，累加到 16x16 的 FP32，16x2 FP16 矩阵正好可以放到一个 512 位的 SVE 寄存器里
+- FP16->FP16: FMOPA 计算的是 32x32x1 的矩阵乘，累加到 32x32 的 FP16，32x1 FP16 矩阵正好可以放到一个 512 位的 SVE 寄存器里
 - BF16->BF16: BFMOPA 计算的是 32x32x1 的矩阵乘，累加到 32x32 的 BF16，32x1 的 BF16 矩阵正好可以放到一个 512 位的 SVE 寄存器里
 - BF16->FP32: BFMOPA 计算的是 16x16x2 的矩阵乘，累加到 16x16 的 FP32，16x2 的 BF16 矩阵正好可以放到一个 512 位的 SVE 寄存器里
+- FP8->FP32: FMOPA 计算的是 16x16x4 的矩阵乘（还自带一个 FPMR scale），累加到 16x16 的 FP32，16x4 FP8 矩阵正好可以放到一个 512 位的 SVE 寄存器里
+- FP8->FP16: FMOPA 计算的是 32x32x2 的矩阵乘（还自带一个 FPMR scale），累加到 32x32 的 FP16，32x2 FP8 矩阵正好可以放到一个 512 位的 SVE 寄存器里
 - INT16->INT32: SMOPA 计算的是 16x16x2 的矩阵乘，累加到 16x16 的 INT32，16x2 INT16 矩阵正好可以放到一个 512 位的 SVE 寄存器里
 - INT8->INT32: SMOPA 计算的是 16x16x4 的矩阵乘，累加到 16x16 的 INT32，16x4 INT8 矩阵正好可以放到一个 512 位的 SVE 寄存器里
 
@@ -229,3 +231,5 @@ BF16->FP32 BFMOPA 则给了两种不同的计算过程，根据 fpcr 寄存器�
 </figure>
 
 EBF=0 的时候，两个乘法各自舍入到 BF16、它们的和再舍入到 BF16、最后与累加器相加又舍入一次；EBF=1 的时候，两个乘积的和只舍入一次到 FP32，再与累加器做一次 FP32 舍入。
+
+ARM 的论文 [Fused FP8 4-Way Dot Product With Scaling and FP32 Accumulation](https://ieeexplore.ieee.org/document/10579354/) ([Mirror](https://www.ac.uma.es/arith2024/papers/Fused%20FP8%204-Way%20Dot%20Product%20with%20Scaling%20and%20FP32%20Accumulation.pdf)) 讲的就是 FP8->FP32 的 FMOPA 实现，即四路 FP8 dot product，和 FP32 累加完之后，最后再 round，中间没有 round。
