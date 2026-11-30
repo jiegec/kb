@@ -184,18 +184,18 @@ guard、round 和 sticky 的目的：区分移出去的部分是小于二分之�
 
 而 IEEE-754 的 FMA：计算 `a*b+c`，为一个整体，把 `a*b` 的中间结果和 c 求和，最后再转回浮点。相比一次乘法和一次加法，它减少了一次 rounding。
 
-NVIDIA 和 AMD 的 FP32/FP64 的矩阵乘一般都是多次 FMA，是个串行的计算过程。但是这样会影响性能和面积。所以从上面的分析也可以看到，NVIDIA 的低精度矩阵乘，是直接做一个 fused dot product：四路同时乘法，把中间结果对齐，截断后，和 FP32 做累加，最后再转回 FP32。这个过程是损失了精度的：四路同时乘法以后，这四路结果的 exp 差距可能是比较大的：以 FP8 为例，如果要同时支持 E5M2 和 E4M3，那就内部模拟一个 E5M3 出来，此时 exp 的范围就是 E5M2 的 -14 到 16，考虑极端情况，如果有一路的两个输入的 exp 都是 -14，那么这一路的乘法结果就是 `x.xxxxxx * exp(2, -28)`，然后另一路的两个输入的 exp 都是 16，这一路的乘法结果是 `y.yyyyyy * exp(2, 32)`，为了对齐它们，就需要都对齐到 `exp(2, -34)` 的整倍数上：
+NVIDIA 和 AMD 的 FP32/FP64 的矩阵乘一般都是多次 FMA，是个串行的计算过程。但是这样会影响性能和面积。所以从上面的分析也可以看到，NVIDIA 的低精度矩阵乘，是直接做一个 fused dot product：四路同时乘法，把中间结果对齐，截断后，和 FP32 做累加，最后再转回 FP32。这个过程是损失了精度的：四路同时乘法以后，这四路结果的 exp 差距可能是比较大的：以 FP8 为例，如果要同时支持 E5M2 和 E4M3，那就内部模拟一个 E5M3 出来，此时 exp 的范围就是 E5M2 的 -14 到 15，考虑极端情况，如果有一路的两个输入的 exp 都是 -14，比如 `a.aaa * exp(2, -14)` 和 `b.bbb * exp(2, -14)`，那么这一路的乘法结果就是 `xx.xxxxxx * exp(2, -28)`，然后另一路的两个输入的 exp 都是 15，比如 `c.ccc * exp(2, 15)` 和 `d.ddd * exp(2, 15)`，这一路的乘法结果是 `yy.yyyyyy * exp(2, 30)`，为了对齐它们，就需要都对齐到 `exp(2, -34)` 的整倍数上：
 
 ```
-x.xxxxxx * exp(2, -28)
-= xxxxxxx * exp(2, -34)
+xx.xxxxxx * exp(2, -28)
+= xxxxxxxx * exp(2, -34)
 
-y.yyyyyy * exp(2, 32)
-= yyyyyyy * exp(2, 60) * exp(2, -34)
+yy.yyyyyy * exp(2, 30)
+= yyyyyyyy * exp(2, 58) * exp(2, -34)
 ```
 
-对齐后，就变成了两个 68 位（67 位+1 位符号位）整数的求和。而 NVIDIA 在这里，根据不同格式和架构，只保留了十几到二十几位的精度。而且，它还把 FP32 也放进来一起对齐和求和，导致 FP32 自己的精度可能也保持不了了。
+对齐后，就变成了两个 67 位（66 位+1 位符号位）整数的求和。而 NVIDIA 在这里，根据不同格式和架构，只保留了十几到二十几位的精度。而且，它还把 FP32 也放进来一起对齐和求和，导致 FP32 自己的精度可能也保持不了了。
 
 所以，Tensor Core 快是快，但代价就是精度。
 
-See Also: [Fused FP8 4-Way Dot Product With Scaling and FP32 Accumulation](https://ieeexplore.ieee.org/document/10579354/) ([Mirror](https://www.ac.uma.es/arith2024/papers/Fused%20FP8%204-Way%20Dot%20Product%20with%20Scaling%20and%20FP32%20Accumulation.pdf))
+See Also: ARM 的论文 [Fused FP8 4-Way Dot Product With Scaling and FP32 Accumulation](https://ieeexplore.ieee.org/document/10579354/) ([Mirror](https://www.ac.uma.es/arith2024/papers/Fused%20FP8%204-Way%20Dot%20Product%20with%20Scaling%20and%20FP32%20Accumulation.pdf))
