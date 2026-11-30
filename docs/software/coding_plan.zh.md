@@ -175,9 +175,9 @@
 - [阶越星辰 Step Plan](https://platform.stepfun.com/docs/zh/step-plan/overview) | [套餐与计费](https://platform.stepfun.com/docs/zh/step-plan/pricing)
     - Plus 99 RMB 每月（1600M Credit）、Pro 199（8000M）、Max 399（20000M）；季付 269 / 539 / 1129、年付 936 / 1860 / 4266 RMB（季付与年付一次性支付，Credit 仍按月分 3 次与 12 次发放）
     - 档位调整（2026-11-20）：Mini 档（49 RMB / 400M Credit）已停止新购；Max 档由 699 RMB / 40000M Credit 调整为 399 RMB / 20000M Credit；2026-11-20 前已订阅 Mini 或旧 Max 档的用户，原套餐的额度与价格在订阅期内保持不变
-    - 分时段扣减：调用 step-5-preview 时，高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，其余时间为低谷时段按常规扣减；部分历史订阅不受该规则约束
+    - 分时段扣减：调用 step-5 或 step-5-preview 时，高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，其余时间为低谷时段按常规扣减；部分历史订阅不受该规则约束
     - 加油包（仅向已订阅用户开放，有效期 30 天、与套餐有效期分别计算）：小油包 49 RMB / 400M Credit、大油包 99 RMB / 1600M Credit；套餐 Credit 与加油包 Credit 同时存在时优先扣减先到期的额度
-    - 支持模型（国内版 9 款）：step-5-preview（新一代旗舰基模）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr、step-router-v1（在 deepseek-v4-pro 和 step-3.5-flash 之间智能路由）；国际版 Step Plan 支持 6 款，为 step-5-preview、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr，不含 stepaudio-2.5-realtime、stepaudio-2.5-chat 与 step-router-v1
+    - 支持模型（国内版 10 款）：step-5（面向 Agentic Work 的最新旗舰模型）、step-5-preview（面向真实任务的新一代旗舰基模）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr、step-router-v1（在 deepseek-v4-pro 和 step-3.5-flash 之间智能路由）；国际版 Step Plan 支持 7 款，为 step-5、step-5-preview、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr，不含 stepaudio-2.5-realtime、stepaudio-2.5-chat 与 step-router-v1
 - [小米 MiMo Token Plan 个人版](https://platform.xiaomimimo.com/#/docs/tokenplan/subscription)
     - Lite（39 RMB 或 6 USD 每月）：41 亿 Credits 每月；Standard（99 RMB 或 16 USD）：110 亿；Pro（329 RMB 或 50 USD）：380 亿；Max（659 RMB 或 100 USD）：820 亿
     - 支持模型（6 款，Pro 与 Max 另支持 mimo-v2.6-pro-ultraspeed）：MiMo-V2.6-Pro、MiMo-V2.6-Flash、MiMo-V2.5-ASR、MiMo-V2.5-TTS-VoiceClone、MiMo-V2.5-TTS-VoiceDesign、MiMo-V2.5-TTS
@@ -294,6 +294,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/01：阶越星辰 Step Plan 支持模型新增 **Step 5**（面向 Agentic Work 的最新旗舰模型，与 Step 5 Preview 并存）：国内版由 9 款增至 **10 款**、国际版由 6 款增至 **7 款**；分时段扣减现同时适用于 Step 5 与 Step 5 Preview——高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍。三档价格（Plus 99 / Pro 199 / Max 399 RMB 每月，1,600M / 8,000M / 20,000M Credit）、季付（269 / 539 / 1,129）与年付（936 / 1,860 / 4,266 RMB）、加油包、额度扣减顺序与扣减倍数均未变
 
 - 2026/11/30：阿里云百炼部署的 **kimi-k3.1-pro** 支持显式缓存，缓存有效期可选 5 分钟或 1 小时：创建缓存 5 分钟按标准输入单价的 **100%** 计费、1 小时按 **200%** 计费（均不同于通用的 125%），命中缓存仍按标准输入单价的 **10%** 计费；该模型已列入华北 2（北京）、美国（弗吉尼亚）、新加坡、德国（法兰克福）、日本（东京）与全球部署范围的上下文缓存支持名单。模型单价不变：全球部署输入 **13 元**、缓存命中输入 **1.3 元**、输出 **68 元**每百万 Token，美国（弗吉尼亚）与国际部署 14.583 / 1.458 / 72.917 元。百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变，两版 Token Plan 均未含该模型
 
