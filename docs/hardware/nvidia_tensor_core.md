@@ -200,6 +200,8 @@ yy.yyyyyy * exp(2, 30)
 
 所以，Tensor Core 快是快，但代价就是精度。
 
+See Also: ARM 的论文 [Fused FP8 4-Way Dot Product With Scaling and FP32 Accumulation](https://ieeexplore.ieee.org/document/10579354/) ([Mirror](https://www.ac.uma.es/arith2024/papers/Fused%20FP8%204-Way%20Dot%20Product%20with%20Scaling%20and%20FP32%20Accumulation.pdf))
+
 另一方面，以 ARM SME 为代表的，则是另一种计算模式：按照 SVE 的向量宽度，比如 512 位，变成一个 512x512 位的矩阵寄存器，C 和 D 矩阵都在这个寄存器上。计算模式：
 
 - FP64：FMOPA 计算的是 8x8x1 的矩阵乘，用 8x1 的矩阵乘以 1x8，累加到 8x8 的 FP64 矩阵，这里 8x1 的矩阵是 A 的一列，1x8 是 B 的一行，8x1 矩阵正好可以放到一个 512 位的 SVE 寄存器里
@@ -227,5 +229,3 @@ BF16->FP32 BFMOPA 则给了两种不同的计算过程，根据 fpcr 寄存器�
 </figure>
 
 EBF=0 的时候，两个乘法各自舍入到 BF16、它们的和再舍入到 BF16、最后与累加器相加又舍入一次；EBF=1 的时候，两个乘积的和只舍入一次到 FP32，再与累加器做一次 FP32 舍入。
-
-See Also: ARM 的论文 [Fused FP8 4-Way Dot Product With Scaling and FP32 Accumulation](https://ieeexplore.ieee.org/document/10579354/) ([Mirror](https://www.ac.uma.es/arith2024/papers/Fused%20FP8%204-Way%20Dot%20Product%20with%20Scaling%20and%20FP32%20Accumulation.pdf))
