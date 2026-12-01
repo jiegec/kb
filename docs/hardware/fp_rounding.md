@@ -68,7 +68,12 @@ BF16->FP32 BFMOPA 则给了两种不同的计算过程，根据 fpcr 寄存器�
 
 EBF=0 的时候，两个乘法各自舍入到 BF16、它们的和再舍入到 BF16、最后与累加器相加又舍入一次；EBF=1 的时候，两个乘积的和只舍入一次到 FP32，再与累加器做一次 FP32 舍入。
 
-ARM 的论文 [Fused FP8 4-Way Dot Product With Scaling and FP32 Accumulation](https://ieeexplore.ieee.org/document/10579354/) ([Mirror](https://www.ac.uma.es/arith2024/papers/Fused%20FP8%204-Way%20Dot%20Product%20with%20Scaling%20and%20FP32%20Accumulation.pdf)) 讲的就是 FP8->FP32 的 FMOPA 实现，即四路 FP8 dot product，和 FP32 累加完之后，最后再 round，中间没有 round。
+ARM 的论文 [Fused FP8 4-Way Dot Product With Scaling and FP32 Accumulation](https://ieeexplore.ieee.org/document/10579354/) ([Mirror](https://www.ac.uma.es/arith2024/papers/Fused%20FP8%204-Way%20Dot%20Product%20with%20Scaling%20and%20FP32%20Accumulation.pdf)) 讲的就是 FP8->FP32 的 FMOPA 实现，即四路 FP8 dot product，和 FP32 累加完之后，最后再 round，中间没有 round：
+
+<figure markdown>
+  ![](fp_rounding_arm_fp8_dot4_block.png){ width="720" }
+  <figcaption>FP8 4-way dot product standalone unit 框图（来源：Lutz 等，<em>Fused FP8 4-Way Dot Product With Scaling and FP32 Accumulation</em>, ARITH 2024, Fig. 3）</figcaption>
+</figure>
 
 ## 引用
 
