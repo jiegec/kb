@@ -41,6 +41,7 @@ yy.yyyyyy * exp(2, 30)
 
 - Ascend 910B 是 dot16，16 路的乘积与一个可选的 bias 一起对齐截断再求和，然后再 RNE 舍入到 FP32，保留的精度比较高，F 是 50，得到 FP32 后再到 L0C 里和 FP32 的 C 做单独的 FP32 RNE 求和；Inf 会被饱和为 FP16 max，NaN 会被当成 0
 - Ascend 950 和 Ascend 910B 类似，只不过 F 从 50 减少到了 28，Inf 和 NaN 会正确处理，其他不变
+- 它们的 Cube 单元都是每周期做一个 16x16x16 的 FP16->FP32 矩阵乘
 
 对比：Hopper 的 FP16 也是 dot16，它会把 16 路的乘积与 FP32 的 C 一起对齐截断再求和（没有 bias），F 只有 25，最后是 RZ 到 FP32。然后没有外部的 FP32 累加了。
 
