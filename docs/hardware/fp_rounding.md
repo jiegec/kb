@@ -54,8 +54,6 @@ Ascend 的 FP32 矩阵乘有两种模式，一种就是 FP32 输入，另一种�
 - Ascend 910B: HiFloat32 是 1-8-11，HiFloat32 性能是 FP32 的两倍
 - Ascend 950: HiFloat32 是 1-8-10 也就是 TF32，HiFloat32 性能是 FP32 的八倍
 
-注：Ascend 910B 的 Cube 没有宣传 FP32 或 HiFloat32 的算力，只宣传了 INT8 和 FP16；Ascend 950 的 Cube 只有 TF32(HiFloat32) 算力而没有 FP32 算力（FP32 只有 Vector），所以这个八倍其实是 Cube 通路和 Vector 通路的比值。
-
 ## SME
 
 ARM SME 采用的是另一种计算模式：按照 SVE 的向量宽度，比如 512 位，变成一个 512x512 位的矩阵寄存器，C 和 D 矩阵都在这个寄存器上。计算模式：
