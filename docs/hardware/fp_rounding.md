@@ -37,13 +37,24 @@ yy.yyyyyy * exp(2, 30)
 
 ## HUAWEI Ascend
 
-手上没有 Ascend 910B 或 950 的芯片，所以就拿 cannsim 试了一下（是 CModel，不确定和硬件是否 bit accurate），它的 FP16->FP32 矩阵乘的情况是这样的：
+### FP16/BF16
 
-- Ascend 910B 是 dot16，16 路的乘积与一个可选的 bias 一起对齐截断再求和，然后再 RNE 舍入到 FP32，保留的精度比较高，F 是 50，得到 FP32 后再到 L0C 里和 FP32 的 C 做单独的 FP32 RNE 求和；Inf 会被饱和为 FP16 max，NaN 会被当成 0
-- Ascend 950 和 Ascend 910B 类似，只不过 F 从 50 减少到了 28，Inf 和 NaN 会正确处理，其他不变
-- 它们的 Cube 单元都是每周期做一个 16x16x16 的 FP16->FP32 矩阵乘
+手上没有 Ascend 910B 或 950 的芯片，所以就拿 cannsim 试了一下（是 CModel，不确定和硬件是否 bit accurate），它的 BF16/FP16->FP32 矩阵乘的情况是这样的：
 
-对比：Hopper 的 FP16 也是 dot16，它会把 16 路的乘积与 FP32 的 C 一起对齐截断再求和（没有 bias），F 只有 25，最后是 RZ 到 FP32。然后没有外部的 FP32 累加了。
+- Ascend 910B 是 dot16，16 路的乘积与一个可选的 bias 一起对齐截断再求和，然后再 RNE 舍入到 FP32，保留的精度比较高，F 是 50，得到 FP32 后再到 L0C 里和 FP32 的 C 做单独的 FP32 RNE 求和
+- Ascend 950 和 Ascend 910B 类似，只不过 F 从 50 减少到了 28，其他不变
+- 它们的 Cube 单元都是每周期做一个 16x16x16 的 BF16/FP16->FP32 矩阵乘，猜测 FP16 和 BF16 复用了相同的单元，由于 FP16 是 1-5-10，BF16 是 1-8-7，猜测硬件上统一成 1-8-10 来做，顺带还能把 TF32（1-8-10）也兼容进来，但因为 TF32 要用 32 位存，所以 TF32 的吞吐只有一半
+
+对比：Hopper 的 BF16/FP16 也是 dot16，它会把 16 路的乘积与 FP32 的 C 一起对齐截断再求和（没有 bias），F 只有 25，最后是 RZ 到 FP32。然后没有外部的 FP32 累加了。
+
+### FP32
+
+Ascend 的 FP32 矩阵乘有两种模式，一种就是 FP32 输入，另一种是 HiFloat32 输入。行为：
+
+- Ascend 910B: HiFloat32 是 1-8-11，HiFloat32 性能是 FP32 的两倍
+- Ascend 950: HiFloat32 是 1-8-10 也就是 TF32，HiFloat32 性能是 FP32 的八倍
+
+猜测：Ascend 910B 的 Cube 没有 FP32 或 HiFloat32 的算力，所以这个两倍大概率来自 Vector 通路；Ascend 950 的 Cube 只有 TF32(HiFloat32) 算力而没有 FP32 算力，所以这个八倍其实是 Cube 通路和 Vector 通路的比值。
 
 ## SME
 
