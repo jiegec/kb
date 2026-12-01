@@ -120,11 +120,11 @@
     - Essential 可同时支持 2–3 个 Agent 并发，权益为 Lite 全部权益
     - 仅限本人使用：同一个 API Key 可配置到本人的多台设备（如家庭电脑与公司电脑）上使用；共享给他人可能被判定为违规并导致封禁
     - 地域：Token Plan 个人版目前仅支持**华北2（北京）**地域
-    - 支持模型：auto、qwen4-max、qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.6-flash、qwen-image-3.0-pro、qwen-audio-3.0-tts-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-asr-flash、wan2.7-image、wan2.7-image-pro、wan3.0-video、deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、glm-5.3、glm-5.2、happyhorse-1.1-i2v、happyhorse-1.1-t2v、happyhorse-1.1-r2v、decision-model-preview
+    - 支持模型：auto、qwen4-max、qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.6-flash、qwen-image-3.0-pro、qwen-audio-3.0-tts-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-asr-flash、wan2.7-image、wan2.7-image-pro、wan3.0-video、deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、glm-5.3、glm-5.2、happyhorse-1.1-i2v、happyhorse-1.1-t2v、happyhorse-1.1-r2v、decision-model-preview（2026-12-14 下线）
     - qwen4-max 为推理、视觉理解、文本生成模型，上下文 1,000,000 tokens；非思考模式单次输出上限 131,072 tokens，思考与最终回答合计上限 262,144 tokens，默认 `reasoning_effort=high`、`thinking_budget=131072`。该模型同时开放按量调用：输入 **10** 元、输出 **30** 元每百万 Token（中国站全球部署，华北2（北京）免费额度 100 万 Token；国际部署与美国（弗吉尼亚）部署均为 10.938 / 32.813 元），缓存创建（5 分钟）12.5 元、创建（1 小时）20 元、显式与隐式缓存命中 0.5 元每百万 Token（国际与美国（弗吉尼亚）部署均为 13.672 / 21.875 / 0.547 元），缓存单价不按标准输入单价的固定比例计算；原 qwen4-max-preview 的模型 ID 仍可正常调用，请求自动路由至 qwen4-max，Credits 抵扣与用量统计均按 qwen4-max 计算
     - qwen4-max-preview（别名 qwen4.0-max-preview）为预览模型，预览期 2026-11-11 10:00 至 2026-11-25 10:00（UTC+8），已随预览期结束下线并从支持模型名单移除；预览期的 **2 折**与个人版夜间再 4 折权益不再适用，调用按 qwen4-max 标准价格计费
     - 限时夜间折扣（每晚 22:00–次日 08:00）：qwen3.8-max、qwen3.8-flash 的 Credits 消耗 4 折；deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash、deepseek-v4.1-flash-1017 5 折
-    - decision-model-preview（领域模型 - 决策模型）限时免费，调用不消耗 Credits
+    - decision-model-preview（领域模型 - 决策模型）限时免费，调用不消耗 Credits；该模型将于 2026-12-14 下线
 - [阿里云百炼 Token Plan（团队版）](https://help.aliyun.com/zh/model-studio/token-plan-overview)
     - 标准坐席 ¥150/坐席/月（25,000 Credits）、高级坐席 ¥550（100,000）、尊享坐席 ¥1,298（250,000）；共享用量包 ¥5,000/个（625,000 Credits）；其中标准坐席原价 ¥198/坐席/月，现按限时价 ¥150/坐席/月计
     - 限时优惠的适用与折算：适用于新购、续费、自动续费、加购坐席和升级坐席；加购坐席或升级坐席时按剩余时长折算费用，实际收费取折算金额与限时价中的较低值（例：标准坐席原价 ¥198/月、限时价 ¥150/月，折算为 ¥99 时收取 ¥99，折算为 ¥165 时收取 ¥150）
@@ -295,6 +295,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/01：阿里云百炼 **decision-model-preview** 将于 **2026-12-14** 下线，Token Plan 个人版支持模型名单在模型名后标注下线日期，模型调用价格中该模型的两处定价行（华北2（北京）与新加坡）同步标注；下线前该模型仍限时免费、调用不消耗 Credits。Token Plan 个人版四档价格与 Credits 额度、夜间折扣名单（qwen3.8-max/qwen3.8-flash 4 折、deepseek-v4-pro-0813/deepseek-v4-flash-0731/deepseek-v4.1-flash/deepseek-v4.1-flash-1017 5 折）与其余支持模型均未变
 
 - 2026/12/01：OpenCode Go 的模型库由 30 款减至 **29 款**，**Kimi K2.7 Code** 不再提供（其 0.95 / 4.00 / 0.19 每 1M tokens 的输入 / 输出 / 缓存读取价格与 Go \$60 / Go Plus \$180 / Go Teams \$65 一档月额度一并取消），Kimi 系列只剩 **Kimi K3.1 Pro** 与 **Kimi K3**。三档套餐价格（Go \$10、Go Plus \$40、Go Teams 每人 \$20 每月）、其余模型的 token 价格与月额度均未变
 
