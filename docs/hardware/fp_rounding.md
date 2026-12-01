@@ -35,6 +35,15 @@ yy.yyyyyy * exp(2, 30)
 
 所以，Tensor Core 快是快，但代价就是精度。
 
+## HUAWEI Ascend
+
+手上没有 Ascend 910B 或 950 的芯片，所以就拿 cannsim 试了一下，它的 FP16->FP32 矩阵乘的情况是这样的：
+
+- Ascend 910B 是 dot16，16 路的乘积与一个可选的 bias 一起对齐截断再求和，然后再 RNE 舍入到 FP32，保留的精度比较高，F 是 50，得到 FP32 后再到 L0C 里和 FP32 的 C 做单独的 FP32 RNE 求和；Inf 会被饱和为 FP16 max，NaN 会被当成 0
+- Ascend 950 和 Ascend 910B 类似，只不过 F 从 50 减少到了 28，Inf 和 NaN 会正确处理，其他不变
+
+对比：Hopper 的 FP16 也是 dot16，它会把 16 路的乘积与 FP32 的 C 一起对齐截断再求和（没有 bias），F 只有 25，最后是 RZ 到 FP32。然后没有外部的 FP32 累加了。
+
 ## SME
 
 ARM SME 采用的是另一种计算模式：按照 SVE 的向量宽度，比如 512 位，变成一个 512x512 位的矩阵寄存器，C 和 D 矩阵都在这个寄存器上。计算模式：
@@ -74,6 +83,16 @@ ARM 的论文 [Fused FP8 4-Way Dot Product With Scaling and FP32 Accumulation](h
   ![](fp_rounding_arm_fp8_dot4_block.png){ width="720" }
   <figcaption>FP8 4-way dot product standalone unit 框图（来源：Lutz 等，<em>Fused FP8 4-Way Dot Product With Scaling and FP32 Accumulation</em>, ARITH 2024, Fig. 3）</figcaption>
 </figure>
+
+## 内积还是外积
+
+相关阅读：
+
+- <https://zhuanlan.zhihu.com/p/2025222112932021062>
+- <https://zhuanlan.zhihu.com/p/29297535012>
+- <https://zhuanlan.zhihu.com/p/1997608528660153669>
+
+感觉内积和外积，并没有那么明确的区别，如果从指令的层次来看，NVIDIA/HUAWEI 比较像内积，ARM SME 比较像外积。但其实，到了高精度，NVIDIA 的 FP64 矩阵乘也是多轮 FMA，到了低精度，ARM SME 一样是多路 dot product。只是说，k 的量级不太一样：ARM SME 的 k 就是 1/2/4，还没做到更高的 k，而 NVIDIA 的 FP8 已经做到了 k=32。k 更大的情况下，高精度（如 FP32）的累加和 rounding 就少了一些，但它内部也砍了不少精度。
 
 ## 引用
 
