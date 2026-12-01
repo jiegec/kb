@@ -144,6 +144,18 @@ Hopper（sm_90）的 Tensor Core 支持如下格式：
 - FP8：每周期做一个 8x4x32 矩阵乘，采用 dot32 实现
 - INT8：每周期做一个 8x4x32 矩阵乘
 
+## Blackwell
+
+Blackwell（sm_100）的 Tensor Core 支持如下格式：
+
+- TF32: 每周期每 TC 1024 FLOP，dot8
+- FP16/BF16: 每周期每 TC 2048 FLOP，dot16
+- FP8/FP6/FP4/MXFP8/MXFP6：每周期每 TC 4096 FLOP, dot32
+- MXFP4/NVFP4：每周期每 TC 8192 FLOP, dot64
+- INT8：每周期每 TC 4096 OP
+
+具体矩阵形状已经不再披露。
+
 ## 不同代 Tensor Core 比较
 
 |       | Volta | Turing | Ampere (GA100) | Hopper |
