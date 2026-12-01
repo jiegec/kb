@@ -37,7 +37,7 @@ yy.yyyyyy * exp(2, 30)
 
 ## HUAWEI Ascend
 
-手上没有 Ascend 910B 或 950 的芯片，所以就拿 cannsim 试了一下，它的 FP16->FP32 矩阵乘的情况是这样的：
+手上没有 Ascend 910B 或 950 的芯片，所以就拿 cannsim 试了一下（是 CModel，不确定和硬件是否 bit accurate），它的 FP16->FP32 矩阵乘的情况是这样的：
 
 - Ascend 910B 是 dot16，16 路的乘积与一个可选的 bias 一起对齐截断再求和，然后再 RNE 舍入到 FP32，保留的精度比较高，F 是 50，得到 FP32 后再到 L0C 里和 FP32 的 C 做单独的 FP32 RNE 求和；Inf 会被饱和为 FP16 max，NaN 会被当成 0
 - Ascend 950 和 Ascend 910B 类似，只不过 F 从 50 减少到了 28，Inf 和 NaN 会正确处理，其他不变
