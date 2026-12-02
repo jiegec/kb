@@ -75,6 +75,7 @@
 Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× points; minimum tokens assumes all usage in peak hours at 1×. The GLM-5.3-Flash row shows the allowance during the 2026-11-24 to 2026-12-24 limited-time campaign (charged at 50% of the original coefficients); it reverts to half these values once the campaign ends
 
 - API pricing (RMB per 1M tokens):
+    - [GLM-5.4](https://bigmodel.cn/pricing): flagship model, 1M context with up to 128K output, input modalities cover images, video, files and text; cached input 2, uncached input 8, output 28, cache storage free for a limited time
     - [GLM-5.3](https://bigmodel.cn/pricing): cached input 2, uncached input 8, output 28, 1M context
     - [GLM-5.3-Flash](https://bigmodel.cn/pricing): cached input 0.23, uncached input 0.8, output 2.8, 1M context
     - [GLM-5.3-FlashX](https://bigmodel.cn/pricing): natively multimodal (input modalities cover images, video, files and text), cached input 0.57, uncached input 2, output 7, 1M context
@@ -296,6 +297,8 @@ One prompt corresponds to multiple requests, and each request has many input and
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/02: Zhipu's **GLM-5.4** is now callable through the standard API: GLM-5.4 replaces GLM-5.3 as the flagship model at the same prices — cached input **2**, uncached input **8** and output **28** RMB per million tokens, with cache storage free for a limited time; 1M context with up to 128K output, input modalities cover images, video, files and text, and it handles native visual coding (generating video from code, 3D modelling and the like). It connects through the OpenAI Chat Completions / Responses and Anthropic Messages protocols, the standard API endpoint enables retained thinking by default (`thinking.clear_thinking` defaults to `false`), and other integration details match GLM-5.3. The three plan prices (Lite 118, Pro 538 and Max 1,078 RMB per month), the points allowances, the deduction coefficients (GLM-5.4 remains Input 4.6 / Cached Input 1.1 / Output 16) and the 50% off-peak rule are unchanged
 
 - 2026/12/02: OpenCode Go's free model **Beam Free** is renamed **Beam Contributor** and is now simply **free** rather than free for a limited time: it is free in exchange for permission to use prompts and completions to train models, workspaces must turn on "Allow paid endpoints that train on request data" (the model is listed separately in the privacy settings), data is retained for 30 days under Reflection's Terms of Service, and the list of unavailable regions is unchanged; the model still draws nothing from the monthly allowance. The three plan prices (Go \$10, Go Plus \$40, Go Teams \$20 per member per month) and every other model's token prices and monthly allowances are unchanged
 

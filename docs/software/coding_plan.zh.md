@@ -75,6 +75,7 @@
 区间说明：最多 Tokens 为全部在非高峰时段按 0.5 倍消耗；最少 Tokens 为全部在高峰时段按 1 倍消耗。GLM-5.3-Flash 一列为 2026-11-24 至 2026-12-24 限时活动期间的额度（按原抵扣系数的 50% 结算），活动结束恢复为原值的一半
 
 - API 价格（RMB 每 1M tokens）：
+    - [GLM-5.4](https://bigmodel.cn/pricing)：旗舰模型，1M 上下文、最大输出 128K，输入模态含图片、视频、文件、文本，输入命中缓存 2、输入未命中缓存 8、输出 28，缓存存储限时免费
     - [GLM-5.3](https://bigmodel.cn/pricing)：输入命中缓存 2、输入未命中缓存 8、输出 28，1M 上下文
     - [GLM-5.3-Flash](https://bigmodel.cn/pricing)：输入命中缓存 0.23、输入未命中缓存 0.8、输出 2.8，1M 上下文
     - [GLM-5.3-FlashX](https://bigmodel.cn/pricing)：原生多模态（输入模态含图片、视频、文件、文本），输入命中缓存 0.57、输入未命中缓存 2、输出 7，1M 上下文
@@ -296,6 +297,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/02：智谱 GLM-5.4 开放标准 API 调用：GLM-5.4 取代 GLM-5.3 成为旗舰模型，价格与 GLM-5.3 相同——输入命中缓存 **2**、输入未命中缓存 **8**、输出 **28** 元每百万 tokens，缓存存储限时免费；1M 上下文、最大输出 128K，输入模态含图片、视频、文件、文本，具备原生视觉编程能力（代码生成视频、3D 建模等）。模型支持 OpenAI Chat Completions / Responses 与 Anthropic Messages 协议接入，标准 API 端点默认开启保留式思考（`thinking.clear_thinking` 默认 `false`），其余接入方式与 GLM-5.3 一致。Lite 118、Pro 538、Max 1078 元每月的套餐价格、积分额度、抵扣系数（GLM-5.4 为 Input 4.6 / Cached Input 1.1 / Output 16）与非高峰 5 折规则均未变
 
 - 2026/12/02：OpenCode Go 的免费模型 **Beam Free** 更名为 **Beam Contributor**，并由「限时免费」改为**免费**：该模型以允许使用提示词与补全结果训练模型换取免费，工作区需开启「Allow paid endpoints that train on request data」（隐私设置清单中单列），数据保留仍为 30 天（依据 Reflection 服务条款），不提供的地区名单不变；月额度表中该模型仍不消耗额度。三种方案价格（Go \$10、Go Plus \$40、Go Teams 每人 \$20 每月）与其余模型的 token 价格、月额度均未变
 
