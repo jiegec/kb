@@ -299,6 +299,8 @@
 
 ## 更新历史
 
+- 2026/12/02：阿里云百炼模型调用价格与上下文缓存支持的名单新增**智谱部署的 ZHIPU/GLM-5.4**（仅思考模式，华北 2（北京））：输入 **8 元**、输出 **28 元**每百万 Token，无免费额度；上下文缓存命中按输入单价的 **25%** 计费，与 ZHIPU/GLM-5.3、GLM-5.2、GLM-5.1、GLM-5 同档（高于 ZHIPU/GLM-5.3-Flash 的 28.75% 与 GLM-5.3-FlashX 的 28.5%）。百炼部署的 GLM 系列仍为 glm-5.3、glm-5.3-prime、glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5，未含 glm-5.4；Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变，两款 Token Plan 仍不含该模型
+
 - 2026/12/02：智谱 GLM-5.4 开放标准 API 调用：GLM-5.4 取代 GLM-5.3 成为旗舰模型，价格与 GLM-5.3 相同——输入命中缓存 **2**、输入未命中缓存 **8**、输出 **28** 元每百万 tokens，缓存存储限时免费；1M 上下文、最大输出 128K，输入模态含图片、视频、文件、文本，具备原生视觉编程能力（代码生成视频、3D 建模等）。模型支持 OpenAI Chat Completions / Responses 与 Anthropic Messages 协议接入，标准 API 端点默认开启保留式思考（`thinking.clear_thinking` 默认 `false`），其余接入方式与 GLM-5.3 一致。Lite 118、Pro 538、Max 1078 元每月的套餐价格、积分额度、抵扣系数（GLM-5.4 为 Input 4.6 / Cached Input 1.1 / Output 16）与非高峰 5 折规则均未变
 
 - 2026/12/02：OpenCode Go 的免费模型 **Beam Free** 更名为 **Beam Contributor**，并由「限时免费」改为**免费**：该模型以允许使用提示词与补全结果训练模型换取免费，工作区需开启「Allow paid endpoints that train on request data」（隐私设置清单中单列），数据保留仍为 30 天（依据 Reflection 服务条款），不提供的地区名单不变；月额度表中该模型仍不消耗额度。三种方案价格（Go \$10、Go Plus \$40、Go Teams 每人 \$20 每月）与其余模型的 token 价格、月额度均未变
