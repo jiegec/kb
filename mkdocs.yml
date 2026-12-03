@@ -45,6 +45,8 @@ plugins:
   - git-revision-date-localized:
       enable_creation_date: true
       enabled: !ENV [DEPLOY, false]
+  - git-authors:
+      enabled: !ENV [DEPLOY, false]
   - glightbox
   - rss:
       enabled: !ENV [DEPLOY, false]
