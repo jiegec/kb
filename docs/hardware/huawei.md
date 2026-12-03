@@ -294,7 +294,7 @@
 
 #### 麒麟 9010S
 
-- 搭载于：Pura 80、Pura 80 Pro、Pura 80 Pro+、Pura 80 Ultra、Pura 90、nova 15 Pro、nova 15 Ultra、nova 16、nova 16 Pro、nova 16 Ultra
+- 搭载于：Pura 80、Pura 90、nova 15 Pro、nova 15 Ultra、nova 16、nova 16 Pro、nova 16 Ultra
 - 1x 大核（0xd05，2.50 GHz），3x 中核（0xd46，2.05 GHz），4x 小核（0xd23，1.50 GHz，无 SMT）
 - 8 核 12 线程
 - Maleoon 920C, 2CU
@@ -307,7 +307,7 @@
 
 #### 麒麟 9020
 
-- 搭载于：Mate 70、Mate 70 Pro、Mate 70 Pro+、Mate 70 RS 非凡大师、Mate 80、Mate 90 Air、Mate X6、Mate X6 典藏版、Mate XTs 非凡大师、Pura X、Pura X 典藏版
+- 搭载于：Mate 70、Mate 70 Pro、Mate 70 Pro+、Mate 70 RS 非凡大师、Mate 80、Mate 90 Air、Mate X6、Mate X6 典藏版、Mate XTs 非凡大师、Pura 80 Pro、Pura 80 Pro+、Pura 80 Ultra、Pura X、Pura X 典藏版
 - 1x 大核（0xd05，带 SMT, 2.50 GHz），3x 中核（0xd46，带 SMT, 2.15 GHz），4x 小核（0xd23，无 SMT, 1.60 GHz）
 - 大核中核有超线程，共 8 核 12 线程
 - Maleoon 920, 4CU, 1024 ALU
@@ -321,6 +321,7 @@
 - [华为 Mate70 Pro+ 性能分析：麒麟 9020 来啦！](https://www.bilibili.com/video/BV1j6iYYHEYG)
 - [HUAWEI PLA-AL10](https://browser.geekbench.com/v6/cpu/9233574)
 - [nova 14 ultra 的 cpu 信息](https://www.coolapk.com/feed/64975023)
+- [Pura 80 系列手机芯片相关问题汇总（官方支持页）](https://consumer.huawei.com/cn/support/content/zh-cn16061257/)
 
 Pura X 版本：丝印 Hi36C0 GFCV111
 
@@ -772,9 +773,9 @@ Hi36 系列：
 | 2025.05 | nova 14 Pro                             | MIA-AL00                     | 麒麟 8020       | [华为商城](https://www.vmall.com/product/10086182296668.html)                                                                                         |
 | 2025.05 | nova 14 Ultra                           | MRT-AL10                     | 麒麟 8020       | [华为商城](https://www.vmall.com/product/10086980597404.html)                                                                                         |
 | 2025.06 | Pocket 2 优享版                            | LEM-AL50                     | 麒麟 9010E      | [华为商城](https://www.vmall.com/product/10086475962232.html)                                                                                         |
-| 2025.06 | Pura 80 Pro                             | LMR-AL00                     | 麒麟 9010S      | [华为商城](https://www.vmall.com/product/10086316355082.html)                                                                                         |
-| 2025.06 | Pura 80 Pro+                            | LMR-AL10                     | 麒麟 9010S      | [华为商城](https://www.vmall.com/product/10086153236238.html)                                                                                         |
-| 2025.06 | Pura 80 Ultra                           | LMU-AL10                     | 麒麟 9010S      | [华为商城](https://www.vmall.com/product/10086839537149.html)                                                                                         |
+| 2025.06 | Pura 80 Pro                             | LMR-AL00                     | 麒麟 9020       | [华为商城](https://www.vmall.com/product/10086316355082.html)                                                                                         |
+| 2025.06 | Pura 80 Pro+                            | LMR-AL10                     | 麒麟 9020       | [华为商城](https://www.vmall.com/product/10086153236238.html)                                                                                         |
+| 2025.06 | Pura 80 Ultra                           | LMU-AL10                     | 麒麟 9020       | [华为商城](https://www.vmall.com/product/10086839537149.html)                                                                                         |
 | 2025.07 | MatePad Pro 12.2（2025）                  | MRDI-W00                     | 麒麟 T92A       | [华为支持页](https://consumer.huawei.com/cn/support/tablets/matepad-pro-12-2/)                                                                         |
 | 2025.07 | MatePad Pro 12.2（2025）柔光版               | MRDI-W10                     | 麒麟 T92A       | [华为支持页](https://consumer.huawei.com/cn/support/tablets/matepad-pro-12-2/)                                                                         |
 | 2025.07 | MatePad Pro 12.2（2025）流金典藏版             | MRDI-W20                     | 麒麟 T92A       | [华为支持页](https://consumer.huawei.com/cn/support/tablets/matepad-pro-12-2/)                                                                         |
@@ -1119,9 +1120,9 @@ Kunpeng 920 新型号的型号矩阵：
 - 1.55 GHz 主频
 - 峰值性能验算：
     - 每核每周期 FP64 是 `60.3 TFLOP/s / 1.55 GHz / 304 = 128`，对应 8x8 的外积，和 512-bit SVE 的向量宽度吻合，每周期执行一条 FP64 1-way FMOPA 指令
-    - 每核每周期执行一条 INT8 4-way SMOPA 指令，执行 16x4x16 的矩阵乘累加到 16x16 的 INT32，对应峰值算力 `16 * 4 * 16 * 2 * 304 * 1.55 GHz = 965 TOP/s`，是 FP64 的 16 倍
-    - 每核每周期执行一条 FP16 2-way FMOPA 指令，执行 16x2x16 的矩阵乘累加到 16x16 的 FP32，对应峰值算力 `16 * 2 * 16 * 2 * 304 * 1.55 GHz = 483 TFOP/s`，实际只有 240 TFLOPS/s，意味着 IPC 只有 0.5
-    - 每核每周期执行一条 FP32 1-way FMOPA 指令，执行 16x1x16 的矩阵乘累加到 16x16 的 FP32，对应峰值算力 `16 * 1 * 16 * 2 * 304 * 1.55 GHz = 241 TOP/s`，实际只有 120.6 TFLOPS，意味着 IPC 只有 0.5
+    - 每核每周期执行一条 INT8 4-way SMOPA 指令，执行 16x16x4 的矩阵乘累加到 16x16 的 INT32，对应峰值算力 `16 * 4 * 16 * 2 * 304 * 1.55 GHz = 965 TOP/s`，是 FP64 的 16 倍
+    - 每核每周期执行一条 FP16 2-way FMOPA 指令，执行 16x16x2 的矩阵乘累加到 16x16 的 FP32，对应峰值算力 `16 * 2 * 16 * 2 * 304 * 1.55 GHz = 483 TFOP/s`，实际只有 240 TFLOPS/s，意味着 IPC 只有 0.5
+    - 每核每周期执行一条 FP32 1-way FMOPA 指令，执行 16x16x1 的矩阵乘累加到 16x16 的 FP32，对应峰值算力 `16 * 1 * 16 * 2 * 304 * 1.55 GHz = 241 TOP/s`，实际只有 120.6 TFLOPS，意味着 IPC 只有 0.5
     - 即：128 FP64 FLOP/cycle, 256 FP32 FLOP/cycle, 512 FP16 FLOP/cycle, 2048 INT8 OP/cycle
 
 来源：
@@ -1233,3 +1234,71 @@ part id:
 - 0xd47(3399): Kirin 9030/Kirin 9030Pro/Kirin 9030S/Kirin 9035/Kirin T93C
 - 0xd48(3400): Kirin 9050Pro
 
+## Atlas
+
+### Atlas 300I A2
+
+- 双宽全高全长 PCIe 卡, 266.7mm x 39.04mm x 111.15mm
+- 910B
+- 两种内存配置：
+    - 32GB HBM, 0.8TB/s ECC
+    - 64GB HBM, 1.6TB/s ECC
+- PCIe 5.0, 19e5:d802
+- 300W
+- 算力：
+    - INT8: 560 TOPS
+    - FP16: 280 TFLOPS
+
+来源：
+
+- [Atlas 300I A2 推理卡](https://www.hiascend.com/hardware/accelerator-card?tag=300I-A2)
+
+### Atlas 150
+
+- 双宽扩高全长 PCIe 卡, 295mm x 39.04mm x 137mm
+- 950PR
+- 84GB, 1.4TB/s ECC 内存
+- PCIe 5.0 x16，双向 128GBps, 19e5:d806
+- UB:
+    - 4 卡全互连：3 * x4 UB端口/卡，双向 318GB/s
+    - 2 卡互连：4 * x4 UB端口/卡，双向 424GB/s
+    - 单 lane 106.25GB/s
+- 600W
+- 1650 MHz
+- 算力：
+    - 28 Cube Core, 56 Vector Core (128 FP32, 256 FP16)
+    - TF32: 189.2TFLOPS + 23.7TFLOPS (Vector, 56 * 128 * 2 * 1650)
+    - FP32: 23.7TFLOPS (Vector, 56 * 128 * 2 * 1650)
+    - FP16/BF16: 378.5TFLOPS (Cube, 28 * 16 * 16 * 16 * 2 * 1650) + 47.3TFLOPS (Vector, 56 * 256 * 2 * 1650)
+    - FP8/HiF8/MXFP8: 756.9TFLOPS + 47.3TFLOPS (Vector, 56 * 256 * 2 * 1650)
+    - INT8: 756.9TOPS + 47.3TOPS (Vector, 56 * 256 * 2 * 1650)
+    - MXFP4: 1513.9TFLOPS + 47.3TFLOPS (Vector, 56 * 256 * 2 * 1650)
+
+来源：
+
+- [Atlas 150 加速卡](https://e.huawei.com/cn/documents/solutions/computing/7b4e0c7982f7477787c7b35debca9a25)
+- [Atlas 150 加速卡](https://www.hiascend.com/hardware/accelerator-card?tag=150)
+
+### Atlas 350
+
+- 双宽扩高全长 PCIe 卡, 295mm x 39.04mm x 137mm
+- 950PR
+- 112GB, 1.4TB/s ECC 内存
+- PCIe 5.0 x16，双向 128GBps
+- 600W
+- 1650 MHz
+- UB:
+    - 4 卡全互连：3 * x4 UB端口/卡，双向 318GB/s
+    - 2 卡互连：4 * x4 UB端口/卡，双向 424GB/s
+- 算力：
+    - 28 Cube Core, 56 Vector Core (128 FP32, 256 FP16)
+    - TF32: 189.2TFLOPS + 23.7TFLOPS (Vector, 56 * 128 * 2 * 1650)
+    - FP32: 23.7TFLOPS (Vector, 56 * 128 * 2 * 1650)
+    - FP16/BF16: 378.5TFLOPS (Cube, 28 * 16 * 16 * 16 * 2 * 1650) + 47.3TFLOPS (Vector, 56 * 256 * 2 * 1650)
+    - FP8/HiF8/MXFP8: 756.9TFLOPS + 47.3TFLOPS (Vector, 56 * 256 * 2 * 1650)
+    - INT8: 756.9TOPS + 47.3TOPS (Vector, 56 * 256 * 2 * 1650)
+    - MXFP4: 1513.9TFLOPS + 47.3TFLOPS (Vector, 56 * 256 * 2 * 1650)
+
+来源：
+
+- [Atlas 350 加速卡](https://www.hiascend.com/hardware/accelerator-card?tag=350)
