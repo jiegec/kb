@@ -31,7 +31,7 @@
 - Legacy Token Plan migration: in China, Max-hs ¥199 → Max ¥119 (fee down ¥80 plus ~¥160 of credits granted monthly) and Ultra-hs ¥899 → Ultra ¥469 (down ¥430 plus ~¥860 of credits granted monthly), with Starter ¥29 and Plus-hs ¥98 retained for existing subscribers only; internationally, Max-hs \$80 → Max and Ultra-hs \$150 → Ultra (each down \$30 plus ~\$60 of credits granted monthly), with Starter \$10 and Plus-hs \$40 retained; annual plans of retired tiers receive equivalent credits monthly (each grant valid for 1 year, non-rolling)
 - Legacy benefits: benefits for users who subscribed before 2026-06-05 are retained; compensation credits are valid for 1 year; entitlement bonuses remain valid only during continuous subscription periods and are waived when changing tiers or cancelling
 - [MiniMax API pricing](https://platform.minimax.cn/docs/pricing/overview) (RMB per 1M tokens):
-    - MiniMax-M4 (3T-parameter open-weight flagship, 1M context, major gains in long-horizon coding, inference efficiency close to Flash): input 5.00, output 20.00, cached input 0.30 (international \$0.80 / \$3.10 / \$0.05)
+    - MiniMax-M4 (2.74T-parameter natively multimodal open-weight flagship, 1M context, major gains in long-horizon coding, inference efficiency close to Flash): input 5.00, output 20.00, cached input 0.30 (international \$0.80 / \$3.10 / \$0.05)
     - MiniMax-M3.1-Flash: cached input 0.10, uncached input 1.00, output 4.00 (international \$0.015 / \$0.15 / \$0.60)
     - MiniMax-M3 `<=` 512K input tokens: cached input 0.42, uncached input 2.10, output 8.40
     - MiniMax-M3 `>` 512K input tokens: cached input 0.84, uncached input 4.20, output 16.80
@@ -300,6 +300,8 @@ One prompt corresponds to multiple requests, and each request has many input and
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/04: MiniMax's models overview now lists **MiniMax-M4** as a **2.74T**-parameter **natively multimodal** open-weight flagship (1M context, major gains in long-horizon coding), where it was previously given as 3T parameters; the four M Plan tiers' model list and the metered prices (input 5.00 / output 20.00 / cached input 0.30 RMB per 1M tokens, \$0.80 / \$3.10 / \$0.05 internationally) are unchanged
 
 - 2026/12/04: CTCloud's Token Plan credit-to-token table now also lists **cached input**: one credit buys 11,111 cached-input tokens on DeepSeek-V4-Pro-0813, 33,333 on DeepSeek-V4-Flash-0731, 5,000 on GLM-5.2, 7,692 / 5,000 on GLM-5.1 ([0,32k] / (32k,200k]), 23,810 / 11,905 on MiniMax-M3 ([0,512k] / (512k,1M]) and 7,692 on Kimi-K2.6, i.e. 4–10x the tokens of uncached input on the same tier; the uncached-input and output figures are unchanged. Model names now carry release dates (DeepSeek-V4-Pro-0813, DeepSeek-V4-Flash-0731), the router row is labelled "smart router (Auto)" and the plan still supports 7 models. The five individual tiers (29 / 89 / 199 / 399 / 699 RMB per month for 3,000 / 10,000 / 25,000 / 50,000 / 100,000 credits), the three enterprise tiers (98 / 498 / 1,198 RMB per month for 10,000 / 60,000 / 150,000 credits) and the individual top-up pack (49 RMB for 5,000 credits) are unchanged
 
