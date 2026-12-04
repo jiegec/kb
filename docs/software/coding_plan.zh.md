@@ -123,7 +123,7 @@
     - Essential 可同时支持 2–3 个 Agent 并发，权益为 Lite 全部权益
     - 仅限本人使用：同一个 API Key 可配置到本人的多台设备（如家庭电脑与公司电脑）上使用；共享给他人可能被判定为违规并导致封禁
     - 地域：Token Plan 个人版目前仅支持**华北2（北京）**地域
-    - 支持模型：auto、qwen4-max、qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.6-flash、qwen-image-3.0-pro、qwen-audio-3.0-tts-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-asr-flash、wan2.7-image、wan2.7-image-pro、wan3.0-video、deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、glm-5.3、glm-5.2、happyhorse-1.1-i2v、happyhorse-1.1-t2v、happyhorse-1.1-r2v、decision-model、decision-model-preview（2026-12-14 下线）
+    - 支持模型：auto、qwen4-max、qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.6-flash、qwen-image-3.0-pro、qwen-audio-3.0-tts-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-asr-flash、wan2.7-image、wan2.7-image-pro、wan3.0-video、deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、glm-5.4、glm-5.3、glm-5.2、happyhorse-1.1-i2v、happyhorse-1.1-t2v、happyhorse-1.1-r2v、decision-model、decision-model-preview（2026-12-14 下线）
     - qwen4-max 为推理、视觉理解、文本生成模型，上下文 1,000,000 tokens；非思考模式单次输出上限 131,072 tokens，思考与最终回答合计上限 262,144 tokens，默认 `reasoning_effort=high`、`thinking_budget=131072`。该模型同时开放按量调用：输入 **10** 元、输出 **30** 元每百万 Token（中国站全球部署，华北2（北京）免费额度 100 万 Token；国际部署与美国（弗吉尼亚）部署均为 10.938 / 32.813 元），缓存创建（5 分钟）12.5 元、创建（1 小时）20 元、显式与隐式缓存命中 0.5 元每百万 Token（国际与美国（弗吉尼亚）部署均为 13.672 / 21.875 / 0.547 元），缓存单价不按标准输入单价的固定比例计算；原 qwen4-max-preview 的模型 ID 仍可正常调用，请求自动路由至 qwen4-max，Credits 抵扣与用量统计均按 qwen4-max 计算
     - qwen4-max-preview（别名 qwen4.0-max-preview）为预览模型，预览期 2026-11-11 10:00 至 2026-11-25 10:00（UTC+8），已随预览期结束下线并从支持模型名单移除；预览期的 **2 折**与个人版夜间再 4 折权益不再适用，调用按 qwen4-max 标准价格计费
     - 限时夜间折扣（每晚 22:00–次日 08:00）：qwen3.8-max、qwen3.8-flash 的 Credits 消耗 4 折；deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash、deepseek-v4.1-flash-1017 5 折
@@ -135,7 +135,7 @@
     - 单次消耗 Credits 由模型类型、Token 用量、思考模式及工具调用动态决定；以 Qwen3.6-plus 为例，每 5000 输入未命中缓存 token、每 50000 输入命中缓存 token、每 5000/6 输出 token 为一个 Credit
     - 1 Credit 对应 API 价格（隐式缓存）：256K 以内上下文 0.01–0.02 元，256K–1M 0.04–0.08 元
     - 地域：Token Plan 团队版目前仅支持**华北2（北京）**地域，如需从海外调用须自行确认符合当地法律法规要求
-    - 支持模型：auto、qwen4-max、qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.6-plus、qwen3.6-flash、qwen-image-2.0、qwen-image-2.0-pro、qwen-image-3.0-pro、qwen-audio-3.0-tts-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-asr-flash、wan2.7-image、wan2.7-image-pro、wan3.0-video、deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、kimi-k2.7-code、kimi-k2.6、kimi-k2.5、glm-5.3、glm-5.2、glm-5.1、glm-5、MiniMax-M2.5、happyhorse-1.1-i2v、happyhorse-1.1-t2v、happyhorse-1.1-r2v、decision-model
+    - 支持模型：auto、qwen4-max、qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.6-plus、qwen3.6-flash、qwen-image-2.0、qwen-image-2.0-pro、qwen-image-3.0-pro、qwen-audio-3.0-tts-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-asr-flash、wan2.7-image、wan2.7-image-pro、wan3.0-video、deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、kimi-k2.7-code、kimi-k2.6、kimi-k2.5、glm-5.4、glm-5.3、glm-5.2、glm-5.1、glm-5、MiniMax-M2.5、happyhorse-1.1-i2v、happyhorse-1.1-t2v、happyhorse-1.1-r2v、decision-model
 - [腾讯云大模型 Token Plan](https://cloud.tencent.com/act/pro/tokenplan)
     - 企业版专业套餐：1 元/100 积分，单次购买最低 5 万积分（500 元/月）；轻享套餐：2 元/百万 tokens
     - 企业版支持模型（广州/新加坡略有差异）：Auto、Hy4 flash、Hy4、Hy4 preview（2026-12-07 下线）、GLM-5.3-FlashX、GLM-5.3、GLM-5.3-Flash、GLM-5.2、Kimi K3.1 Pro、Kimi K3.1 Pro HighSpeed、Kimi K2.7 Code、Kimi K2.7 Code HighSpeed、Kimi K3、Kimi-K2.6、MiniMax-M3.1-Flash、MiniMax-M2.7（2026-11-17 下线）、MiniMax-M3、DeepSeek-V4-Pro、DeepSeek-V4-Pro 0813 正式版、DeepSeek-V4.1-Flash（非原厂直供）、DeepSeek-V4.1-Flash-1017（非原厂直供）、DeepSeek-V4.1-Flash-1017 原厂直供、DeepSeek-V4-Flash 0731 正式版 原厂直供（2026-12-10 下线）、DeepSeek-V4-Pro 0813 正式版 原厂直供、DeepSeek-V4-Flash-Vision-Exp 原厂直供（2026-12-10 下线）、MiMo-V2.6-Pro、MiMo-V2.6-Flash
@@ -302,6 +302,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/04：阿里云百炼 **Token Plan 个人版与团队版**的支持模型新增 **glm-5.4**（推理模型、视觉理解、文本生成，1M 上下文、单次输出上限 131,072 tokens）；两版套餐的档位价格与 Credits 额度均未变（个人版 39 / 79 / 139 / 312 元每月对应 20,000 / 45,000 / 80,000 / 200,000 Credits，团队版标准 / 高级 / 尊享坐席 150 / 550 / 1,298 元每月对应 25,000 / 100,000 / 250,000 Credits），glm-5.3、glm-5.2 等原有模型继续提供
 
 - 2026/12/04：阿里云百炼的模型调用价格表新增 **qwen4-35b-a3b**（非思考与思考模式，单次请求输入上限 1M Token）：华北 2（北京）输入 **0.4 元**、输出 **2.4 元**每百万 Token，另含 **100 万 Token** 免费额度（有效期自开通百炼 / 模型发布 / 申请通过之日起 90 天内，以较晚者为准）；海外部署同为 0.4 / 2.4 元，国际部署为 **0.438 / 2.625 元**。该模型支持上下文缓存折扣与 Batch 调用半价（华北 2（北京）），但显式缓存的创建与命中单价不按标准输入单价的固定比例计算（与 qwen4-max 相同）。百炼 Token Plan 个人版、团队版与 Coding Plan 的支持模型名单、档位价格与额度均未变，两版 Token Plan 未含该模型
 
