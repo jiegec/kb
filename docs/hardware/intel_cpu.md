@@ -44,13 +44,13 @@
 
 - [CPU 型号列表](https://www.intel.com/content/www/us/en/ark/products/series/125035/intel-xeon-w-processor.html)
 - 用途：工作站
-- 微架构：
-  - Skylake：Q3'17/Q4'18，旗舰 W-3175X(28C)
-  - Cascade Lake：Q2'19/Q4'19，旗舰 W-3275M(28C)
-  - Comet Lake：Q2'20，旗舰 W-1290P(10C)
-  - Tiger Lake：Q2'21，旗舰 W-11955M(8C)
-  - Ice Lake：Q3'21，旗舰 W-3375(38C)
-  - Sapphire Rapids：Q1'23/Q3'24，旗舰 /W-3595X(60C)
+- 代号 / 微架构 / 发布时间 / 旗舰：
+  - Skylake / Skylake：Q3'17/Q4'18，W-3175X(28C)
+  - Cascade Lake / Skylake：Q2'19/Q4'19，W-3275M(28C)
+  - Comet Lake / Skylake：Q2'20，W-1290P(10C)
+  - Tiger Lake / Willow Cove：Q2'21，W-11955M(8C)
+  - Ice Lake / Sunny Cove：Q3'21，W-3375(38C)
+  - Sapphire Rapids / Golden Cove：Q1'23/Q3'24，W-3595X(60C)
 
 ### 5th Generation Intel® Xeon® Scalable Processors
 
@@ -117,10 +117,10 @@
 
 - [CPU 型号列表](https://www.intel.com/content/www/us/en/ark/products/series/87041/intel-xeon-d-processor.html)
 - 用途：嵌入式/边缘
-- 微架构：
-  - Broadwell：Q4'15/Q2'19，旗舰 D-1587(16C32T)
-  - Skylake：Q1'18，旗舰 D-2187NT(16C32T)
-  - Ice Lake：Q1'22/Q4'23），旗舰 D-2899NT(22C44T)
+- 代号 / 微架构 / 发布时间 / 旗舰：
+  - Broadwell / Broadwell：Q4'15/Q2'19，D-1587(16C32T)
+  - Skylake / Skylake：Q1'18，D-2187NT(16C32T)
+  - Ice Lake / Sunny Cove：Q1'22/Q4'23，D-2899NT(22C44T)
 
 ## Core 系列
 
