@@ -6,14 +6,14 @@
 
 ### Ryzen 5000
 
-| 代号     | 用途   | 核显 | 插槽  | 微架构 | 型号                                                                  |
-|----------|--------|------|-------|--------|-----------------------------------------------------------------------|
-| Vermeer  | 桌面   | 无   | AM4   | Zen 3  | 5950X/5945/5900(X)/5845/5800(X(3D))/5700(X(3D))/5645/5600(X(3D))      |
-| Chagall  | 工作站 | 无   | sWRX8 | Zen 3  | 5995WX/5975WX/5965WX/5955WX/5945WX                                    |
-| Cezanne  | 桌面   | GCN5 | AM4   | Zen 3  | 5750G(E)/5700G(E)/5650G(E)/5600G(E)/5600GT/5500(GT)/5350G(E)/5300G(E) |
-| Cezanne  | 笔记本 | GCN5 | FP6   | Zen 3  | 5980HX/5980HS/5900HX/5900HS/5800H(S)/5800U/5600H(S)/5600U/5560U/5400U |
-| Barceló  | 笔记本 | GCN5 | FP6   | Zen 3  | 5825U/5825C/5625U/5625C/5425U/5425C/5125C                             |
-| Lucienne | 笔记本 | GCN5 | FP6   | Zen 2  | 5700U/5500U/5300U                                                     |
+| 代号     | 用途   | 核显 | 插槽  | 微架构 | 型号                                                                                 |
+|----------|--------|------|-------|--------|--------------------------------------------------------------------------------------|
+| Vermeer  | 桌面   | 无   | AM4   | Zen 3  | 5950X/5945/5900(X)/5845/5800(X(3D))/5700(X(3D))/5645/5600(X(3D))/5600F/5500F/5500X3D |
+| Chagall  | 工作站 | 无   | sWRX8 | Zen 3  | 5995WX/5975WX/5965WX/5955WX/5945WX                                                   |
+| Cezanne  | 桌面   | GCN5 | AM4   | Zen 3  | 5750G(E)/5700G(E)/5650G(E)/5600G(E)/5600GT/5500(GT)/5350G(E)/5300G(E)                |
+| Cezanne  | 笔记本 | GCN5 | FP6   | Zen 3  | 5980HX/5980HS/5900HX/5900HS/5800H(S)/5800U/5600H(S)/5600U/5560U/5400U                |
+| Barceló  | 笔记本 | GCN5 | FP6   | Zen 3  | 5825U/5825C/5625U/5625C/5425U/5425C/5125C                                            |
+| Lucienne | 笔记本 | GCN5 | FP6   | Zen 2  | 5700U/5500U/5300U                                                                    |
 
 注：Ryzen 5 5500 虽然代号是 Cezanne，但是去掉了核显。
 
@@ -21,7 +21,10 @@
 
 Vermeer:
 
+- [5500F](https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500f.html)
+- [5500X3D](https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500x3d.html)
 - [5600](https://www.amd.com/en/product/11831)
+- [5600F](https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600f.html)
 - [5600X](https://www.amd.com/en/product/10471)
 - [5600X3D](https://www.amd.com/en/product/13541)
 - [PRO 5645](https://www.amd.com/en/product/12186)
