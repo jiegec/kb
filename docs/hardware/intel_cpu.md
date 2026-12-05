@@ -154,6 +154,15 @@ Intel Core i 系列：
 - 发布时间：Q1'26
 - 代号：Panther Lake，大小核
 - 用途：移动
+- 旗舰：Core Ultra X9 388H(4P+8E+4LPE，16C，5.1 GHz，Arc B390)
+
+### Intel® Core™ processors (Series 3)
+
+- [CPU 型号列表](https://www.intel.com/content/www/us/en/ark/products/series/246025/intel-core-processors-series-3.html)
+- 发布时间：Q2'26
+- 代号：Wildcat Lake，大小核
+- 用途：移动/嵌入式
+- 旗舰：Core 7 360(6C，4.8 GHz)
 
 ### Intel® Core™ Ultra Processors (Series 2)
 
