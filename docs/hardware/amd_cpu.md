@@ -70,17 +70,17 @@ Cezanne 桌面：
 
 ### Ryzen 7000
 
-| 代号         | 用途   | 核显                   | 插槽          | 微架构        | 型号                                                         |
-|--------------|--------|------------------------|---------------|---------------|--------------------------------------------------------------|
-| Storm Peak   | 工作站 | 无                     | sTR5          | Zen 4         | 7995WX/7985WX/7980X/7975WX/7970X/7965WX/7960X/7955WX/7945WX  |
-| Raphael      | 桌面   | RDNA2                  | AM5           | Zen 4         | 7950X(3D)/7945/7900(X(3D))/7800X3D/7745/7700(X)/7645/7600(X) |
-| Raphael      | 桌面   | 无                     | AM5           | Zen 4         | 7500F/7400F                                                  |
-| Dragon Range | 笔记本 | RDNA2 (610M)           | FL1           | Zen 4         | 7945HX(3D)/7845HX/7745HX/7645HX                              |
-| Phoenix      | 笔记本 | RDNA3 (780M/760M/740M) | FP7/FP7r2/FP8 | Zen 4         | 7940H(S)/7840H(S)/7840U/7640H(S)/7640U/7540U                 |
-| Phoenix      | 笔记本 | RDNA3 (740M)           | FP7/FP7r2     | Zen 4 + Zen4c | 7545U/7440U                                                  |
-| Rembrandt R  | 笔记本 | RDNA2 (680M/660M)      | FP7/FP7r2     | Zen 3+        | 7735H(S)/7736U/7735U/7535HS/7535U/7335U                      |
-| Barcelo R    | 笔记本 | GCN5                   | FP6           | Zen 3         | 7730U/7530U/7330U                                            |
-| Mendocino    | 笔记本 | RDNA2                  | FT6           | Zen 2         | 7520U/7520C/7320U/7320C                                      |
+| 代号         | 用途   | 核显                   | 插槽          | 微架构        | 型号                                                                              |
+|--------------|--------|------------------------|---------------|---------------|-----------------------------------------------------------------------------------|
+| Storm Peak   | 工作站 | 无                     | sTR5          | Zen 4         | 7995WX/7985WX/7980X/7975WX/7970X/7965WX/7960X/7955WX/7945WX                       |
+| Raphael      | 桌面   | RDNA2                  | AM5           | Zen 4         | 7950X(3D)/7945/7900(X(3D))/7800X3D/7745/7700(X)/7700X3D/7645/7600(X)/7500X3D/7500 |
+| Raphael      | 桌面   | 无                     | AM5           | Zen 4         | 7500F/7400F                                                                       |
+| Dragon Range | 笔记本 | RDNA2 (610M)           | FL1           | Zen 4         | 7945HX(3D)/7845HX/7745HX/7645HX                                                   |
+| Phoenix      | 笔记本 | RDNA3 (780M/760M/740M) | FP7/FP7r2/FP8 | Zen 4         | 7940H(S)/7840H(S)/7840U/7640H(S)/7640U/7540U                                      |
+| Phoenix      | 笔记本 | RDNA3 (740M)           | FP7/FP7r2     | Zen 4 + Zen4c | 7545U/7440U                                                                       |
+| Rembrandt R  | 笔记本 | RDNA2 (680M/660M)      | FP7/FP7r2     | Zen 3+        | 7735H(S)/7736U/7735U/7535HS/7535U/7335U                                           |
+| Barcelo R    | 笔记本 | GCN5                   | FP6           | Zen 3         | 7730U/7530U/7330U                                                                 |
+| Mendocino    | 笔记本 | RDNA2                  | FT6           | Zen 2         | 7520U/7520C/7320U/7320C                                                           |
 
 AMD 笔记本处理器产品从 2023 年到 2025 年采用新的[命名方式](https://www.anandtech.com/show/18718/amd-2023-ryzen-mobile-7000-cpus-unveiled-zen-4-phoenix-takes-point)：
 
@@ -204,31 +204,41 @@ Ryzen Z2 系列：
 - Gorgon Halo: [AMD Powers Next-Generation Agent Computers with New Ryzen AI Halo Developer Platform and Ryzen AI Max PRO 400 Series Processors](https://www.amd.com/en/blogs/2026/amd-powers-next-generation-agent-computers-with-new-ryzen-ai-hal.html)
 - Gorgon Point AM5: [AMD Ryzen AI 400G Series Desktop APUs Based on 4 nm "Gorgon Point" with 4P+4C Configuration](https://www.techpowerup.com/346949/amd-ryzen-ai-400g-series-desktop-apus-based-on-4-nm-gorgon-point-with-4p-4c-configuration)
 - Hawk Point: [AMD Introduces 11 New SKUs to "Hawk Point" Lineup Across Ryzen 200 and 100 Series](https://www.techpowerup.com/350643/amd-introduces-11-new-skus-to-hawk-point-lineup-across-ryzen-200-and-100-series)
+- Ryzen 5 5500X3D: [AMD Ryzen 5 5500X3D](https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500x3d.html)
+- Ryzen 5 5600F: [AMD Ryzen 5 5600F: Zen 3 at a budget price – with limitations](https://www.igorslab.de/en/amd-ryzen-5-5600f-zen-3-at-a-budget-price-with-limitations/)
+- Ryzen 5 5500F/7500: [AMD Quietly Launches Ryzen 5 7500 and Ryzen 5 5500F](https://www.techpowerup.com/352568/amd-quietly-launches-ryzen-5-7500-and-ryzen-5-5500f)
+- Ryzen 5 7500X3D: [AMD 推出锐龙 5 7500X3D 处理器，限定北美与 EMEA 区域发售](https://www.ithome.com/0/897/068.htm)
+- Ryzen 7 7700X3D: [AMD unveils its Ryzen 7 7700X3D - Launches July 16th](https://overclock3d.net/news/cpu_mainboard/amd-unveils-its-ryzen-7-7700x3d-launches-july-16th/)
 
 
 ## EPYC 系列
 
-| 代号           | 编号 | 最大核心数 | 微架构 | 插槽    |
-|----------------|------|------------|--------|---------|
-| Naples         | 7001 | 32         | Zen 1  | SP3     |
-| Rome           | 7002 | 64         | Zen 2  | SP3     |
-| Milan          | 7003 | 64         | Zen 3  | SP3     |
-| Milan-X        | 7003 | 64         | Zen 3  | SP3     |
-| Genoa          | 9004 | 96         | Zen 4  | SP5     |
-| Genoa-X        | 9004 | 96         | Zen 4  | SP5     |
-| Raphael        | 4004 | 16         | Zen 4  | AM5     |
-| Siena          | 8004 | 64         | Zen 4c | SP6     |
-| Bergamo        | 97X4 | 128        | Zen 4c | SP5     |
-| Grado          | 4005 | 16         | Zen 5  | AM5     |
-| Sorano         | 8005 | 84         | Zen 5  | SP6     |
-| Turin Classic  | 9005 | 128        | Zen 5  | SP5     |
-| Turin Dense    | 9005 | 192        | Zen 5c | SP5     |
-| Venice Classic | 9006 | 96         | Zen 6  | SP7/SP8 |
-| Venice Dense   | 9006 | 256        | Zen 6c | SP7/SP8 |
+| 代号           | 编号    | 最大核心数 | 微架构 | 插槽    |
+|----------------|---------|------------|--------|---------|
+| Naples         | 7001    | 32         | Zen 1  | SP3     |
+| Rome           | 7002    | 64         | Zen 2  | SP3     |
+| Milan          | 7003    | 64         | Zen 3  | SP3     |
+| Milan-X        | 7003    | 64         | Zen 3  | SP3     |
+| Genoa          | 9004    | 96         | Zen 4  | SP5     |
+| Genoa-X        | 9004    | 96         | Zen 4  | SP5     |
+| Raphael        | 4004    | 16         | Zen 4  | AM5     |
+| Siena          | 8004    | 64         | Zen 4c | SP6     |
+| Bergamo        | 97X4    | 128        | Zen 4c | SP5     |
+| Grado          | 4005    | 16         | Zen 5  | AM5     |
+| Sorano         | 8005    | 84         | Zen 5  | SP6     |
+| Turin Classic  | 9005    | 128        | Zen 5  | SP5     |
+| Turin Dense    | 9005    | 192        | Zen 5c | SP5     |
+| Venice Classic | 9006    | 96         | Zen 6  | SP7/SP8 |
+| Venice Dense   | 9006    | 256        | Zen 6c | SP7/SP8 |
+| Venice-X       | 9006X   | 96         | Zen 6  | SP7     |
+| Verano         | 9006 LP | 72         | Zen 6  | SP8     |
 
 ### 参考资料
 
 - [AMD Gives Details on EPYC Zen4: Genoa and Bergamo, up to 96 and 128 Cores](https://www.anandtech.com/show/17055/amd-gives-details-on-epyc-zen4-genoa-and-bergamo-up-to-96-and-128-cores)
+- Venice: [AMD Zen 6 Technical Deep Dive: EPYC 9006 Venice Portfolio](https://www.techpowerup.com/review/amd-zen-6-technical-deep-dive/)
+- Venice: [AMD Posts the Full EPYC 9006 SKU List: 31 Venice Parts from $700 to $14,904 Across SP7 and SP8](https://www.storagereview.com/news/amd-posts-the-full-epyc-9006-sku-list-31-venice-parts-from-700-to-14904-across-sp7-and-sp8)
+- Venice: [AMD EPYC 9006: до 256 ядер, PCIe 6.0 и 16 каналов памяти](https://www.hardwareluxx.ru/news/hardware/prozessoren/59785-do-256-yader-pcie-6-0-i-16-kanalov-pamyati-amd-predstavila-servernye-protsessory-epyc-9006-na-arkhitekture-zen-6.html)
 
 ## Family, Model, Stepping
 
