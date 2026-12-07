@@ -304,6 +304,8 @@
 
 ## 更新历史
 
+- 2026/12/07：快手万擎（StreamLake/Vanchin，KwaiKAT Coding Plan 所在平台）的模型列表新增 **Hy4-Flash**、**Hy4** 与 **Kimi-K3.1-Pro** 三款多模态模型（均 1M 上下文、支持深度思考与 Function Call）：Hy4-Flash 支持图像理解、最大输出 64K；Hy4 为 Hy4 preview 的正式版，提升了指令遵循、长文理解与长程任务能力并首次加入视觉理解，最大输出 64K；Kimi-K3.1-Pro 支持图像与视频理解、最大输出 1024K。**MiniMax-M2.5**、**MiniMax-M2.1-Lightning** 与 **DeepSeek-OCR** 标记停止服务。可用模型现为文本生成 12 款、多模态 16 款、图像生成 1 款（Z-Image-Turbo）、视频生成 3 款；仍在服务的模型单价与默认限流未变。万擎按量计费的模型目录未说明这些变化是否影响 KwaiKAT Coding Plan 套餐额度
+
 - 2026/12/07：OpenCode Go 的模型库移除 **Hy4 preview** 与 **Hy3**，Hy 系列只剩 **Hy4** 与 **Hy4 flash**：Hy4 preview 的月额度（Go \$30 / Go Plus \$120）与 token 价格（0.834 / 2.501 / 0.042 每 1M tokens，输入 / 输出 / 缓存读取）、Hy3 的月额度（Go \$60 / Go Plus \$240）与 token 价格（0.14 / 0.58 / 0.035）一并取消，两款模型也不再列入数据保留清单。三档套餐价格（Go \$10、Go Plus \$40、Go Teams 每人 \$20 每月）与其余模型的 token 价格、月额度均未变
 
 - 2026/12/07：Command Code 的 **SubQ Savant 1.4**（4.2M 上下文）转为限时免费模型，Go、GOAT、Pro 三档一致提供：token 价格由 \$0.10 / \$0.50 / \$0.01 每 1M tokens（输入 / 输出 / 缓存读取）改为 Free，月额度与预估请求数表同步显示 Free（原月额度 Go \$6 / GOAT \$15 / Pro \$25），免费期内每次请求计费 \$0、不消耗额度；各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）与其余模型的 token 价格、月额度均未变
