@@ -51,6 +51,7 @@
 - Pro Plan (538 RMB/month): 12,000 points per 5 hours, 60,000 points per week
 - Max Plan (1078 RMB/month): 28,000 points per 5 hours, 140,000 points per week
 - Point refresh rules: the 5-hour points refresh dynamically (the allowance resets 5 hours after consumption) and the weekly points refresh on a 7-day cycle starting from the time the plan was purchased; after a subscriber upgrades, the points allowance refreshes immediately to the new tier, whereas renewal does not trigger a points reset and the existing refresh cycle is unchanged
+- Credit packs: an add-on allowance product for personal plans — once a plan's 5-hour or weekly allowance is used up without an upgrade, extra credits can be bought from the console's [usage page](https://bigmodel.cn/coding-plan/personal/usage) to cover temporary demand at lower cost
 - Model points consumed = (input tokens × Input coefficient + cached input tokens × Cached Input coefficient + output tokens × Output coefficient) / 10,000
 - MCP points consumed = number of calls × Output coefficient
 - All plans support **GLM-5.4**, GLM-5.3 and GLM-5.3-Flash
@@ -303,6 +304,8 @@ One prompt corresponds to multiple requests, and each request has many input and
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/07: Zhipu's GLM Coding Plan personal plans add **credit packs** (an add-on allowance product): once a plan's 5-hour or weekly allowance is used up and the tier is not being upgraded, extra credits can be bought from the console's [usage page](https://bigmodel.cn/coding-plan/personal/usage) to cover temporary demand at lower cost. The three tiers (Lite 118 / Pro 538 / Max 1078 RMB per month), their point allowances (2,000 / 12,000 / 28,000 per 5 hours and 10,000 / 60,000 / 140,000 per week), the GLM-5.4 / GLM-5.3 / GLM-5.3-Flash coefficients, the 50% off-peak rule and the GLM-5.3-Flash campaign are unchanged
 
 - 2026/12/07: Kuaishou Wanqing (StreamLake/Vanchin, the platform behind the KwaiKAT Coding Plan) adds three multimodal models to its model list — **Hy4-Flash**, **Hy4** and **Kimi-K3.1-Pro** (all with 1M context, deep thinking and Function Call): Hy4-Flash supports image understanding with up to 64K output, Hy4 is the general-availability release of Hy4 preview with better instruction following, long-document understanding and long-horizon tasks plus its first visual understanding, and Kimi-K3.1-Pro supports image and video understanding with up to 1024K output. **MiniMax-M2.5**, **MiniMax-M2.1-Lightning** and **DeepSeek-OCR** are now marked as discontinued. Available models now number 12 text-generation, 16 multimodal, 1 image-generation (Z-Image-Turbo) and 3 video-generation; unit prices and default rate limits of the models still in service are unchanged. Wanqing's pay-as-you-go model catalogue does not state whether these changes affect the KwaiKAT Coding Plan quota
 
