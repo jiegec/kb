@@ -221,7 +221,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 - [KwaiKAT Coding Plan](https://www.streamlake.com/marketing/coding-plan)
 - [Command Code](https://commandcode.ai/zh/pricing)
     - Plans (Go, GOAT, Pro and Max all "+ processing fee"; credits are a per-model shared pool and model token prices match the upstream official prices — the vendor calls it zero markup):
-        - **Go**: \$1/month with \$10 in credits (10x), roughly 9K requests; from 2026-09-28 new subscribers receive per-model credits instead of a flat \$10 pool (each model's monthly usage is worth \$6–\$10), while existing subscribers keep the flat \$10 pool for the current cycle and switch over automatically at renewal; the Go plan includes no Provider API access — credits bought at list price can be used to call the API, with each request paid from those credits
+        - **Go**: \$1/month with \$10 in credits (10x), roughly 9K requests; from 2026-09-28 new subscribers receive per-model credits instead of a flat \$10 pool (each model's monthly usage is worth \$6–\$10), while existing subscribers keep the flat \$10 pool for the current cycle and switch over automatically at renewal; the Go plan includes no Provider API access — credits bought at list price can be used to call the API, with each request paid from those credits; the CLI shows one clearly labelled sponsored line, which Command Code says keeps the plan at \$1/month while still giving \$10 of usage — ads appear on the \$1 Go plan only, with none on GOAT, Pro or Max
         - **GOAT**: \$10/month with **up to \$100** in credits (up to 10x, which the vendor calls the highest multiplier of any \$10 coding plan) — even more with deals; roughly 75K requests; includes API access; usage limits are up to \$20 per 5 hours, \$50 per week and \$100 per month
         - **Pro**: \$20/month with **up to \$110** in credits across 45+ models — everything in GOAT plus closed premium models such as Claude, GPT and Gemini; usage limits are up to \$22 per 5 hours, \$55 per week and \$110 per month; \$120+ in potential value when model deals are active
         - **Max**: \$100/month with \$150 in credits (up to \$300 equivalent with deals), roughly 219K requests; includes open and premium models, API access, higher rate limits and priority support
@@ -304,6 +304,8 @@ One prompt corresponds to multiple requests, and each request has many input and
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/09: Command Code's **Go** plan (\$1/month with \$10 in credits) shows one clearly labelled sponsored line in the CLI; Command Code says that ad keeps the plan at \$1/month while still giving \$10 of usage, and ads appear on the \$1 Go plan only — GOAT, Pro and Max show none. Plan prices and credits, per-tier usage limits, the model library and every model's token prices are unchanged
 
 - 2026/12/09: Command Code added the limited-time free model **Crux Alpha** (1M context, every request billed \$0 without drawing on credits while the stealth preview lasts), offered on Go, GOAT and Pro alike. The model catalogue grew from 114 to **115** models (Go 67 → **68**, GOAT 83 → **84**, Pro 102 → **103**); plan prices (Go \$1, GOAT \$10, Pro \$20, Max \$100 and MOAT \$10 per month) and all other models' token prices and monthly credits are unchanged
 
