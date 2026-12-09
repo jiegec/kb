@@ -137,7 +137,7 @@
     - 单次消耗 Credits 由模型类型、Token 用量、思考模式及工具调用动态决定；以 Qwen3.6-plus 为例，每 5000 输入未命中缓存 token、每 50000 输入命中缓存 token、每 5000/6 输出 token 为一个 Credit
     - 1 Credit 对应 API 价格（隐式缓存）：256K 以内上下文 0.01–0.02 元，256K–1M 0.04–0.08 元
     - 地域：Token Plan 团队版目前仅支持**华北2（北京）**地域，如需从海外调用须自行确认符合当地法律法规要求
-    - 支持模型：auto、qwen4-max、qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.6-plus、qwen3.6-flash、qwen-image-2.0、qwen-image-2.0-pro、qwen-image-3.0-pro、qwen-audio-3.0-tts-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-asr-flash、wan2.7-image、wan2.7-image-pro、wan3.0-video、deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、kimi-k2.7-code、kimi-k2.6、kimi-k2.5、glm-5.4、glm-5.3、glm-5.2、glm-5.1、glm-5、MiniMax-M2.5、happyhorse-1.1-i2v、happyhorse-1.1-t2v、happyhorse-1.1-r2v、happywan、decision-model
+    - 支持模型：auto、qwen4-max、qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.6-plus、qwen3.6-flash、qwen-image-2.0、qwen-image-2.0-pro、qwen-image-3.0-pro、qwen-audio-3.0-tts-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-asr-flash、wan2.7-image、wan2.7-image-pro、wan3.0-video、deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、kimi-k3.1-pro、kimi-k2.7-code、kimi-k2.6、kimi-k2.5、glm-5.4、glm-5.3、glm-5.2、glm-5.1、glm-5、MiniMax-M2.5、happyhorse-1.1-i2v、happyhorse-1.1-t2v、happyhorse-1.1-r2v、happywan、decision-model
 - [腾讯云大模型 Token Plan](https://cloud.tencent.com/act/pro/tokenplan)
     - 企业版专业套餐：1 元/100 积分，单次购买最低 5 万积分（500 元/月）；轻享套餐：2 元/百万 tokens
     - 企业版支持模型（广州/新加坡略有差异）：Auto、Hy4 flash、Hy4、Hy4 preview（2026-12-07 下线）、GLM-5.4、GLM-5.3-FlashX、GLM-5.3、GLM-5.3-Flash、GLM-5.2、Kimi K3.1 Pro、Kimi K3.1 Pro HighSpeed、Kimi K2.7 Code（2027-01-07 下线）、Kimi K2.7 Code HighSpeed（2027-01-07 下线）、Kimi K3、Kimi-K2.6、MiniMax-M4、MiniMax-M3.1-Flash、MiniMax-M2.7（2026-11-17 下线）、MiniMax-M3、DeepSeek-V4-Pro、DeepSeek-V4-Pro 0813 正式版、DeepSeek-V4.1-Flash（非原厂直供）、DeepSeek-V4.1-Flash-1017（非原厂直供）、DeepSeek-V4.1-Flash-1017 原厂直供、DeepSeek-V4-Flash 0731 正式版 原厂直供（2026-12-10 下线）、DeepSeek-V4-Pro 0813 正式版 原厂直供、DeepSeek-V4-Flash-Vision-Exp 原厂直供（2026-12-10 下线）、MiMo-V2.6-Pro、MiMo-V2.6-Flash、Step 5
@@ -306,6 +306,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/09：阿里云百炼 **Token Plan 团队版**的模型库新增 **kimi-k3.1-pro**（推理模型、视觉理解、文本生成），列于「月之暗面」分组的首位，与 kimi-k2.7-code、kimi-k2.6、kimi-k2.5 并列；三档坐席价格（标准 150、高级 550、尊享 1,298 元每坐席每月）、对应 Credits 额度（25,000 / 100,000 / 250,000）、共享用量包（5,000 元 / 625,000 Credits）与其余模型均未变；个人版 Token Plan 的模型名单仍不含该模型
 
 - 2026/12/09：Command Code 的模型库新增 **Muse Ember 1.1**（1M 上下文），Go、GOAT、Pro 三档一致提供：token 价格输入 \$0.07 / 输出 \$0.35 / 缓存读取 \$0.002 每 1M tokens（无缓存写入价），月额度 Go \$6 / GOAT \$20 / Pro \$30，并同时提供免费至 2026-12-15 的免费版（免费期内每次请求计费 \$0、不消耗额度）。**SubQ Savant 1.4**（4.2M 上下文）的限时免费明确为截至 2026-12-13 00:00 UTC，模型表中免费版与付费版并列，付费版恢复列出 \$0.10 / \$0.50 / \$0.01 每 1M tokens（输入 / 输出 / 缓存读取）与月额度 Go \$6 / GOAT \$15 / Pro \$25，预估请求数表按付费版计量（Go 2,650 / 5,290 / 8,820、GOAT 4,410 / 11,000 / 22,100、Pro 7,350 / 18,400 / 36,800 每 5 小时 / 周 / 月）。模型库由 115 款增至 **118 款**（Go 由 68 款增至 **71** 款、GOAT 由 84 款增至 **87** 款、Pro 由 103 款增至 **106** 款），各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）与其余模型的 token 价格、月额度均未变
 
