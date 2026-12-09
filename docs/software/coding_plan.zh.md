@@ -96,7 +96,7 @@
     - GLM-5.2、GLM-5-Turbo：高峰 3 倍、非高峰 2 倍；限时福利为非高峰仅按 1 倍抵扣
     - 高峰时段为每日 14:00～18:00（UTC+8）
 
-[智谱国际版 GLM Coding Plan](https://z.ai/subscribe)：所有套餐均支持 GLM-5.4、GLM-5.3、GLM-5.3-Flash；2026-11-24 至 2026-12-24 同步执行 GLM-5.3-Flash 按原抵扣系数 50% 结算的限时活动
+[智谱国际版 GLM Coding Plan](https://z.ai/subscribe)：所有套餐均支持 GLM-5.4、GLM-5.3、GLM-5.3-Flash；2026-11-24 至 2026-12-24 同步执行 GLM-5.3-Flash 按原抵扣系数 50% 结算的限时活动；与国内站一致提供加油包（Credits Pack），套餐的 5 小时额度或周额度耗尽时，可在控制台[用量统计页](https://z.ai/manage-apikey/coding-plan/personal/usage)购买以较低成本补充额度
 
 ### 云厂商
 
@@ -306,6 +306,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/09：智谱国际版 GLM Coding Plan 与国内站一致提供**加油包**（Credits Pack）——套餐的 5 小时额度或周额度耗尽、而暂不需要升级套餐时，可在控制台[用量统计页](https://z.ai/manage-apikey/coding-plan/personal/usage)购买以较低成本补充积分。三档积分额度（Lite 每 5 小时 2000 / 每周 10000，Pro 12000 / 60000，Max 28000 / 140000）、起步价 18 美元每月、支持模型（GLM-5.4 / GLM-5.3 / GLM-5.3-Flash）、抵扣系数、非高峰 5 折规则与 GLM-5.3-Flash 限时活动均未变
 
 - 2026/12/09：阿里云百炼 **Token Plan 团队版**的模型库新增 **kimi-k3.1-pro**（推理模型、视觉理解、文本生成），列于「月之暗面」分组的首位，与 kimi-k2.7-code、kimi-k2.6、kimi-k2.5 并列；三档坐席价格（标准 150、高级 550、尊享 1,298 元每坐席每月）、对应 Credits 额度（25,000 / 100,000 / 250,000）、共享用量包（5,000 元 / 625,000 Credits）与其余模型均未变；个人版 Token Plan 的模型名单仍不含该模型
 

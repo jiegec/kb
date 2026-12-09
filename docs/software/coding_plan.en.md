@@ -96,7 +96,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
     - GLM-5.2, GLM-5-Turbo: 3× during peak hours and 2× during off-peak hours; as a limited-time benefit, off-peak hours consume only 1×
     - Peak hours are 14:00–18:00 (UTC+8) daily
 
-[Zhipu International GLM Coding Plan](https://z.ai/subscribe): all plans support GLM-5.4, GLM-5.3 and GLM-5.3-Flash; the GLM-5.3-Flash 50%-of-coefficients campaign runs here as well from 2026-11-24 to 2026-12-24
+[Zhipu International GLM Coding Plan](https://z.ai/subscribe): all plans support GLM-5.4, GLM-5.3 and GLM-5.3-Flash; the GLM-5.3-Flash 50%-of-coefficients campaign runs here as well from 2026-11-24 to 2026-12-24; like the domestic site it offers credit packs (Credits Pack), purchasable from the console's [usage page](https://z.ai/manage-apikey/coding-plan/personal/usage) at lower cost once a plan's 5-hour or weekly allowance runs out
 
 ### Cloud Providers
 
@@ -306,6 +306,8 @@ One prompt corresponds to multiple requests, and each request has many input and
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/09: Zhipu's international GLM Coding Plan now offers **credit packs** (Credits Pack) as the domestic site does — when a plan's 5-hour or weekly allowance runs out without warranting a plan upgrade, extra credits can be bought from the console's [usage page](https://z.ai/manage-apikey/coding-plan/personal/usage) at lower cost. The three tiers' credit allowances (Lite 2,000 per 5 hours / 10,000 per week, Pro 12,000 / 60,000, Max 28,000 / 140,000), the 18 USD per month entry price, the supported models (GLM-5.4 / GLM-5.3 / GLM-5.3-Flash), the coefficients, the 50% off-peak rule and the GLM-5.3-Flash campaign are unchanged
 
 - 2026/12/09: Alibaba Cloud Model Studio's **Token Plan Team Edition** adds **kimi-k3.1-pro** (reasoning, visual understanding and text generation) to its model library, listed first in the Moonshot AI group alongside kimi-k2.7-code, kimi-k2.6 and kimi-k2.5. Seat prices (Standard 150 / Advanced 550 / Premium 1,298 RMB per seat per month), their Credits (25,000 / 100,000 / 250,000), the shared usage pack (5,000 RMB per 625,000 Credits) and all other models are unchanged; the Personal Edition model list still does not include this model
 
