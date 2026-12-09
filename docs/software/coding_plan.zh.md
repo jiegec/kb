@@ -9,7 +9,8 @@
 - 档位（RMB 每月）：Andante 49、Moderato 99、Allegretto 199、Allegro 699
 - 订阅续购：因算力资源紧张，优先保障订阅中用户的使用体验；2026-08-20 00:00 前可续订，逾期无法直接购买
 - Kimi Code 当前由旗舰 K3.1 Pro 系列模型驱动（3T 级别参数，支持最高 1M 上下文，在代码、3D 创作、金融研究与长程 Agent 能力上较 K3 提升显著），按任务对效果与速度的需求提供普速版与高速版两种选择；兼容 Kimi Code CLI、Claude Code、VS Code 等主流 Agent 工具
-- 模型 ID 与会员档位要求（共 6 个，OpenAI 兼容与 Anthropic 兼容两种协议通用）：`k3.1-pro`、`k3`、`k3-256k` 需 Moderato / Plus 及以上会员，其中 1M 上下文需 Allegretto / Pro 及以上会员；`k3.1-pro` 仅支持思考模式、默认 `max`，关闭思考的请求会被拒绝；`k3.1-pro-highspeed`（输出速度约为 `k3.1-pro` 的 2–3 倍、额度消耗约为 2 倍，支持最高 1M 上下文）需 Allegretto / Pro 及以上会员；`kimi-for-coding`（K2.8 Preview）需 Andante / Plus 及以上会员；`kimi-for-coding-highspeed`（K2.7 Code 高速版）需 Allegretto / Pro 及以上会员
+- 模型 ID 与会员档位要求（共 6 个，OpenAI 兼容与 Anthropic 兼容两种协议通用；其中 `k3`、`k3-256k` 将于 2026-12-18 20:00（UTC+8）从 Kimi Code Plan 下线）：`k3.1-pro`、`k3`、`k3-256k` 需 Moderato / Plus 及以上会员，其中 1M 上下文需 Allegretto / Pro 及以上会员；`k3.1-pro` 仅支持思考模式、默认 `max`，关闭思考的请求会被拒绝；`k3.1-pro-highspeed`（输出速度约为 `k3.1-pro` 的 2–3 倍、额度消耗约为 2 倍，支持最高 1M 上下文）需 Allegretto / Pro 及以上会员；`kimi-for-coding`（K2.8 Preview）需 Andante / Plus 及以上会员；`kimi-for-coding-highspeed`（K2.7 Code 高速版）需 Allegretto / Pro 及以上会员
+- 模型下线安排：**K3** 与 **K3 256K**（`k3`、`k3-256k`）于 **2026-12-18 20:00（UTC+8）** 从 Kimi Code Plan 下线，官方建议提前将会话或配置切换至 **K3.1 Pro**（`k3.1-pro`）或其他可用模型
 - API 接入点区分国内/海外：OpenAI 兼容（含 Chat Completions 与 Responses 两种协议，文档给出的 Responses 接入点为国内 `https://api.kimi.com/coding/v1/responses`）国内 `https://api.kimi.com/coding/v1`、海外 `https://api.kimi.ai/coding/v1`；Anthropic 兼容 国内 `https://api.kimi.com/coding/`、海外 `https://api.kimi.ai/coding/`；Kimi 开放平台 国内 `https://api.moonshot.cn/v1`、海外 `https://api.moonshot.ai/v1`
 - API 价格（RMB 每 1M tokens）：
     - [K3](https://platform.kimi.com/docs/pricing/chat-k3)：输入命中缓存 2、输入未命中缓存 20、输出 100，1M 上下文
@@ -307,6 +308,8 @@
 ## 更新历史
 
 - 2026/12/09：Command Code 的模型库新增 **Muse Ember 1.1**（1M 上下文），Go、GOAT、Pro 三档一致提供：token 价格输入 \$0.07 / 输出 \$0.35 / 缓存读取 \$0.002 每 1M tokens（无缓存写入价），月额度 Go \$6 / GOAT \$20 / Pro \$30，并同时提供免费至 2026-12-15 的免费版（免费期内每次请求计费 \$0、不消耗额度）。**SubQ Savant 1.4**（4.2M 上下文）的限时免费明确为截至 2026-12-13 00:00 UTC，模型表中免费版与付费版并列，付费版恢复列出 \$0.10 / \$0.50 / \$0.01 每 1M tokens（输入 / 输出 / 缓存读取）与月额度 Go \$6 / GOAT \$15 / Pro \$25，预估请求数表按付费版计量（Go 2,650 / 5,290 / 8,820、GOAT 4,410 / 11,000 / 22,100、Pro 7,350 / 18,400 / 36,800 每 5 小时 / 周 / 月）。模型库由 115 款增至 **118 款**（Go 由 68 款增至 **71** 款、GOAT 由 84 款增至 **87** 款、Pro 由 103 款增至 **106** 款），各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）与其余模型的 token 价格、月额度均未变
+
+- 2026/12/09：Kimi Code Plan 的 **K3** 与 **K3 256K**（`k3`、`k3-256k`）进入下线流程，自 **2026-12-18 20:00（UTC+8）** 起不再提供，官方建议用户提前将会话或配置切换至 **K3.1 Pro**（`k3.1-pro`）或其他可用模型；两款模型在模型 ID 表中标注下线日期，其余 4 个模型 ID（`k3.1-pro`、`k3.1-pro-highspeed`、`kimi-for-coding`、`kimi-for-coding-highspeed`）与各自会员档位要求、四档订阅价格（Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 元每月）、API 接入点与 K3、K2.7-Code 的 API 单价均未变
 
 - 2026/12/09：Command Code 的 **Go** 档（\$1/月、含 \$10 额度）在 CLI 中展示一条明确标注的赞助广告，官方称该广告使套餐得以维持在 \$1/月并仍提供 \$10 用量，且广告仅出现在 \$1 的 Go 档——GOAT、Pro 与 Max 三档不展示广告。五档套餐价格与额度、各档用量限制、模型库与各模型的 token 价格均未变
 
