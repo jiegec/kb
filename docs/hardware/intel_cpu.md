@@ -37,8 +37,20 @@
 - 发布时间：Q2'26, Q1'26, Q4'25, Q3'25, Q2'25, Q1'25, Q3'24, Q2'24
 - 代号：Granite Rapids/Granite Rapids-D/Sierra Forest
 - 微架构：Redwood Cove/Crestmont
-- 用途：Server
+- 用途：Server/Workstation
 - 旗舰：Xeon 6980P(128C256T，Redwood Cove, 504 MB L3), Xeon 6780E(144C144T, Crestmont, 108 MB L3)
+
+### Intel® Xeon® W Processor
+
+- [CPU 型号列表](https://www.intel.com/content/www/us/en/ark/products/series/125035/intel-xeon-w-processor.html)
+- 用途：工作站
+- 代号 / 微架构 / 发布时间 / 旗舰：
+  - Skylake / Skylake：Q3'17/Q4'18，W-3175X(28C)
+  - Cascade Lake / Skylake：Q2'19/Q4'19，W-3275M(28C)
+  - Comet Lake / Skylake：Q2'20，W-1290P(10C)
+  - Tiger Lake / Willow Cove：Q2'21，W-11955M(8C)
+  - Ice Lake / Sunny Cove：Q3'21，W-3375(38C)
+  - Sapphire Rapids / Golden Cove：Q1'23/Q3'24，W-3595X(60C)
 
 ### 5th Generation Intel® Xeon® Scalable Processors
 
@@ -101,6 +113,15 @@
 - 用途：Server
 - 旗舰：Xeon E-2488(8C16T)
 
+### Intel® Xeon® D Processor
+
+- [CPU 型号列表](https://www.intel.com/content/www/us/en/ark/products/series/87041/intel-xeon-d-processor.html)
+- 用途：嵌入式/边缘
+- 代号 / 微架构 / 发布时间 / 旗舰：
+  - Broadwell / Broadwell：Q4'15/Q2'19，D-1587(16C32T)
+  - Skylake / Skylake：Q1'18，D-2187NT(16C32T)
+  - Ice Lake / Sunny Cove：Q1'22/Q4'23，D-2899NT(22C44T)
+
 ## Core 系列
 
 [命名方式](https://www.intel.com/content/www/us/en/processors/processor-numbers.html)
@@ -154,6 +175,15 @@ Intel Core i 系列：
 - 发布时间：Q1'26
 - 代号：Panther Lake，大小核
 - 用途：移动
+- 旗舰：Core Ultra X9 388H(4P+8E+4LPE，16C，5.1 GHz，Arc B390)
+
+### Intel® Core™ processors (Series 3)
+
+- [CPU 型号列表](https://www.intel.com/content/www/us/en/ark/products/series/246025/intel-core-processors-series-3.html)
+- 发布时间：Q2'26
+- 代号：Wildcat Lake，大小核
+- 用途：移动/嵌入式
+- 旗舰：Core 7 360(6C，4.8 GHz)
 
 ### Intel® Core™ Ultra Processors (Series 2)
 
@@ -183,6 +213,22 @@ Intel Core i 系列：
 - 发布时间：Q2'24
 - 代号：Raptor Lake，大小核
 - 用途：嵌入式
+
+### Intel® Processor N-series
+
+- [CPU 型号列表](https://www.intel.com/content/www/us/en/ark/products/series/231819/intel-processor-n-series.html)
+- 发布时间：Q1'23，Q1'25
+- 代号：Alder Lake-N/Twin Lake
+- 用途：移动/嵌入式
+- 旗舰：N250(4C4T)
+
+### Intel® Core™ Processor N-series
+
+- [CPU 型号列表](https://www.intel.com/content/www/us/en/ark/products/series/231807/intel-core-processor-n-series.html)
+- 发布时间：Q1'23，Q1'25
+- 代号：Alder Lake-N/Twin Lake
+- 用途：移动/嵌入式
+- 旗舰：Core 3 N355(8C8T)
 
 ### 14th Generation Intel® Core™ Processors
 
