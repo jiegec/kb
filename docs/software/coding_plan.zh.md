@@ -22,8 +22,8 @@
 [MiniMax M Plan](https://platform.minimax.cn/docs/m-plan/intro) | [常见问题](https://platform.minimax.cn/docs/m-plan/faq) | [国际版](https://platform.minimax.io/docs/m-plan/intro)
 
 - M Plan 为 MiniMax 面向个人的 AI 订阅，取代原 Token Plan（Token Plan 已停止售卖），现为 Go、Explore、Build、Scale 四档。月付原价：Go ¥49 / \$22、Explore ¥119 / \$55、Build ¥469 / \$132；年付只需付 10 个月（省 2 个月）；上线期间（至 2026-10-14）月付首月 5 折
-- 支持模型：四档均含文本模型 MiniMax-M4 与 MiniMax-M3.1-Flash（原生多模态、1M 上下文、思考深度可调）、图片模型 H3 Image、声音模型、联网搜索、多模态理解；Explore、Build、Scale 另含图片高速版 H3 Image Highspeed 与 H3 视频模型（Go 不含视频、也不含图片高速版）；不含音乐等资源
-- 用量（相对 Go）：Explore 3 倍；Build 在中文站文档为 **12 倍**、国际版文档为 **7.5 倍**；Scale 在中文站文档为 **33 倍**、国际版文档为 **11.5 倍**（两站数值不一致）；四档共用同一份周额度，Scale 的全部模型仅受周窗口限制、不受 5 小时窗口限制，Go、Explore、Build 中 M4、图片与视频模型仅消耗周额度、其余（文本 M3.1 Flash、声音等）模型同时消耗 5 小时与周额度；使用 M4 或生成视频时额度消耗更快
+- 支持模型：四档均含文本模型 MiniMax-M4、MiniMax-M3.1-Flash（原生多模态、1M 上下文、思考深度可调）与 DeepSeek V4.1 Flash、图片模型 H3 Image、声音模型、联网搜索、多模态理解；Explore、Build、Scale 另含图片高速版 H3 Image Highspeed 与 H3 视频模型（Go 不含视频、也不含图片高速版）；不含音乐等资源
+- 用量（相对 Go）：Explore 3 倍；Build 在中文站文档为 **12 倍**、国际版文档为 **7.5 倍**；Scale 在中文站文档为 **33 倍**、国际版文档为 **11.5 倍**（两站数值不一致）；四档共用同一份周额度，Scale 的全部模型仅受周窗口限制、不受 5 小时窗口限制，Go、Explore、Build 中 M4、DeepSeek V4.1 Flash、图片与视频模型仅消耗周额度、其余（文本 M3.1 Flash、声音等）模型同时消耗 5 小时与周额度；Go、Explore、Build 的 5 小时额度用尽后，M4、DeepSeek V4.1 Flash、图片与视频模型仍可使用剩余周额度，周额度用尽后所有模型才需等待周额度刷新；使用 M4 或生成视频时额度消耗更快
 - 积分包：按所调用资源的按量计费目录价折算为积分扣减（支持文本、视频、图片和声音模型，以及联网搜索、多模态理解），自购买起 1 年有效、不随套餐窗口刷新重置；扣费顺序为套餐额度优先、积分包其次（积分包内按到期时间先后扣除）；无 M Plan 订阅也可单独购买；图片模型的周额度用尽后，仍可用积分包继续生成图片（国际站把积分包统一改称 Credits）
 - 文本模型正式名称为 **MiniMax-M3.1-Flash**（2026-10-19 发布，国际站称其为 open-weight 模型）：原 **MiniMax-M3.1-Flash-Preview** 已下线，使用旧名称的请求由 MiniMax-M3.1-Flash 提供服务；模型总览、M Plan 概览与订阅定价页、FAQ 的文本模型统一写作 M3.1 Flash，不再标注「暂仅通过 M Plan 与 MiniMax Code 提供」
 - 模型下线安排：MiniMax M2.5、M2.7 系列 2026-10-19 起停止向新用户开放调用、2026-11-18 正式下线，按量付费 API 存量用户可继续调用至正式下线日；M Plan 与 Token Plan 用户对 M2.5、M2.7 的请求统一路由至 M3.1 Flash（原模型名保留作为兼容入口，用户无需修改模型名，套餐用量权益不变）。M2.7、M2.7-highspeed、M2.5、M2.5-highspeed、M2.1、M2.1-highspeed、M2 已从模型总览的语言模型表与按量计费的语言模型价格表中下架；语言模型的标准表现列 MiniMax-M4 与 MiniMax-M3.1-Flash，MiniMax-M3 移入历史模型
@@ -310,6 +310,7 @@
 
 ## 更新历史
 
+- 2026/12/13：MiniMax M Plan 四档（Go、Explore、Build、Scale）的语言模型新增 **DeepSeek V4.1 Flash**，与 MiniMax-M4、MiniMax-M3.1-Flash 并列；额度窗口规则同时调整——Go、Explore、Build 的 5 小时额度用尽后，M4、DeepSeek V4.1 Flash、图片与视频模型仍可使用剩余周额度，周额度用尽后所有模型才需等待周额度刷新（规则调整前 5 小时或周额度任一用尽即需等待）；Scale 仍仅受周额度限制。四档价格（Go ¥49 / \$22、Explore ¥119 / \$55、Build \$469 / \$132，年付只付 10 个月）、用量倍数（Explore 3 倍、Build 12 倍、Scale 33 倍）与积分包规则均未变
 - 2026/12/13：Command Code 的 **SubQ Savant 1.4**（4.2M 上下文，Go、GOAT、Pro 三档一致提供）限时免费于 2026-12-13 00:00 UTC 到期；到期后免费版仍以 \$0 列出、不消耗额度，价格直接显示 Free、不再标注结束时间与划线原价；各套餐的免费模型清单与等效用量表不再列出该免费版，模型清单中免费版仍与付费版并列。付费版仍为输入 \$0.10 / 输出 \$0.50 / 缓存读取 \$0.01 每 1M tokens，月额度 Go \$6 / GOAT \$15 / Pro \$25，预估请求数（5 小时 / 周 / 月）Go 2,650 / 5,290 / 8,820、GOAT 4,410 / 11,000 / 22,100、Pro 7,350 / 18,400 / 36,800。模型库仍为 117 款（Go 70 款、GOAT 86 款、Pro 105 款），各套餐价格与其余模型的 token 价格、月额度均未变
 - 2026/12/12：OpenCode Go 不再提供限时快速模型 **DeepSeek V4.1 Flash Fast**，Go、Go Plus 与 Go Teams 三档均下线该模型；三档套餐价格与其余模型的 token 价格、月额度未变
 - 2026/12/12：OpenCode Go 新增 **DeepSeek V4.1 Flash Fast**——**DeepSeek V4.1 Flash** 的快速版本，限时提供，数据保留 0 天，Go、Go Plus 与 Go Teams 三档均可用
