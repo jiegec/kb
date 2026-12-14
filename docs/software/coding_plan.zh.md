@@ -217,10 +217,10 @@
     - 扣减顺序：使用 Flash-Lite 时先扣专属积分，专属积分用尽后再扣通用积分（通用积分未耗尽即可继续使用 Flash-Lite）；使用其他模型只扣通用积分
     - Flash-Lite 消费返赠活动于 2026-10-27 下线：活动期间每实际消耗 1 积分 Flash-Lite 专属积分返赠 1 通用积分（按自然日汇总、每小时结算到账、每笔自到账起 30 天有效、不占用滚动 5 小时与滚动周额度）；已到账的返赠积分余额与有效期保持不变，切换前已计入返赠的消费仍按原规则结算
     - 通用积分额度上调生效时，系统统一将各用户的通用积分窗口可用额度重置为新上限；Flash-Lite 专属积分的可用额度不变
-    - 支持模型（6 款）：SenseNova 6.8 Flash、SenseNova 6.8 Flash Lite、SenseNova U1.6 Lite、DeepSeek V4.1 Flash、GLM-5.3、Kimi K3；图片模型 SenseNova U1.5 Lite 与 SenseNova U1.5 Fast 已由 SenseNova U1.6 Lite 取代
+    - 支持模型（6 款）：SenseNova 6.9 Flash、SenseNova 6.8 Flash Lite、SenseNova U1.6 Lite、DeepSeek V4.1 Flash、GLM-5.3、Kimi K3；图片模型 SenseNova U1.5 Lite 与 SenseNova U1.5 Fast 已由 SenseNova U1.6 Lite 取代
     - SenseNova U1.6 Lite（`sensenova-u1.6-lite`）为日日新最新一代图片创作模型，强化美学表现与自然质感，增强图中文字自修正能力，支持文字描述与区域定位两种图片编辑方式；同步图片生成接口支持 2K / 4K 尺寸与 `self_correction` 参数
     - GLM-5.3（`glm-5.3`）：智谱新一代旗舰模型，面向大型代码库开发、终端操作、端到端项目与代码安全分析等复杂软件工程和 Agent 任务；1M 上下文，单次生成上限默认 65536、范围 1–131072，思考模式始终开启（`thinking.type` 仅接受 `enabled`，传入 `disabled` 会报错，`reasoning_effort` 可选 `low` / `high` / `max`），仅支持文本输入，`tool_choice` 支持 `required`
-    - SenseNova 6.8 Flash（`sensenova-6.8-flash`）：1M 上下文，单次输出默认 64K、范围 1–128K，支持图像输入（JPG / JPEG / PNG / WebP，可传公网 URL 或 Base64 Data URL）；思考模式默认开启且不可关闭（`thinking.type` 仅接受 `enabled`），`reasoning_effort` 默认 `high`，可选 `minimal` / `low` / `medium` / `high` / `xhigh` / `max`；日常任务官方仍推荐 SenseNova 6.8 Flash Lite，复杂长链路与专业交付任务推荐 SenseNova 6.8 Flash
+    - SenseNova 6.9 Flash（`sensenova-6.9-flash`）：1M 上下文，单次生成上限默认 65536、范围 1–393216，支持图像输入（JPG / JPEG / PNG / WebP，可传公网 URL 或 Base64 Data URL；URL 单张最大 128 MiB、Base64 单张最大 32 MiB、整次请求体最大 300 MiB）；思考模式默认开启，可通过 `thinking.type` 设为 `disabled` 或 `reasoning_effort` 设为 `none` 关闭，`reasoning_effort` 默认 `high`，可选 `low` / `high` / `max`（`minimal` 映射为 `low`，`medium`、`xhigh` 映射为 `high`），Responses 协议不支持传入 `thinking` 字段；日常任务官方仍推荐 SenseNova 6.8 Flash Lite，复杂长链路、专业交付与视觉理解任务推荐 SenseNova 6.9 Flash
 - [联通元景 GLM-5 Coding Plan](https://maas.ai-yuanjing.com/doc/pages/216556920/)
 - [摩尔线程 AI Coding Plan](https://code.mthreads.com/)
 - [KwaiKAT Coding Plan](https://www.streamlake.com/marketing/coding-plan)
@@ -311,6 +311,7 @@
 
 ## 更新历史
 
+- 2026/12/15：商汤 SenseNova TokenPlan 的文本模型由 **SenseNova 6.8 Flash** 升级为 **SenseNova 6.9 Flash**（`sensenova-6.9-flash`），支持模型仍为 6 款——SenseNova 6.9 Flash、SenseNova 6.8 Flash Lite、SenseNova U1.6 Lite、DeepSeek V4.1 Flash、GLM-5.3、Kimi K3；新模型 1M 上下文、单次生成上限默认 65536、范围 1–393216，支持图像输入（URL 单张最大 128 MiB、Base64 单张最大 32 MiB、请求体最大 300 MiB），思考模式默认开启且可通过 `thinking.type=disabled` 或 `reasoning_effort=none` 关闭，`reasoning_effort` 默认 `high`，可选 `low` / `high` / `max`（`minimal` 映射为 `low`，`medium`、`xhigh` 映射为 `high`）；两类积分池额度（通用池滚动 5 小时 120,000 积分、滚动周 1,200,000 积分；Flash-Lite 专属池 60,000 / 600,000 积分）、扣减顺序与其余模型的规格均未变
 - 2026/12/14：DeepSeek 的 **deepseek-flash** 升级为 **DeepSeek-V4.1-Flash-1214**（原 DeepSeek-V4.1-Flash-1017），模型名与调用方式不变，旧模型名 `deepseek-v4-flash`、`deepseek-v4-flash-vision-exp` 的请求同样由 DeepSeek-V4.1-Flash-1214 提供服务并按 Flash 价格计费；1M 上下文、支持图像理解与思考模式切换的能力未变。峰谷价格仍为空闲时段缓存命中 0.02 / 未命中 1 / 输出 4、高峰时段 0.04 / 2 / 8 元每百万 tokens，deepseek-v4-pro（DeepSeek-V4-Pro-0813）的价格、Search 与 Fetch、文件解析与 OCR、语音接口价格均未变
 - 2026/12/14：MiniMax 的语言模型新增 **MiniMax-M4-Highspeed**——MiniMax-M4 的高速版，同等效果、输出速度约为 M4 的 2~3 倍，仅对按量付费开放，M Plan 四档均不含该模型；其按量计费价格为输入 10.00、输出 40.00、缓存读取 0.60 元每百万 tokens（国际版 \$1.60 / \$6.20 / \$0.10）。MiniMax-M4（5.00 / 20.00 / 0.30）、MiniMax-Internal-Model（5.00 / 20.00 / 0.30）与 MiniMax-M3.1-Flash（1.00 / 4.00 / 0.10）的价格均未变，M Plan 四档价格与额度亦未变
 - 2026/12/14：阿里云百炼的 **decision-model-preview**（文本生成）于 2026-12-14 下线，Token Plan 个人版的支持模型名单与模型能力表中不再提供该模型，百炼模型调用价格表中华北2（北京）与新加坡部署的两行「限时免费」价格一并移除，其调用不消耗 Credits 的限时免费权益同时结束。**decision-model** 的价格（华北2（北京）输入 0.3 元、新加坡 0.306 元每百万 Token，北京另有 100 万 Token 免费额度）、个人版四档价格（Lite 39 / Essential 79 / Standard 139 / Pro 312 元每月）与 Credits 额度（20,000 / 45,000 / 80,000 / 200,000）、团队版坐席价格与额度、限时夜间折扣名单与其余支持模型均未变
