@@ -36,6 +36,7 @@
     - MiniMax-M4-Highspeed（MiniMax-M4 高速版，同等效果、输出速度约为 M4 的 2~3 倍，仅对按量付费开放，M Plan 四档均不含该模型）：输入 10.00、输出 40.00、缓存读取 0.60（国际版 \$1.60 / \$6.20 / \$0.10）
     - MiniMax-Internal-Model（2026-12-11 发布的内部模型，官方称其保留了部分领域最前沿的能力）：输入 5.00、输出 20.00、缓存读取 0.30，与 MiniMax-M4 同价；M Plan 各档的语言模型仍为 M4 与 M3.1 Flash，不含该模型
     - MiniMax-M3.1-Flash：输入命中缓存 0.10、输入未命中缓存 1.00、输出 4.00（国际版 \$0.015 / \$0.15 / \$0.60）
+    - DeepSeek-Flash（第三方模型，当前版本 DeepSeek-V4.1-Flash-1214，1M 上下文，支持图文输入与可开关思考）：沿用 DeepSeek 官方峰谷时段规则，北京时间工作日 09:00–12:00、14:00–18:00 为高峰，其余时段及周末、中国法定节假日全天为空闲（半价）；高峰时段输入 2.00、输出 8.00、缓存读取 0.04，空闲时段输入 1.00、输出 4.00、缓存读取 0.02（国际版高峰 \$0.30 / \$1.20 / \$0.006、空闲 \$0.15 / \$0.60 / \$0.003）
     - MiniMax-M3 `<=` 512K 输入 token：输入命中缓存 0.42、输入未命中缓存 2.10、输出 8.40
     - MiniMax-M3 `>` 512K 输入 token：输入命中缓存 0.84、输入未命中缓存 4.20、输出 16.80
     - M3 实际单价未变，但恢复「永久五折」标注并重新划线显示原价：≤512K 输入 tokens 原价 4.20 / 16.80 / 0.84（输入 / 输出 / 缓存读取）、>512K 原价 8.40 / 33.60 / 1.68，五折后即上述数值；国际版同样标注，≤512K \$0.30 / \$1.20 / \$0.06、>512K \$0.60 / \$2.40 / \$0.12（划线原价 \$0.60 / \$2.40 / \$0.12 与 \$1.20 / \$4.80 / \$0.24）
@@ -311,6 +312,7 @@
 
 ## 更新历史
 
+- 2026/12/15：MiniMax 的模型目录新增第三方模型 **DeepSeek-Flash**（当前版本 DeepSeek-V4.1-Flash-1214，1M 上下文，支持图文输入与可开关思考），按 DeepSeek 官方峰谷时段计价：高峰时段输入 2.00 / 输出 8.00 / 缓存读取 0.04 元每百万 tokens，空闲时段输入 1.00 / 输出 4.00 / 缓存读取 0.02 元每百万 tokens（国际版高峰 \$0.30 / \$1.20 / \$0.006、空闲 \$0.15 / \$0.60 / \$0.003）；官方模型 MiniMax-M4、MiniMax-M4-Highspeed、MiniMax-Internal-Model 与 MiniMax-M3.1-Flash 的价格，以及 M Plan 四档价格与额度均未变
 - 2026/12/15：商汤 SenseNova TokenPlan 的文本模型由 **SenseNova 6.8 Flash** 升级为 **SenseNova 6.9 Flash**（`sensenova-6.9-flash`），支持模型仍为 6 款——SenseNova 6.9 Flash、SenseNova 6.8 Flash Lite、SenseNova U1.6 Lite、DeepSeek V4.1 Flash、GLM-5.3、Kimi K3；新模型 1M 上下文、单次生成上限默认 65536、范围 1–393216，支持图像输入（URL 单张最大 128 MiB、Base64 单张最大 32 MiB、请求体最大 300 MiB），思考模式默认开启且可通过 `thinking.type=disabled` 或 `reasoning_effort=none` 关闭，`reasoning_effort` 默认 `high`，可选 `low` / `high` / `max`（`minimal` 映射为 `low`，`medium`、`xhigh` 映射为 `high`）；两类积分池额度（通用池滚动 5 小时 120,000 积分、滚动周 1,200,000 积分；Flash-Lite 专属池 60,000 / 600,000 积分）、扣减顺序与其余模型的规格均未变
 - 2026/12/14：DeepSeek 的 **deepseek-flash** 升级为 **DeepSeek-V4.1-Flash-1214**（原 DeepSeek-V4.1-Flash-1017），模型名与调用方式不变，旧模型名 `deepseek-v4-flash`、`deepseek-v4-flash-vision-exp` 的请求同样由 DeepSeek-V4.1-Flash-1214 提供服务并按 Flash 价格计费；1M 上下文、支持图像理解与思考模式切换的能力未变。峰谷价格仍为空闲时段缓存命中 0.02 / 未命中 1 / 输出 4、高峰时段 0.04 / 2 / 8 元每百万 tokens，deepseek-v4-pro（DeepSeek-V4-Pro-0813）的价格、Search 与 Fetch、文件解析与 OCR、语音接口价格均未变
 - 2026/12/14：MiniMax 的语言模型新增 **MiniMax-M4-Highspeed**——MiniMax-M4 的高速版，同等效果、输出速度约为 M4 的 2~3 倍，仅对按量付费开放，M Plan 四档均不含该模型；其按量计费价格为输入 10.00、输出 40.00、缓存读取 0.60 元每百万 tokens（国际版 \$1.60 / \$6.20 / \$0.10）。MiniMax-M4（5.00 / 20.00 / 0.30）、MiniMax-Internal-Model（5.00 / 20.00 / 0.30）与 MiniMax-M3.1-Flash（1.00 / 4.00 / 0.10）的价格均未变，M Plan 四档价格与额度亦未变
