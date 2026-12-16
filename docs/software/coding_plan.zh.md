@@ -315,6 +315,7 @@
 
 ## 更新历史
 
+- 2026/12/17：阿里云百炼的 **glm-5.3-prime**（非思考和思考模式、不区分 Token 阶梯）新增国际部署价格：输入 **20.42 元**、输出 **64.17 元**每百万 Token，无免费额度；上下文缓存命中按输入单价的 **20%**（新加坡国际部署范围与美国（弗吉尼亚）部署）或 **25%**（全球部署及其他情况）计费。百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变
 - 2026/12/17：火山方舟新增 **DeepSeek-V4.1-Flash-Economy** 的 1214 快照 `deepseek-v4-1-flash-economy-261214`：1024K 上下文、384K 最大输出、最大 RPM 3000 / TPM 5,000,000、最大并发 15（每 1M TPM），支持深度思考、文本生成、多模态理解、工具调用与结构化输出，并提供 Responses、Chat 与 Messages API；Coding Plan 与 Agent Plan 的档位、价格、支持模型名单与抵扣系数均未变
 - 2026/12/17：OpenCode Go 不再提供 **Muse Spark 1.3 Contributor** 与 **Muse Spark 1.2 Contributor**，模型库由 31 款减至 **29 款**；两模型不再需要开启「Allow paid endpoints that train on request data」，需开启该开关的受限模型仅剩 **Beam Contributor**。三档套餐价格（Go \$10、Go Plus \$40、Go Teams 每人 \$20 每月）与其余模型的 token 价格、月额度均未变
 - 2026/12/16：阿里云百炼模型调用价格与上下文缓存支持的模型名单新增快手万擎部署的 **vanchin/deepseek-v4.1-flash-1017** 与 **vanchin/deepseek-v4.1-flash-1214**：输入 **2 元**、输出 **8 元**每百万 Tokens，无免费额度，上下文缓存命中按输入单价的 **2%** 计费。百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变
