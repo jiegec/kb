@@ -315,6 +315,7 @@
 
 ## 更新历史
 
+- 2026/12/16：阿里云百炼模型调用价格与上下文缓存支持的模型名单新增快手万擎部署的 **vanchin/deepseek-v4.1-flash-1017** 与 **vanchin/deepseek-v4.1-flash-1214**：输入 **2 元**、输出 **8 元**每百万 Tokens，无免费额度，上下文缓存命中按输入单价的 **2%** 计费。百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变
 - 2026/12/16：OpenCode Go 的 **Muse Ember 1.1** 不再以限时免费版提供，也不再作为 **Muse Ember 1.1 Free** 单独列出：限时免费模型现仅剩 **SubQ Savant 1.4 Free**（另有免费不限时的 Beam Contributor 与限时额度无限制的 Iceman Contributor Free）；该模型仍不用于训练（Model training 为 Not used），数据保留 30 天，可用地区限于 Meta 地理使用政策（Geographic Use Policy）允许的范围。三档套餐价格（Go \$10、Go Plus \$40、Go Teams 每人 \$20 每月）与其余模型的 token 价格、月额度均未变
 - 2026/12/16：OpenCode Go 的受限模型 **DeepSeek V4.1 Flash** 更新为 **DeepSeek V4.1 Flash 1214**：需由 owner / admin 在 Settings › Privacy 的 Regions 中选 Global，数据保留 0 天；token 价格仍为空闲时段 \$0.15 / \$0.60 / \$0.003、高峰时段 \$0.30 / \$1.20 / \$0.006 每 1M tokens，月使用额度 Go \$100 / Go Plus \$200 / Go Teams \$105 不变。三档套餐价格（Go \$10、Go Plus \$40、Go Teams 每人 \$20 每月）与其余模型的 token 价格、月额度均未变
 - 2026/12/16：火山方舟把 DeepSeek-V4.1-Flash 的 1214 快照模型标识由 `deepseek-v4-1-flash-1214-261214` 改为 `deepseek-v4-1-flash-261214`，并不再列出 1214 版 Economy 快照 `deepseek-v4-1-flash-1214-economy-261214`（Economy 的 `deepseek-v4-1-flash-economy-261017` 仍保留）；该快照 1024K 上下文、384K 最大输出、最大 RPM 3000 / TPM 5,000,000 与最大并发 5 均未变。Coding Plan 与 Agent Plan 的档位、价格、支持模型名单（仍含 DeepSeek-V4.1-Flash-1214 与 DeepSeek-V4.1-Flash-Economy）及抵扣系数均未变
