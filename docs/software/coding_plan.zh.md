@@ -316,6 +316,7 @@
 
 ## 更新历史
 
+- 2026/12/17：阿里云百炼的 **deepseek-v4.1-flash** 仅支持隐式缓存，传入 `cache_control` 不会创建显式缓存；使用 Chat Completions 时，可通过 `usage.prompt_tokens_details.cached_tokens` 查看命中的 Token 数。该模型的按量计费价格、免费额度与缓存命中折扣不变；百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变
 - 2026/12/17：快手万擎（StreamLake/Vanchin，KwaiKAT Coding Plan 所在平台）的模型列表新增 **DeepSeek-V4.1-Flash-1214**（多模态：深度思考、图像理解，1M token 上下文、1024K 最大输入、384K 最大输出，支持工具调用、结构化输出、前缀续写与隐式上下文缓存，默认限流 RPM 30 / TPM 300,000）；**MiniMax-M2.7** 标记停止服务（原 200K 上下文、128K 最大输出，默认限流 RPM 30 / TPM 300,000）。仍在服务的模型单价与默认限流未变；万擎按量计费的模型目录未说明这些变化是否影响 KwaiKAT Coding Plan 套餐额度
 - 2026/12/17：MiniMax 国际版新增 **美国托管（US Hosting）**选项（由合作伙伴提供，仅按量付费）：**MiniMax-M4** 与 **MiniMax-M4-Highspeed** 可通过专用美国端点 `api-us.minimax.io` 调用，请求在美国解密并仅路由至美国境内推理基础设施，默认启用零数据保留（ZDR）；国际版价格分别为 MiniMax-M4 \$1.20 / \$4.65 / \$0.075、MiniMax-M4-Highspeed \$2.40 / \$9.30 / \$0.15（输入 / 输出 / 缓存读取每 1M tokens）。中国站按量价格与 M Plan 四档的价格、额度、支持模型均未变
 - 2026/12/17：Command Code 的 **SubQ Savant 1.4** 免费版（4.2M 上下文，Go、GOAT、Pro 三档一致提供）限时免费期至 2026-12-17 00:00 PST（即 08:00 UTC）结束：GOAT 与 Pro 的套餐模型表不再标注截止时间，也不再以划线显示输入 / 输出 / 缓存读取原价（\$0.10 / \$0.50 / \$0.01 每 1M tokens），仅以 Free 显示；各套餐的免费模型清单与等效用量表不再列出该免费版，免费版仍与付费版并列。付费版价格与月额度（Go \$6 / GOAT \$15 / Pro \$25）、各套餐价格与模型库（116 款）均未变
