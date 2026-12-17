@@ -133,7 +133,8 @@
     - deepseek-v4.1-flash-1214（推理模型、视觉理解、文本生成）：个人版与团队版均支持，OpenCode 与 OpenClaw 接入配置同步加入该模型（上下文窗口 1,000,000 tokens、单次输出上限 65,536 tokens）；按量计费与 deepseek-v4.1-flash 相同——华北 2（北京）与全球部署忙时输入 2 元 / 闲时 1 元、忙时输出 8 元 / 闲时 4 元每百万 Token，华北 2（北京）含 100 万 Token 免费额度；国际部署忙时输入 2.188 元 / 闲时 1.094 元、忙时输出 8.75 元 / 闲时 4.375 元每百万 Token；上下文缓存命中按输入单价的 2% 计费
     - qwen4-max 为推理、视觉理解、文本生成模型，上下文 1,000,000 tokens；非思考模式单次输出上限 131,072 tokens，思考与最终回答合计上限 262,144 tokens，默认 `reasoning_effort=high`、`thinking_budget=131072`。该模型同时开放按量调用：输入 **10** 元、输出 **30** 元每百万 Token（中国站全球部署，华北2（北京）免费额度 100 万 Token；国际部署与美国（弗吉尼亚）部署均为 10.938 / 32.813 元），缓存创建（5 分钟）12.5 元、创建（1 小时）20 元、显式与隐式缓存命中 0.5 元每百万 Token（国际与美国（弗吉尼亚）部署均为 13.672 / 21.875 / 0.547 元），缓存单价不按标准输入单价的固定比例计算；原 qwen4-max-preview 的模型 ID 仍可正常调用，请求自动路由至 qwen4-max，Credits 抵扣与用量统计均按 qwen4-max 计算
     - qwen4-max-preview（别名 qwen4.0-max-preview）为预览模型，预览期 2026-11-11 10:00 至 2026-11-25 10:00（UTC+8），已随预览期结束下线并从支持模型名单移除；预览期的 **2 折**与个人版夜间再 4 折权益不再适用，调用按 qwen4-max 标准价格计费
-    - 限时夜间折扣（每晚 22:00–次日 08:00）：qwen3.8-max、qwen3.8-flash 的 Credits 消耗 4 折；deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 5 折
+    - 限时夜间折扣（每晚 22:00–次日 08:00）：qwen3.8-max、qwen3.8-flash 的 Credits 消耗 4 折
+    - 限时空闲时段折扣：UTC+8 周一至周五 9:00–12:00、14:00–18:00 为高峰时段，其余时段为空闲时段，周末（含调休补班的周末）及中国法定节假日全天为空闲时段；调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 的 Credits 消耗享 5 折
     - decision-model（领域模型 - 决策模型，文本生成、视觉理解）调用消耗 Credits，按量计费输入 **0.3 元** 每百万 Token（新加坡部署 **0.306 元**），华北2（北京）另有 **100 万 Token** 免费额度；预览版 decision-model-preview 已于 2026-12-14 下线，模型能力表与按量计费价格表中不再提供该模型，其限时免费、调用不消耗 Credits 的权益同时结束
 - [阿里云百炼 Token Plan（团队版）](https://help.aliyun.com/zh/model-studio/token-plan-overview)
     - 标准坐席 ¥150/坐席/月（25,000 Credits）、高级坐席 ¥550（100,000）、尊享坐席 ¥1,298（250,000）；共享用量包 ¥5,000/个（625,000 Credits）；其中标准坐席原价 ¥198/坐席/月，现按限时价 ¥150/坐席/月计
@@ -143,7 +144,7 @@
     - 1 Credit 对应 API 价格（隐式缓存）：256K 以内上下文 0.01–0.02 元，256K–1M 0.04–0.08 元
     - 地域：Token Plan 团队版目前仅支持**华北2（北京）**地域，如需从海外调用须自行确认符合当地法律法规要求
     - 支持模型：auto、qwen4-max、qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.6-plus、qwen3.6-flash、qwen-image-2.0、qwen-image-2.0-pro、qwen-image-3.0-pro、qwen-audio-3.0-tts-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-asr-flash、wan2.7-image、wan2.7-image-pro、wan3.0-video、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、kimi-k3.1-pro、kimi-k2.7-code、kimi-k2.6、kimi-k2.5、glm-5.4、glm-5.3、glm-5.2、glm-5.1、glm-5、MiniMax-M2.5、happyhorse-1.1-i2v、happyhorse-1.1-t2v、happyhorse-1.1-r2v、happywan、decision-model
-    - 限时夜间折扣（每晚 22:00–次日 08:00）：deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 的 Credits 消耗享 5 折
+    - 限时空闲时段五折：UTC+8 周一至周五 9:00–12:00、14:00–18:00 为高峰时段，其余时段为空闲时段，周末（含调休补班的周末）及中国法定节假日全天为空闲时段；调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash，Credits 消耗享 5 折优惠
 - [腾讯云大模型 Token Plan](https://cloud.tencent.com/act/pro/tokenplan)
     - 企业版专业套餐：1 元/100 积分，单次购买最低 5 万积分（500 元/月）；轻享套餐：2 元/百万 tokens
     - 企业版支持模型（广州/新加坡略有差异）：Auto、Hy4 flash、Hy4、GLM-5.4、GLM-5.3-FlashX、GLM-5.3、GLM-5.3-Flash、GLM-5.2、Kimi K3.1 Pro、Kimi K3.1 Pro HighSpeed、Kimi K2.8 Preview、Kimi K2.7 Code（2027-01-07 下线）、Kimi K2.7 Code HighSpeed（2027-01-07 下线）、Kimi K3、Kimi-K2.6、MiniMax-M4-Highspeed、MiniMax-M4、MiniMax-M3.1-Flash、MiniMax-M3、DeepSeek-V4-Pro、DeepSeek-V4-Pro 0813 正式版、DeepSeek-V4.1-Flash（非原厂直供）、DeepSeek-V4.1-Flash-1017（非原厂直供）、DeepSeek-V4.1-Flash-1214（非原厂直供）、DeepSeek-V4.1-Flash-1214 原厂直供、DeepSeek-V4-Flash 0731 正式版 原厂直供（2026-12-10 下线）、DeepSeek-V4-Pro 0813 正式版 原厂直供、DeepSeek-V4-Flash-Vision-Exp 原厂直供（2026-12-10 下线）、MiMo-V2.6-Pro、MiMo-V2.6-Flash、Step 5
@@ -316,6 +317,7 @@
 
 ## 更新历史
 
+- 2026/12/18：阿里云百炼调整峰谷计费时段：忙时改为 UTC+8 周一至周五 9:00–12:00、14:00–18:00，其余时段为闲时，周末（含调休补班的周末）及中国法定节假日全天为闲时（此前为每日 08:00–22:00 忙时、22:00–次日 08:00 闲时）；各模型忙时 / 闲时单价未变。Token Plan 个人版的限时夜间折扣（22:00–次日 08:00）改为仅覆盖 qwen3.8-max、qwen3.8-flash（Credits 消耗 4 折），deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 改为在空闲时段享 5 折；团队版的 deepseek 模型 5 折优惠同样改为空闲时段适用（原为每晚 22:00–次日 08:00）。两版套餐的档位、价格、Credits 额度与支持模型名单均未变
 - 2026/12/17：阿里云百炼调整 Qwen-Omni 实时系列的输出计费：输出语音时，**Qwen3.8-Omni-Flash-Realtime** 与 **Qwen3.5-Omni-Realtime** 系列的音频及对应文本分别按音频输出和文本输出单价计费（此前 Qwen3.5-Omni-Realtime 系列仅对音频计费，对应文本不计费）；模型调用价格表中相应输出计费列由「文本+音频 仅音频计费」改为「音频」，各列价格数值未变。百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变
 - 2026/12/17：阿里云百炼的 **deepseek-v4.1-flash** 仅支持隐式缓存，传入 `cache_control` 不会创建显式缓存；使用 Chat Completions 时，可通过 `usage.prompt_tokens_details.cached_tokens` 查看命中的 Token 数。该模型的按量计费价格、免费额度与缓存命中折扣不变；百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变
 - 2026/12/17：快手万擎（StreamLake/Vanchin，KwaiKAT Coding Plan 所在平台）的模型列表新增 **DeepSeek-V4.1-Flash-1214**（多模态：深度思考、图像理解，1M token 上下文、1024K 最大输入、384K 最大输出，支持工具调用、结构化输出、前缀续写与隐式上下文缓存，默认限流 RPM 30 / TPM 300,000）；**MiniMax-M2.7** 标记停止服务（原 200K 上下文、128K 最大输出，默认限流 RPM 30 / TPM 300,000）。仍在服务的模型单价与默认限流未变；万擎按量计费的模型目录未说明这些变化是否影响 KwaiKAT Coding Plan 套餐额度
