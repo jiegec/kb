@@ -190,7 +190,7 @@
     - 档位调整（2026-11-20）：Mini 档（49 RMB / 400M Credit）已停止新购；Max 档由 699 RMB / 40000M Credit 调整为 399 RMB / 20000M Credit；2026-11-20 前已订阅 Mini 或旧 Max 档的用户，原套餐的额度与价格在订阅期内保持不变
     - 分时段扣减：调用 step-5 时，高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，其余时间为低谷时段按常规扣减；部分历史订阅不受该规则约束
     - 加油包（仅向已订阅用户开放，有效期 30 天、与套餐有效期分别计算）：小油包 49 RMB / 400M Credit、大油包 99 RMB / 1600M Credit；套餐 Credit 与加油包 Credit 同时存在时优先扣减先到期的额度
-    - 支持模型（国内版 9 款）：step-5（面向 Agentic Work 的最新旗舰模型）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr、step-router-v1（在 deepseek-v4-pro 和 step-3.5-flash 之间智能路由）；国际版 Step Plan 支持 6 款，为 step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr，不含 stepaudio-2.5-realtime、stepaudio-2.5-chat 与 step-router-v1
+    - 支持模型（国内版 8 款）：step-5（面向 Agentic Work 的最新旗舰模型）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr；国际版 Step Plan 支持 6 款，为 step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr，不含 stepaudio-2.5-realtime、stepaudio-2.5-chat；两版均不再提供 step-router-v1
 - [小米 MiMo Token Plan 个人版](https://platform.xiaomimimo.com/#/docs/tokenplan/subscription)
     - Lite（39 RMB 或 6 USD 每月）：41 亿 Credits 每月；Standard（99 RMB 或 16 USD）：110 亿；Pro（329 RMB 或 50 USD）：380 亿；Max（659 RMB 或 100 USD）：820 亿
     - 支持模型（6 款，Pro 与 Max 另支持 mimo-v2.6-pro-ultraspeed）：MiMo-V2.6-Pro、MiMo-V2.6-Flash、MiMo-V2.5-ASR、MiMo-V2.5-TTS-VoiceClone、MiMo-V2.5-TTS-VoiceDesign、MiMo-V2.5-TTS
@@ -318,6 +318,7 @@
 
 ## 更新历史
 
+- 2026/12/18：阶越星辰 **国内版 Step Plan** 的支持模型移除智能路由模型 **step-router-v1**（原在 deepseek-v4-pro 和 step-3.5-flash 之间智能路由），国内版支持模型由 9 款减至 **8 款**，覆盖文本、推理与语音场景；国际版仍为 6 款（step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr）。两版套餐档位与价格（Plus 99 / Pro 199 / Max 399 元每月，1,600M / 8,000M / 20,000M Credit）、分时段扣减（仅适用于 step-5）与加油包规则均未变
 - 2026/12/18：火山方舟 **Agent Plan 个人版** 的图片生成模型 **doubao-seedream-5.5** 新增高像素输出图档位：输出图 4.63M < 像素 ≤ 8.30M 为 **260 AFP/张**（≤2.61M 像素 65 AFP/张、2.61M～4.63M 像素 115 AFP/张不变）；输入图仍为 25 AFP/张。四档套餐价格（Small 40 / Medium 200 / Large 500 / Max 1000 元每月）、AFP 额度、其余图片/视频/语音模型与 Harness 的抵扣系数、Coding Plan 档位与价格均未变
 - 2026/12/18：火山方舟 **Coding Plan 个人版** 与 **Agent Plan 个人版** 不再提供 **Kimi-K3**（此前标注「即将下线」）：Coding Plan 的支持模型与 1M 上下文支持名单、Agent Plan 的 AFP 抵扣系数表均移除该模型，Coding Plan 模型库（Auto 之外）由 15 款减至 **14 款**；Agent Plan 的 Kimi-K3 原抵扣系数为 10。两档套餐的档位与价格（Coding Plan Lite 40 / Pro 200 元每月；Agent Plan Small 40 / Medium 200 / Large 500 / Max 1000 元每月）、AFP 额度、其余模型的抵扣系数与规格均未变
 - 2026/12/18：阶越星辰 Step Plan 的支持模型移除 **Step 5 Preview**（面向真实任务的新一代旗舰基模）：国内版由 10 款减至 **9 款**、国际版由 7 款减至 **6 款**，国际版现为 step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr，国内版仍含 stepaudio-2.5-realtime、stepaudio-2.5-chat 与 step-router-v1；分时段扣减现仅适用于 **step-5**——高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍
