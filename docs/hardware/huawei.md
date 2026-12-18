@@ -489,6 +489,7 @@ Pura X 版本：丝印 Hi36C0 GFCV111
 - 1x 大核（带 SMT，2.70 GHz，0xd06），3x 中核（带 SMT，2.15 GHz，0xd47），4x 小核（无 SMT，1.62 GHz，0xd24），共 8 核 12 线程
 - Features: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti
 - GPU: Maleoon 935F, 3CU（T93S 为同规格平板版，3CU；T93SD 为 2CU）
+- 丝印：Hi36D0G-GPCV100
 
 来源：
 
@@ -496,6 +497,7 @@ Pura X 版本：丝印 Hi36C0 GFCV111
 - [HUAWEI Pura 90 Pro Max 规格参数](https://consumer.huawei.com/cn/phones/pura90-pro-max/specs/)
 - [HUAWEI SCA-LX9 Geekbench 7](https://browser.geekbench.com/v7/cpu/722104)
 - [HUAWEI VOL-AL00（Pura X View）Geekbench 7](https://browser.geekbench.com/v7/cpu/725112)
+- [Kirin9030S=Hi36D0G](https://www.bilibili.com/opus/1283135485601906758)
 
 #### 麒麟 XE90
 
