@@ -9,8 +9,8 @@
 - 档位（RMB 每月）：Andante 49、Moderato 99、Allegretto 199、Allegro 699
 - 订阅续购：因算力资源紧张，优先保障订阅中用户的使用体验；2026-08-20 00:00 前可续订，逾期无法直接购买
 - Kimi Code 当前由旗舰 K3.1 Pro 系列模型驱动（3T 级别参数，支持最高 1M 上下文，在代码、3D 创作、金融研究与长程 Agent 能力上较 K3 提升显著），按任务对效果与速度的需求提供普速版与高速版两种选择；兼容 Kimi Code CLI、Claude Code、VS Code 等主流 Agent 工具
-- 模型 ID 与会员档位要求（共 6 个，OpenAI 兼容与 Anthropic 兼容两种协议通用；其中 `k3`、`k3-256k` 将于 2026-12-18 20:00（UTC+8）从 Kimi Code Plan 下线）：`k3.1-pro`、`k3`、`k3-256k` 需 Moderato / Plus 及以上会员，其中 1M 上下文需 Allegretto / Pro 及以上会员；`k3.1-pro` 仅支持思考模式、默认 `max`，关闭思考的请求会被拒绝；`k3.1-pro-highspeed`（输出速度约为 `k3.1-pro` 的 2–3 倍、额度消耗约为 2 倍，支持最高 1M 上下文）需 Allegretto / Pro 及以上会员；`kimi-for-coding`（K2.8 Preview）需 Andante / Plus 及以上会员；`kimi-for-coding-highspeed`（K2.7 Code 高速版）需 Allegretto / Pro 及以上会员
-- 模型下线安排：**K3** 与 **K3 256K**（`k3`、`k3-256k`）于 **2026-12-18 20:00（UTC+8）** 从 Kimi Code Plan 下线，官方建议提前将会话或配置切换至 **K3.1 Pro**（`k3.1-pro`）或其他可用模型
+- 模型 ID 与会员档位要求（共 6 个，OpenAI 兼容与 Anthropic 兼容两种协议通用；其中 `k3`、`k3-256k` 标注为即将从 Kimi Code Plan 下线）：`k3.1-pro`、`k3`、`k3-256k` 需 Moderato / Plus 及以上会员，其中 1M 上下文需 Allegretto / Pro 及以上会员；`k3.1-pro` 仅支持思考模式、默认 `max`，关闭思考的请求会被拒绝；`k3.1-pro-highspeed`（输出速度约为 `k3.1-pro` 的 2–3 倍、额度消耗约为 2 倍，支持最高 1M 上下文）需 Allegretto / Pro 及以上会员；`kimi-for-coding`（K2.8 Preview）需 Andante / Plus 及以上会员；`kimi-for-coding-highspeed`（K2.7 Code 高速版）需 Allegretto / Pro 及以上会员
+- 模型下线安排：**K3** 与 **K3 256K**（`k3`、`k3-256k`）标注为即将从 Kimi Code Plan 下线，当前仍提供调用，尚未给出具体下线时间（此前公布的下线时间为 2026-12-18 20:00 UTC+8）；官方建议将会话或配置切换至 **K3.1 Pro**（`k3.1-pro`）或其他可用模型；其余 4 个模型 ID、会员档位要求与 API 价格均未变
 - API 接入点区分国内/海外：OpenAI 兼容（含 Chat Completions 与 Responses 两种协议，文档给出的 Responses 接入点为国内 `https://api.kimi.com/coding/v1/responses`）国内 `https://api.kimi.com/coding/v1`、海外 `https://api.kimi.ai/coding/v1`；Anthropic 兼容 国内 `https://api.kimi.com/coding/`、海外 `https://api.kimi.ai/coding/`；Kimi 开放平台 国内 `https://api.moonshot.cn/v1`、海外 `https://api.moonshot.ai/v1`
 - API 价格（RMB 每 1M tokens）：
     - [K3](https://platform.kimi.com/docs/pricing/chat-k3)：输入命中缓存 2、输入未命中缓存 20、输出 100，1M 上下文
@@ -318,6 +318,7 @@
 
 ## 更新历史
 
+- 2026/12/18：Kimi Code Plan 的 **K3** 与 **K3 256K**（`k3`、`k3-256k`）仍标注为即将下线并继续提供调用，具体下线时间尚未给出（此前公布的下线时间为 2026-12-18 20:00 UTC+8）；模型 ID 仍为 6 个，会员档位要求、四档订阅价格（Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 元每月）与 API 价格（K3 缓存命中输入 2 / 未命中输入 20 / 输出 100，K2.7-Code 1.3 / 6.5 / 27，K2.7-Code-HighSpeed 2.6 / 13.0 / 54 元每 1M tokens）均未变
 - 2026/12/18：商汤 SenseNova TokenPlan 的 **DeepSeek V4.1 Flash**（`deepseek-flash`）升级至 **1214 版**：强化 Computer Use 能力（在适配的 Agent 框架下授权后可自主完成跨应用多步骤任务）、Vibe Coding 能力（支持从零构建游戏与 3D 项目、用少量提示与素材还原复杂动态场景），并优化并行工具调用以缩短编程与长程任务的端到端耗时；模型 ID、1M 上下文、单次输出默认 131072（范围 1–393216）、图像输入限制与思考模式参数、两类积分池额度及套餐规则均未变
 - 2026/12/18：商汤 SenseNova TokenPlan 不再提供 **Kimi K3**（`kimi-k3`），支持模型由 6 款减至 **5 款**——SenseNova 6.9 Flash、SenseNova 6.8 Flash Lite、SenseNova U1.6 Lite、DeepSeek V4.1 Flash、GLM-5.3；Kimi K3 的模型说明与调用文档一并移除。两类积分池额度（通用池滚动 5 小时 120,000 积分、滚动周 1,200,000 积分；Flash-Lite 专属池 60,000 / 600,000 积分）、扣减顺序与其余模型的规格均未变
 - 2026/12/18：阶越星辰 **国内版 Step Plan** 的支持模型移除智能路由模型 **step-router-v1**（原在 deepseek-v4-pro 和 step-3.5-flash 之间智能路由），国内版支持模型由 9 款减至 **8 款**，覆盖文本、推理与语音场景；国际版仍为 6 款（step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr）。两版套餐档位与价格（Plus 99 / Pro 199 / Max 399 元每月，1,600M / 8,000M / 20,000M Credit）、分时段扣减（仅适用于 step-5）与加油包规则均未变
