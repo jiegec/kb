@@ -222,7 +222,7 @@
     - 扣减顺序：使用 Flash-Lite 时先扣专属积分，专属积分用尽后再扣通用积分（通用积分未耗尽即可继续使用 Flash-Lite）；使用其他模型只扣通用积分
     - Flash-Lite 消费返赠活动于 2026-10-27 下线：活动期间每实际消耗 1 积分 Flash-Lite 专属积分返赠 1 通用积分（按自然日汇总、每小时结算到账、每笔自到账起 30 天有效、不占用滚动 5 小时与滚动周额度）；已到账的返赠积分余额与有效期保持不变，切换前已计入返赠的消费仍按原规则结算
     - 通用积分额度上调生效时，系统统一将各用户的通用积分窗口可用额度重置为新上限；Flash-Lite 专属积分的可用额度不变
-    - 支持模型（6 款）：SenseNova 6.9 Flash、SenseNova 6.8 Flash Lite、SenseNova U1.6 Lite、DeepSeek V4.1 Flash、GLM-5.3、Kimi K3；图片模型 SenseNova U1.5 Lite 与 SenseNova U1.5 Fast 已由 SenseNova U1.6 Lite 取代
+    - 支持模型（5 款）：SenseNova 6.9 Flash、SenseNova 6.8 Flash Lite、SenseNova U1.6 Lite、DeepSeek V4.1 Flash、GLM-5.3；图片模型 SenseNova U1.5 Lite 与 SenseNova U1.5 Fast 已由 SenseNova U1.6 Lite 取代
     - SenseNova U1.6 Lite（`sensenova-u1.6-lite`）为日日新最新一代图片创作模型，强化美学表现与自然质感，增强图中文字自修正能力，支持文字描述与区域定位两种图片编辑方式；同步图片生成接口支持 2K / 4K 尺寸与 `self_correction` 参数
     - GLM-5.3（`glm-5.3`）：智谱新一代旗舰模型，面向大型代码库开发、终端操作、端到端项目与代码安全分析等复杂软件工程和 Agent 任务；1M 上下文，单次生成上限默认 65536、范围 1–131072，思考模式始终开启（`thinking.type` 仅接受 `enabled`，传入 `disabled` 会报错，`reasoning_effort` 可选 `low` / `high` / `max`），仅支持文本输入，`tool_choice` 支持 `required`
     - SenseNova 6.9 Flash（`sensenova-6.9-flash`）：1M 上下文，单次生成上限默认 65536、范围 1–393216，支持图像输入（JPG / JPEG / PNG / WebP，可传公网 URL 或 Base64 Data URL；URL 单张最大 128 MiB、Base64 单张最大 32 MiB、整次请求体最大 300 MiB）；思考模式默认开启，可通过 `thinking.type` 设为 `disabled` 或 `reasoning_effort` 设为 `none` 关闭，`reasoning_effort` 默认 `high`，可选 `low` / `high` / `max`（`minimal` 映射为 `low`，`medium`、`xhigh` 映射为 `high`），Responses 协议不支持传入 `thinking` 字段；日常任务官方仍推荐 SenseNova 6.8 Flash Lite，复杂长链路、专业交付与视觉理解任务推荐 SenseNova 6.9 Flash
@@ -318,6 +318,7 @@
 
 ## 更新历史
 
+- 2026/12/18：商汤 SenseNova TokenPlan 不再提供 **Kimi K3**（`kimi-k3`），支持模型由 6 款减至 **5 款**——SenseNova 6.9 Flash、SenseNova 6.8 Flash Lite、SenseNova U1.6 Lite、DeepSeek V4.1 Flash、GLM-5.3；Kimi K3 的模型说明与调用文档一并移除。两类积分池额度（通用池滚动 5 小时 120,000 积分、滚动周 1,200,000 积分；Flash-Lite 专属池 60,000 / 600,000 积分）、扣减顺序与其余模型的规格均未变
 - 2026/12/18：阶越星辰 **国内版 Step Plan** 的支持模型移除智能路由模型 **step-router-v1**（原在 deepseek-v4-pro 和 step-3.5-flash 之间智能路由），国内版支持模型由 9 款减至 **8 款**，覆盖文本、推理与语音场景；国际版仍为 6 款（step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr）。两版套餐档位与价格（Plus 99 / Pro 199 / Max 399 元每月，1,600M / 8,000M / 20,000M Credit）、分时段扣减（仅适用于 step-5）与加油包规则均未变
 - 2026/12/18：火山方舟 **Agent Plan 个人版** 的图片生成模型 **doubao-seedream-5.5** 新增高像素输出图档位：输出图 4.63M < 像素 ≤ 8.30M 为 **260 AFP/张**（≤2.61M 像素 65 AFP/张、2.61M～4.63M 像素 115 AFP/张不变）；输入图仍为 25 AFP/张。四档套餐价格（Small 40 / Medium 200 / Large 500 / Max 1000 元每月）、AFP 额度、其余图片/视频/语音模型与 Harness 的抵扣系数、Coding Plan 档位与价格均未变
 - 2026/12/18：火山方舟 **Coding Plan 个人版** 与 **Agent Plan 个人版** 不再提供 **Kimi-K3**（此前标注「即将下线」）：Coding Plan 的支持模型与 1M 上下文支持名单、Agent Plan 的 AFP 抵扣系数表均移除该模型，Coding Plan 模型库（Auto 之外）由 15 款减至 **14 款**；Agent Plan 的 Kimi-K3 原抵扣系数为 10。两档套餐的档位与价格（Coding Plan Lite 40 / Pro 200 元每月；Agent Plan Small 40 / Medium 200 / Large 500 / Max 1000 元每月）、AFP 额度、其余模型的抵扣系数与规格均未变
