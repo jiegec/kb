@@ -188,9 +188,9 @@
 - [阶越星辰 Step Plan](https://platform.stepfun.com/docs/zh/step-plan/overview) | [套餐与计费](https://platform.stepfun.com/docs/zh/step-plan/pricing)
     - Plus 99 RMB 每月（1600M Credit）、Pro 199（8000M）、Max 399（20000M）；季付 269 / 539 / 1129、年付 936 / 1860 / 4266 RMB（季付与年付一次性支付，Credit 仍按月分 3 次与 12 次发放）
     - 档位调整（2026-11-20）：Mini 档（49 RMB / 400M Credit）已停止新购；Max 档由 699 RMB / 40000M Credit 调整为 399 RMB / 20000M Credit；2026-11-20 前已订阅 Mini 或旧 Max 档的用户，原套餐的额度与价格在订阅期内保持不变
-    - 分时段扣减：调用 step-5 或 step-5-preview 时，高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，其余时间为低谷时段按常规扣减；部分历史订阅不受该规则约束
+    - 分时段扣减：调用 step-5 时，高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，其余时间为低谷时段按常规扣减；部分历史订阅不受该规则约束
     - 加油包（仅向已订阅用户开放，有效期 30 天、与套餐有效期分别计算）：小油包 49 RMB / 400M Credit、大油包 99 RMB / 1600M Credit；套餐 Credit 与加油包 Credit 同时存在时优先扣减先到期的额度
-    - 支持模型（国内版 10 款）：step-5（面向 Agentic Work 的最新旗舰模型）、step-5-preview（面向真实任务的新一代旗舰基模）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr、step-router-v1（在 deepseek-v4-pro 和 step-3.5-flash 之间智能路由）；国际版 Step Plan 支持 7 款，为 step-5、step-5-preview、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr，不含 stepaudio-2.5-realtime、stepaudio-2.5-chat 与 step-router-v1
+    - 支持模型（国内版 9 款）：step-5（面向 Agentic Work 的最新旗舰模型）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr、step-router-v1（在 deepseek-v4-pro 和 step-3.5-flash 之间智能路由）；国际版 Step Plan 支持 6 款，为 step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr，不含 stepaudio-2.5-realtime、stepaudio-2.5-chat 与 step-router-v1
 - [小米 MiMo Token Plan 个人版](https://platform.xiaomimimo.com/#/docs/tokenplan/subscription)
     - Lite（39 RMB 或 6 USD 每月）：41 亿 Credits 每月；Standard（99 RMB 或 16 USD）：110 亿；Pro（329 RMB 或 50 USD）：380 亿；Max（659 RMB 或 100 USD）：820 亿
     - 支持模型（6 款，Pro 与 Max 另支持 mimo-v2.6-pro-ultraspeed）：MiMo-V2.6-Pro、MiMo-V2.6-Flash、MiMo-V2.5-ASR、MiMo-V2.5-TTS-VoiceClone、MiMo-V2.5-TTS-VoiceDesign、MiMo-V2.5-TTS
@@ -318,6 +318,7 @@
 
 ## 更新历史
 
+- 2026/12/18：阶越星辰 Step Plan 的支持模型移除 **Step 5 Preview**（面向真实任务的新一代旗舰基模）：国内版由 10 款减至 **9 款**、国际版由 7 款减至 **6 款**，国际版现为 step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr，国内版仍含 stepaudio-2.5-realtime、stepaudio-2.5-chat 与 step-router-v1；分时段扣减现仅适用于 **step-5**——高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍
 - 2026/12/18：Command Code 的 **SubQ Savant 1.4** 免费版已下线，Go、GOAT 与 Pro 三档均不再提供该免费版，仅保留付费版；模型库由 118 款减至 **117 款**（Go 由 70 款减至 **69** 款、GOAT 由 86 款减至 **85** 款、Pro 由 105 款减至 **104** 款）。付费版 token 价格（每 1M tokens，输入 / 输出 / 缓存读取）仍为 \$0.10 / \$0.50 / \$0.01（无缓存写入价），月额度 Go \$6 / GOAT \$15 / Pro \$25，预估请求数（5 小时 / 周 / 月）Go 2,650 / 5,290 / 8,820、GOAT 4,410 / 11,000 / 22,100、Pro 7,350 / 18,400 / 36,800；各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）与其余模型的 token 价格、月额度均未变
 - 2026/12/18：Command Code 新增 **Mistral 5 Flash** 与 **Mistral 5 Nano**（均为 1M 上下文，Go、GOAT、Pro 三档一致提供）：token 价格（每 1M tokens，输入 / 输出 / 缓存读取）Mistral 5 Flash **\$0.21 / \$0.60 / \$0.025**、Mistral 5 Nano **\$0.105 / \$0.30 / \$0.0125**（均无缓存写入价），月额度均为 Go **\$6** / GOAT **\$15** / Pro **\$25**（按新模型起计额度），预估请求数（5 小时 / 周 / 月）Mistral 5 Flash Go 1,170 / 2,340 / 3,900、GOAT 1,950 / 4,880 / 9,750、Pro 3,250 / 8,130 / 16,300，Mistral 5 Nano Go 2,340 / 4,680 / 7,800、GOAT 3,900 / 9,750 / 19,500、Pro 6,500 / 16,300 / 32,500；模型库由 116 款增至 **118 款**（Go 由 68 款增至 **70** 款、GOAT 由 84 款增至 **86** 款、Pro 由 103 款增至 **105** 款）。各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）与其余模型的 token 价格、月额度均未变
 - 2026/12/18：Command Code 的 **SubQ Savant 1.4** 免费版（4.2M 上下文，Go、GOAT、Pro 三档一致提供）在 Go 档套餐模型表中不再标注免费期截止时间，也不再以划线显示输入 / 输出 / 缓存读取原价（\$0.10 / \$0.50 / \$0.01 每 1M tokens），仅以 Free 显示；Go、GOAT、Pro 三档模型表现均仅以 Free 显示该免费版，免费版每次请求计费 \$0、不消耗额度。各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）、模型库（116 款）与其余模型的 token 价格、月额度均未变
