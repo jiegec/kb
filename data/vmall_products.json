@@ -4498,6 +4498,49 @@
           "launch_month": 10
         }
       ]
+    },
+    {
+      "product_id": "10086332748951",
+      "url": "https://www.vmall.com/product/10086332748951.html",
+      "name": "麦芒 50",
+      "title": "麦芒 50 512GB 雪域白 双卡 全网通版",
+      "launch_date": "2026年12月",
+      "launch_year": 2026,
+      "launch_month": 12,
+      "variants": [
+        {
+          "label": "默认",
+          "selected": "雪域白·512GB",
+          "color": "雪域白",
+          "capacity": "512GB",
+          "cpu": "麒麟8020",
+          "models": [
+            "YEW-AL90"
+          ],
+          "model": "YEW-AL90",
+          "marketing_name": "麦芒 50",
+          "title": "麦芒 50 512GB 雪域白 双卡 全网通版",
+          "launch_date": "2026年12月",
+          "launch_year": 2026,
+          "launch_month": 12
+        },
+        {
+          "label": "256GB",
+          "selected": "雪域白·256GB",
+          "color": "雪域白",
+          "capacity": "256GB",
+          "cpu": "麒麟8020",
+          "models": [
+            "YEW-AL90"
+          ],
+          "model": "YEW-AL90",
+          "marketing_name": "麦芒 50",
+          "title": "麦芒 50 256GB 雪域白 双卡 全网通版",
+          "launch_date": "2026年12月",
+          "launch_year": 2026,
+          "launch_month": 12
+        }
+      ]
     }
   ]
 }
