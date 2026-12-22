@@ -8,9 +8,9 @@
 
 - 档位（RMB 每月）：Andante 49、Moderato 99、Allegretto 199、Allegro 699
 - 订阅续购：因算力资源紧张，优先保障订阅中用户的使用体验；2026-08-20 00:00 前可续订，逾期无法直接购买
-- Kimi Code 当前由旗舰 K3.1 Pro 系列模型驱动（3T 级别参数，支持最高 1M 上下文，在代码、3D 创作、金融研究与长程 Agent 能力上较 K3 提升显著），按任务对效果与速度的需求提供普速版与高速版两种选择；兼容 Kimi Code CLI、Claude Code、VS Code 等主流 Agent 工具
-- 模型 ID 与会员档位要求（共 6 个，OpenAI 兼容与 Anthropic 兼容两种协议通用；其中 `k3`、`k3-256k` 标注为即将从 Kimi Code Plan 下线）：`k3.1-pro`、`k3`、`k3-256k` 需 Moderato / Plus 及以上会员，其中 1M 上下文需 Allegretto / Pro 及以上会员；`k3.1-pro` 仅支持思考模式、默认 `max`，关闭思考的请求会被拒绝；`k3.1-pro-highspeed`（输出速度约为 `k3.1-pro` 的 2–3 倍、额度消耗约为 2 倍，支持最高 1M 上下文）需 Allegretto / Pro 及以上会员；`kimi-for-coding`（K2.8 Preview）需 Andante / Plus 及以上会员；`kimi-for-coding-highspeed`（K2.7 Code 高速版）需 Allegretto / Pro 及以上会员
-- 模型下线安排：**K3** 与 **K3 256K**（`k3`、`k3-256k`）标注为即将从 Kimi Code Plan 下线，当前仍提供调用，尚未给出具体下线时间（此前公布的下线时间为 2026-12-18 20:00 UTC+8）；官方建议将会话或配置切换至 **K3.1 Pro**（`k3.1-pro`）或其他可用模型；其余 4 个模型 ID、会员档位要求与 API 价格均未变
+- Kimi Code 当前由 **K3.2 Flash** 与旗舰 **K3.1 Pro** 系列模型驱动：K3.2 Flash 支持 100 万上下文窗口，原生支持图片和视频输入，在代码、推理与 Agent 任务上平衡速度、成本与性能；K3.1 Pro 系列为 3T 级别参数模型，支持最高 1M 上下文，在代码、3D 创作、金融研究与长程 Agent 能力上较 K3 提升显著，按任务对效果与速度的需求提供普速版与高速版两种选择；兼容 Kimi Code CLI、Claude Code、VS Code 等主流 Agent 工具
+- 模型 ID 与会员档位要求（共 7 个，OpenAI 兼容与 Anthropic 兼容两种协议通用；其中 `k3`、`k3-256k` 标注为即将从 Kimi Code Plan 下线）：`k3.2-flash`（K3.2 Flash）需 Andante / Plus 及以上会员，支持最高 1M 上下文与 `low` / `high` / `max` 三档思考强度（默认 `high`），原生支持图片和视频输入；`k3.1-pro`、`k3`、`k3-256k` 需 Moderato / Plus 及以上会员，其中 1M 上下文需 Allegretto / Pro 及以上会员；`k3.1-pro` 仅支持思考模式、默认 `high`，关闭思考的请求会被拒绝；`k3.1-pro-highspeed`（输出速度约为 `k3.1-pro` 的 2–3 倍、额度消耗约为 2 倍，支持最高 1M 上下文）需 Allegretto / Pro 及以上会员；`kimi-for-coding`（K2.8 Preview）需 Andante / Plus 及以上会员；`kimi-for-coding-highspeed`（K2.7 Code 高速版）需 Allegretto / Pro 及以上会员
+- 模型下线安排：**K3** 与 **K3 256K**（`k3`、`k3-256k`）标注为即将从 Kimi Code Plan 下线，当前仍提供调用，尚未给出具体下线时间（此前公布的下线时间为 2026-12-18 20:00 UTC+8）；官方建议将会话或配置切换至 **K3.1 Pro**（`k3.1-pro`）或其他可用模型；其余 5 个模型 ID、会员档位要求与 API 价格均未变
 - API 接入点区分国内/海外：OpenAI 兼容（含 Chat Completions 与 Responses 两种协议，文档给出的 Responses 接入点为国内 `https://api.kimi.com/coding/v1/responses`）国内 `https://api.kimi.com/coding/v1`、海外 `https://api.kimi.ai/coding/v1`；Anthropic 兼容 国内 `https://api.kimi.com/coding/`、海外 `https://api.kimi.ai/coding/`；Kimi 开放平台 国内 `https://api.moonshot.cn/v1`、海外 `https://api.moonshot.ai/v1`
 - API 价格（RMB 每 1M tokens）：
     - [K3](https://platform.kimi.com/docs/pricing/chat-k3)：输入命中缓存 2、输入未命中缓存 20、输出 100，1M 上下文
@@ -321,6 +321,7 @@
 
 ## 更新历史
 
+- 2026/12/22：Kimi Code 新增 **K3.2 Flash**（`k3.2-flash`）：支持 100 万上下文窗口，原生支持图片和视频输入，在代码、推理与 Agent 任务上平衡速度、成本与性能；Andante / Plus 及以上会员可用，支持 `low` / `high` / `max` 三档思考强度（默认 `high`），日常任务推荐 `high` 档。模型 ID 由 6 个增至 **7 个**；`k3.1-pro` 的默认思考强度由 `max` 调整为 **`high`**；`k3` 与 `k3-256k` 仍标注为即将下线，具体下线时间未给出；四档订阅价格（Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 元每月）与其余模型的 API 价格均未变
 - 2026/12/22：Command Code 的 **Crux Alpha**（1M 上下文，Go、GOAT、Pro 三档一致提供，位于三档模型表首行）继续免费提供，免费期未标注新的截止时间（此前标注至 2026-12-22 00:00 UTC），每次请求计费 \$0、不消耗额度。各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）、模型库（121 款）与其余模型的 token 价格、月额度均未变
 - 2026/12/22：Command Code 模型库由 118 款增至 **121 款**（Go 由 69 款增至 **70** 款、GOAT 由 86 款增至 **88** 款、Pro 由 105 款增至 **107** 款），新增 **SubQ Savant 1.5**（4.2M 上下文，Go、GOAT、Pro 三档一致提供）与 **Claude Sonnet 5.6**（1M 上下文，仅 GOAT 与 Pro 档提供）：SubQ Savant 1.5 token 价格（每 1M tokens，输入 / 输出 / 缓存读取）**\$0.10 / \$0.50 / \$0.01**（无缓存写入价），月额度 Go \$6 / GOAT \$30 / Pro \$40，预估请求数（5 小时 / 周 / 月）Go 2,650 / 5,290 / 8,820、GOAT 8,820 / 22,100 / 44,100、Pro 11,800 / 29,400 / 58,800；Claude Sonnet 5.6 token 价格（每 1M tokens，输入 / 输出 / 缓存读取 / 缓存写入）**\$2.00 / \$10.00 / \$0.10 / \$2.50**，月额度 GOAT \$10 / Pro \$20，预估请求数（5 小时 / 周 / 月）GOAT 238 / 595 / 1,190、Pro 476 / 1,190 / 2,380。各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）与其余模型的 token 价格、月额度均未变
 - 2026/12/22：Command Code 的 **Ergo 1.0** 恢复缓存写入计价，token 价格（每 1M tokens，输入 / 输出 / 缓存读取 / 缓存写入）为 **\$1.00 / \$3.00 / \$0.03 / \$1.25**（此前不收取缓存写入费用）；月额度 Go \$6 / GOAT \$20 / Pro \$30、预估请求数（5 小时 / 周 / 月）Go 621 / 1,240 / 2,070、GOAT 1,380 / 3,450 / 6,900、Pro 2,070 / 5,170 / 10,300，各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）与其余模型的 token 价格均未变
