@@ -13,10 +13,9 @@
     - `k3.2-flash` (K3.2 Flash): Andante / Plus or above; up to 1M context; `low` / `high` / `max` thinking levels (default `high`) and native image and video input
     - `k3.1-pro`: Moderato / Plus or above, with 1M context requiring Allegretto / Pro or above; thinking mode only, defaults to `high`, and rejects requests with thinking disabled
     - `k3.1-pro-highspeed`: Allegretto / Pro or above; output roughly 2–3× faster than `k3.1-pro`, drawing about 2× the allowance, up to 1M context
-    - `k3`, `k3-256k`: Moderato / Plus or above (1M context requires Allegretto / Pro or above); marked as leaving Kimi Code Plan soon and still callable, with no concrete retirement time announced
+    - `k3`, `k3-256k`: Moderato / Plus or above (1M context requires Allegretto / Pro or above); marked as leaving Kimi Code Plan soon and still callable, with no concrete retirement time announced; Kimi advises moving sessions or configurations to `k3.1-pro` or another available model
     - `kimi-for-coding` (K2.8 Preview): Andante / Plus or above; up to 1M context; `low` / `high` / `max` thinking levels
     - `kimi-for-coding-highspeed` (K2.7 Code HighSpeed): Allegretto / Pro or above
-- Retirement: **K3** and **K3 256K** are marked as leaving Kimi Code Plan soon; Kimi advises moving sessions or configurations to **K3.1 Pro** (`k3.1-pro`) or another available model
 - API endpoints (domestic / overseas): Anthropic-compatible `https://api.kimi.com/coding/` / `https://api.kimi.ai/coding/`; OpenAI-compatible (Chat Completions and Responses) `https://api.kimi.com/coding/v1` / `https://api.kimi.ai/coding/v1` (domestic Responses endpoint: `https://api.kimi.com/coding/v1/responses`); Kimi Open Platform `https://api.moonshot.cn/v1` / `https://api.moonshot.ai/v1`
 - API pricing (RMB per 1M tokens):
     - [K3](https://platform.kimi.com/docs/pricing/chat-k3): cached input 2, uncached input 20, output 100, 1M context
@@ -37,7 +36,7 @@
 - [MiniMax API pricing](https://platform.minimax.cn/docs/pricing/overview) (RMB per 1M tokens):
     - MiniMax-M4 (2.74T-parameter natively multimodal open-weight flagship, 1M context, major gains in long-horizon coding, inference efficiency close to Flash): input 5.00, output 20.00, cached input 0.30 (international \$0.80 / \$3.10 / \$0.05)
     - MiniMax-M4-Highspeed (the high-speed version of MiniMax-M4 with the same performance and about 2–3x its output speed, offered on pay-as-you-go only and absent from all four M Plan tiers): input 10.00, output 40.00, cached input 0.60 (international \$1.60 / \$6.20 / \$0.10)
-    - US Hosting (by partners; pay-as-you-go only): MiniMax-M4 and MiniMax-M4-Highspeed can be called through the dedicated U.S. endpoint `api-us.minimax.io`; requests are decrypted in the United States and routed exclusively to inference infrastructure within the United States, with Zero Data Retention (ZDR) enabled by default; international prices are MiniMax-M4 \$1.20 / \$4.65 / \$0.075 and MiniMax-M4-Highspeed \$2.40 / \$9.30 / \$0.15 (input / output / cached input per 1M tokens); the four M Plan tiers' prices, allowances and supported models are unchanged
+    - US Hosting (by partners; pay-as-you-go only): MiniMax-M4 and MiniMax-M4-Highspeed can be called through the dedicated U.S. endpoint `api-us.minimax.io`; requests are decrypted in the United States and routed exclusively to inference infrastructure within the United States, with Zero Data Retention (ZDR) enabled by default; international prices are MiniMax-M4 \$1.20 / \$4.65 / \$0.075 and MiniMax-M4-Highspeed \$2.40 / \$9.30 / \$0.15 (input / output / cached input per 1M tokens)
     - MiniMax-Internal-Model (an internal model released 2026-12-11 that the vendor describes as retaining frontier capability in some domains): input 5.00, output 20.00, cached input 0.30, the same price as MiniMax-M4; M Plan's language models remain M4 and M3.1 Flash and do not include this model
     - MiniMax-M3.1-Flash: cached input 0.10, uncached input 1.00, output 4.00 (international \$0.015 / \$0.15 / \$0.60)
     - DeepSeek-Flash (third-party model, current version DeepSeek-V4.1-Flash-1214, 1M context, text and image input with toggleable thinking): follows DeepSeek's official peak/off-peak schedule, with peak hours 09:00–12:00 and 14:00–18:00 Beijing time on weekdays and all other hours, weekends and Chinese public holidays off-peak at half price; peak input 2.00 / output 8.00 / cached input 0.04, off-peak input 1.00 / output 4.00 / cached input 0.02 (international peak \$0.30 / \$1.20 / \$0.006, off-peak \$0.15 / \$0.60 / \$0.003)
@@ -140,7 +139,6 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 - Upgrades: the current subscription cycle is not reset and already-used Credits are not cleared; the price difference is paid for the remaining time and extra Credits are granted pro rata — after an upgrade the current cycle's total quota = effective quota before the upgrade + added quota, where added quota = remaining seconds ÷ 2,592,000 (30 days) × (new tier monthly quota − old tier monthly quota), rounded up, with the remaining seconds counted from order creation rather than payment, and the new tier's full monthly quota applies from the next subscription month
 - Multiple upgrades and long/short months: several upgrades within one subscription cycle stack, each taking the effective quota after the previous upgrade as its base; the 30-day divisor is fixed, so a 31-day cycle upgraded at its start can exceed a 100% pro-rata ratio while a 28-day cycle falls slightly lower and the excess does not roll over; for quarterly/annual plans, elapsed cycles are not charged the difference, the current cycle is charged for the remaining time and cycles that have not started are granted the new tier's full quota; for orders placed under a promotion, the upgrade difference and any cancellation refund are pro-rated from the amount actually paid rather than the list price
 - Concurrency and usage restrictions: Essential supports 2–3 concurrent agents and carries all Lite benefits; for the subscriber's own use only — the same API Key may be configured on several of the subscriber's own devices, while sharing it with others may be judged a violation and lead to a ban; **China North 2 (Beijing)** only
-- Supported models: auto, qwen4-max, qwen4-35b-a3b, qwen3.8-max, qwen3.8-flash, qwen3.7-max, qwen3.7-plus, qwen3.6-flash, qwen-image-3.0-pro, qwen-audio-3.0-tts-plus, qwen-audio-3.0-realtime-plus, qwen-audio-3.0-asr-flash, wan2.7-image, wan2.7-image-pro, wan3.0-video, deepseek-v4.1-flash-1214, deepseek-v4.1-flash-1017, deepseek-v4.1-flash, deepseek-v4-pro, deepseek-v4-pro-0813, deepseek-v4-flash-0731, glm-5.4, glm-5.3, glm-5.2, happyhorse-1.1-i2v, happyhorse-1.1-t2v, happyhorse-1.1-r2v, happywan, decision-model
 
 ##### Team Edition
 
@@ -150,7 +148,10 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 - Seat upgrades: the price difference is charged for the remaining time and new Credits are granted pro rata, with already-used Credits not cleared; multiple upgrades within one subscription cycle stack on the effective quota after the previous upgrade, and subscription cycles that have not started are granted the new tier's full quota
 - Billing rules: Credits consumed per request are dynamically determined by model type, token usage, reasoning mode and tool calls; for example, with Qwen3.6-plus every 5,000 uncached input tokens, every 50,000 cached input tokens or every 5,000/6 output tokens equals one Credit; the API price per Credit (implicit caching) is 0.01–0.02 RMB within 256K context and 0.04–0.08 RMB for 256K–1M
 - Region: **China North 2 (Beijing)** only; callers outside China must confirm compliance with local laws and regulations
-- Supported models: auto, qwen4-max, qwen4-35b-a3b, qwen3.8-max, qwen3.8-flash, qwen3.7-max, qwen3.7-plus, qwen3.6-plus, qwen3.6-flash, qwen-image-2.0, qwen-image-2.0-pro, qwen-image-3.0-pro, qwen-audio-3.0-tts-plus, qwen-audio-3.0-realtime-plus, qwen-audio-3.0-asr-flash, wan2.7-image, wan2.7-image-pro, wan3.0-video, deepseek-v4.1-flash-1214, deepseek-v4.1-flash-1017, deepseek-v4.1-flash, deepseek-v4-pro, deepseek-v4-pro-0813, deepseek-v4-flash-0731, kimi-k3.1-pro, kimi-k2.7-code, kimi-k2.6, kimi-k2.5, glm-5.4, glm-5.3, glm-5.2, glm-5.1, glm-5, MiniMax-M2.5, happyhorse-1.1-i2v, happyhorse-1.1-t2v, happyhorse-1.1-r2v, happywan, decision-model
+##### Supported Models
+
+- Shared by Personal and Team editions: auto, qwen4-max, qwen4-35b-a3b, qwen3.8-max, qwen3.8-flash, qwen3.7-max, qwen3.7-plus, qwen3.6-flash, qwen-image-3.0-pro, qwen-audio-3.0-tts-plus, qwen-audio-3.0-realtime-plus, qwen-audio-3.0-asr-flash, wan2.7-image, wan2.7-image-pro, wan3.0-video, deepseek-v4.1-flash-1214, deepseek-v4.1-flash-1017, deepseek-v4.1-flash, deepseek-v4-pro, deepseek-v4-pro-0813, deepseek-v4-flash-0731, glm-5.4, glm-5.3, glm-5.2, happyhorse-1.1-i2v, happyhorse-1.1-t2v, happyhorse-1.1-r2v, happywan, decision-model
+- Team Edition additional models: qwen3.6-plus, qwen-image-2.0, qwen-image-2.0-pro, kimi-k3.1-pro, kimi-k2.7-code, kimi-k2.6, kimi-k2.5, glm-5.1, glm-5, MiniMax-M2.5
 
 ##### Model Pricing and Specs (Shared by Personal and Team Editions)
 
@@ -319,12 +320,12 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
     - Mistral 5 Flash and Mistral 5 Nano: Mistral 5 Flash \$0.21 / \$0.60 / \$0.025 and Mistral 5 Nano \$0.105 / \$0.30 / \$0.0125 (neither has a cache-write price), both with 1M context, available on Go, GOAT and Pro alike; monthly credits are Go \$6 / GOAT \$15 / Pro \$25 (new-model starting credits); estimated requests (5 hours / week / month) are Mistral 5 Flash 1,170 / 2,340 / 3,900 on Go, 1,950 / 4,880 / 9,750 on GOAT and 3,250 / 8,130 / 16,300 on Pro, Mistral 5 Nano 2,340 / 4,680 / 7,800 on Go, 3,900 / 9,750 / 19,500 on GOAT and 6,500 / 16,300 / 32,500 on Pro
     - Tencent Hy4: \$0.834 / \$2.501 / \$0.042 (no cache-write price, the same as Hy4 preview) with 1M context, available on Go, GOAT and Pro alike; monthly credits Go \$6 / GOAT \$20 / Pro \$30, estimated requests (5 hours / week / month) 551 / 1,100 / 1,840 on Go, 1,220 / 3,060 / 6,120 on GOAT and 1,840 / 4,590 / 9,180 on Pro
     - Inkling 2 Mini: \$0.075 / \$0.30 / \$0.015 (no cache-write price) with 1M context, available on Go, GOAT and Pro alike; monthly credits Go \$6 / GOAT \$15 / Pro \$25 (new-model starting credits), estimated requests (5 hours / week / month) 2,070 / 4,140 / 6,900 on Go, 3,450 / 8,620 / 17,200 on GOAT and 5,750 / 14,400 / 28,700 on Pro
-    - Step 5: \$1.00 / \$2.70 / \$0.10 (no cache-write price) with 1M context, available on GOAT and Pro only; estimated requests (5 hours / week / month) 631 / 1,580 / 3,150 on GOAT and 946 / 2,370 / 4,730 on Pro
+    - Step 5: \$1.00 / \$2.70 / \$0.10 (no cache-write price) with 1M context, available on GOAT and Pro only; monthly credits GOAT \$20 / Pro \$30; estimated requests (5 hours / week / month) 631 / 1,580 / 3,150 on GOAT and 946 / 2,370 / 4,730 on Pro
     - Ergo 1.0: 1.00 / 3.00 / 0.03 / 1.25 USD with 1M context, available on Go, GOAT and Pro alike; monthly credits Go \$6 / GOAT \$20 / Pro \$30 (standard new-model starting credits), estimated requests (5 hours / week / month) 621 / 1,240 / 2,070 on Go, 1,380 / 3,450 / 6,900 on GOAT and 2,070 / 5,170 / 10,300 on Pro
     - GLM-5.4: \$1.40 / \$4.40 / \$0.26 (no cache-write price) with 1M context, available on GOAT and Pro only; monthly credits GOAT \$15 / Pro \$25 (new-model starting credits), estimated requests (5 hours / week / month) 203 / 507 / 1,010 on GOAT and 338 / 846 / 1,690 on Pro
     - Gemini Helium: \$1.50 / \$7.50 / \$0.075 (no cache-write price) with 1M context, available on GOAT and Pro only; monthly credits GOAT \$15 / Pro \$25 (new-model starting credits), estimated requests (5 hours / week / month) 465 / 1,160 / 2,330 on GOAT and 775 / 1,940 / 3,880 on Pro
-    - MiniMax M3.1 Flash: \$0.15 / \$0.60 / \$0.015 with 1M context
-    - Ornith 1.5 122B: \$0.16 / \$0.64 / \$0.02 with 262K context; estimated requests are 1,430 per 5 hours, 2,870 per week and 4,780 per month on Go, 3,180 / 7,960 / 15,900 on GOAT and 4,780 / 11,900 / 23,900 on Pro
+    - MiniMax M3.1 Flash: \$0.15 / \$0.60 / \$0.015 with 1M context; monthly credits Go \$6 / GOAT \$20 / Pro \$30
+    - Ornith 1.5 122B: \$0.16 / \$0.64 / \$0.02 with 262K context; monthly credits Go \$6 / GOAT \$20 / Pro \$30; estimated requests are 1,430 per 5 hours, 2,870 per week and 4,780 per month on Go, 3,180 / 7,960 / 15,900 on GOAT and 4,780 / 11,900 / 23,900 on Pro
     - Kimi K3.1 Pro: \$2.00 / \$10.00 / \$0.20 with 1M context; monthly credits are Go \$6 / GOAT \$60 / Pro \$70; estimated requests are 132 per 5 hours, 265 per week and 441 per month on Go, 882 / 2,210 / 4,410 on GOAT and 1,030 / 2,570 / 5,150 on Pro
     - Muse Ember: \$0.10 / \$0.50 / \$0.004 with 1M context, available on Go, GOAT and Pro; monthly credits Go \$6 / GOAT \$20 / Pro \$30, estimated requests 4,740 per 5 hours, 9,470 per week and 15,800 per month on Go, 10,500 / 26,300 / 52,600 on GOAT and 15,800 / 39,500 / 78,900 on Pro
     - Muse Ember 1.1: \$0.07 / \$0.35 / \$0.002 (no cache-write price) with 1M context, available on Go, GOAT and Pro; monthly credits Go \$6 / GOAT \$20 / Pro \$30, estimated requests (5 hours / week / month) 7,960 / 15,900 / 26,500 on Go, 17,700 / 44,200 / 88,500 on GOAT and 26,500 / 66,400 / 133,000 on Pro
@@ -349,24 +350,24 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 
 ## Prompts, Requests, and Tokens
 
-- Prompt: User inputs a prompt into the CLI and presses Enter to send it. From the request perspective, it's when the last message is from the user, not from a tool call result.
-- Request: In addition to the prompt itself generating one request, after each round of tool calls, the tool call results are sent along with the context until there are no more tool calls.
-- Token: Each request has a certain amount of input and output tokens.
+- Prompt: the prompt a user enters in the CLI and sends with Enter; structurally, the request whose last message comes from the user rather than from a tool call result
+- Request: besides the request for the prompt itself, each round of tool calls is followed by another request carrying the tool call results and context, until no more tool calls are produced
+- Token: each request contains a certain number of input tokens and output tokens
 
-One prompt corresponds to multiple requests, and each request has many input and output tokens. Some input tokens will hit the cache. In actual testing in Vibe Coding scenarios, among input + output tokens:
+One prompt typically corresponds to multiple requests, each carrying many input tokens and output tokens, some of which hit the cache. In actual Vibe Coding tests, across input tokens and output tokens combined:
 
-- Input tokens account for 99.5%, because with multi-turn conversations, input tokens accumulate and are repeatedly counted
-    - Among which cached tokens account for approximately 90-95% of input + output tokens
+- Input tokens account for 99.5%: with multi-turn conversations they accumulate and are counted repeatedly
+    - Cached tokens account for about 90–95% of all input tokens and output tokens combined
 - Output tokens account for 0.5%
 
 ## Common API Pricing Models
 
-- OpenAI Model: Automatic caching, with uncached input price, cached input price, and output price
-    - OpenAI has three prices: Input, Cached Input, and Output. If the access doesn't hit the cache, the uncached portion is charged at the Input rate; OpenAI may perform caching; if the access hits the cache, the cached portion is charged at the Cached Input rate.
-    - Typically Cached Input is 0.1x the Input price, sometimes between 0.1-0.2x.
-- Anthropic Model: Manual caching, with uncached input price, cached input price, input price with cache write (different TTLs may correspond to different prices), and output price
-    - Claude has five prices: Base Input Tokens, 5m Cache Writes, 1h Cache Writes, Cache Hits & Refreshes, and Output Tokens. If caching is not used, each input is charged at the Base Input Tokens rate; if caching is used, the portion written to cache is charged at the 5m/1h Cache Writes rate, and subsequent cache hits are charged at the Cache Hits & Refreshes rate.
-    - Currently 5m Cache Writes are 1.25x the Base Input Tokens price, 1h Cache Writes are 2x the Base Input Tokens price, and Cache Hits & Refreshes are 0.1x the Base Input Tokens price.
+- OpenAI model: automatic caching, with an uncached input price, a cached input price and an output price
+    - OpenAI has three prices: Input, Cached Input and Output. When a request misses the cache, the uncached portion is charged at the Input rate (OpenAI may cache it); when a request hits the cache, the cached portion is charged at the Cached Input rate
+    - Cached Input is typically 0.1x the Input price, with some models between 0.1x and 0.2x
+- Anthropic model: manual caching, with an uncached input price, a cached input price, a cache-write input price (different TTLs may have different prices) and an output price
+    - Claude has five prices: Base Input Tokens, 5m Cache Writes, 1h Cache Writes, Cache Hits & Refreshes and Output Tokens. Without caching, every input is charged at the Base Input Tokens rate; with caching, the portion written to cache is charged at the 5m/1h Cache Writes rate, and subsequent cache hits are charged at the Cache Hits & Refreshes rate
+    - Currently 5m Cache Writes are 1.25x Base Input Tokens, 1h Cache Writes are 2x, and Cache Hits & Refreshes are 0.1x
 
 ## Model Parameters Comparison
 
