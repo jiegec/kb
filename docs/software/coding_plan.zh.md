@@ -402,8 +402,8 @@
     - **Pro**：\$20/月含**最高 \$110** 额度，覆盖 45+ 模型，约 282K 次请求，即 GOAT 全部模型再加 Claude、GPT、Gemini 等闭源高级模型；用量限制为每 5 小时最高 \$22、每 7 天最高 \$55、每月最高 \$110；叠加优惠时潜在价值 \$120+
     - **Max**：\$100/月含 \$150 额度（叠加优惠最高 \$300 等效），约 385K 次请求；含开源与高级模型、API 访问、更高限速与优先支持
     - **MOAT**（官方称「AI 界的 Costco」）：\$10/月或每年 \$60，额度支付享折扣价、按量付费、无用量窗口；使用额度支付的请求最高比标价优惠 **70%**，当前热门折扣为 GLM-5.3 Flash 优惠 70%、DeepSeek V4.1 Flash (latest) 优惠 60%、GLM-5.3 优惠 60%；兼容 OpenAI 与 Anthropic 客户端，也可按标价购买额度
-- 限时免费模型：Glyph Cluster（256K 上下文，Go、GOAT、Pro、Max 各档位）、Flint 1.1（262K 上下文，Go、GOAT、Pro、Max 10×、Max 20× 五档一致提供）与 **Beam 1.0 Contributor**（1M 上下文，Go、GOAT、Pro 三档一致提供），免费期内每次请求计费 \$0、不消耗额度
-- 模型库款数：共 119 款，Go 列出 68 款、GOAT 86 款、Pro 105 款
+- 限时免费模型：Glyph Cluster（256K 上下文，Go、GOAT、Pro、Max 各档位）、**Crux Alpha**（1M 上下文，Go、GOAT、Pro、Max 各档位，免费期截至 2027-01-05 00:00 UTC）、Flint 1.1（262K 上下文，Go、GOAT、Pro、Max 10×、Max 20× 五档一致提供）与 **Beam 1.0 Contributor**（1M 上下文，Go、GOAT、Pro 三档一致提供），免费期内每次请求计费 \$0、不消耗额度
+- 模型库款数：共 120 款，Go 列出 69 款、GOAT 87 款、Pro 106 款
 - 支持模型（部分）：taste-1（官方自研模型）、Ergo 1.0（1M 上下文）、GLM-5.4（1M 上下文，仅 GOAT 与 Pro 档）、DeepSeek V4.1 Flash 1214（latest）（1M 上下文）、DeepSeek V4.1 Flash Ultrafast（仅 GOAT 与 Pro 档）、DeepSeek V4.1 Flash Fast、GLM-5.3 FlashX、GLM-5.2、Qwen 3.8 Omni Flash、Qwen 3.8 27B、Qwen 3.8 Max Prime、Qwen 3.7 Max、Qwen 3.7 Plus、Qwen 4 Max（1M 上下文）、Tencent Hy3、Tencent Hy4 Flash（1M 上下文）、Tencent Hy4（1M 上下文）、MiMo V2.6 Flash / Pro / Pro UltraSpeed、Grok 4.7、Step 5（1M 上下文，仅 GOAT 与 Pro 档）、Muse Spark Open、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Terra（1.1M 上下文，仅 Pro 档）、GPT-6.2 Sol（1.1M 上下文，仅 Pro 档）、Claude Haiku 5.5、Claude Sonnet 5.5、Claude Sonnet 5.6、Gemini 4 Argon、Gemini 4 Carbon（1M 上下文，仅 Pro 档）、Gemini 4 Neon（1M 上下文，仅 Pro 档）、Gemini Helium（1M 上下文，仅 GOAT 与 Pro 档）、Mistral Large 4、Mistral 5 Flash（1M 上下文）、Mistral 5 Nano（1M 上下文）、Jev（决策模型，仅可通过 headless `cmd -p` 与 API 使用）、Jev 1.14.0（决策模型，32K 上下文，与 Jev 同样仅可通过 headless `cmd -p` 与 API 使用）、Ling 3.1、Nemotron、Nemotron 3.5 Super VL、MiniMax M4（1M 上下文）、MiniMax M3.1 Flash、Ornith 1.5 122B、Muse Ember（1M 上下文）、Muse Ember 1.1（1M 上下文）、Inkling、Inkling 2 Small（1M 上下文）、Inkling 2 Mini（1M 上下文）、SubQ Savant 1.5（4.2M 上下文）、SubQ Savant 1.4（4.2M 上下文）、Flint 1.1（262K 上下文，限时免费）等
 - 各套餐月额度（按模型分配，单位美元）：
 
@@ -554,6 +554,7 @@
 
 ## 更新历史
 
+- 2026/12/23：Command Code 的模型库由 119 款增至 **120 款**（Go 由 68 款增至 **69** 款、GOAT 由 86 款增至 **87** 款、Pro 由 105 款增至 **106** 款），重新提供限时免费模型 **Crux Alpha**（1M 上下文，Go、GOAT、Pro 与 Max 各档位）：免费期截至 **2027-01-05 00:00 UTC**（此前标注至 2026-12-22 00:00 UTC），免费期内每次请求计费 \$0、不消耗额度。Go、GOAT、Pro 三档模型表与各档免费模型、等效用量表均重新列入 Crux Alpha；各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）及其余模型的 token 价格与月额度均未变
 - 2026/12/22：阿里云百炼的 **MiniMax/MiniMax-M3** 取消按输入长度分档计费，改为统一输入 **4.2 元**、输出 **16.8 元**每百万 Token（此前输入不超过 512K Token 时为输入 2.1 元 / 输出 8.4 元，超过 512K Token 时为输入 4.2 元 / 输出 16.8 元），即输入不超过 512K Token 的调用价格由 2.1 / 8.4 元恢复为 4.2 / 16.8 元；模型模式仍为非思考和思考模式，上下文缓存折扣与免费额度未变。百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变
 - 2026/12/22：阿里云百炼的 **kimi-k3** 模式由「仅思考模式」改为**非思考和思考模式**，美国（弗吉尼亚）与国际部署同步标注为「思考与非思考（默认开启思考）」；全球部署输入 20 元 / 输出 100 元、美国与国际部署 21.875 / 109.376 元每百万 Token 的单价，以及免费额度与上下文缓存支持情况均未变。百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变
 - 2026/12/22：阿里云百炼的 **glm-5.4** 与 **glm-5.3**（百炼部署，含全球、美国与国际等部署范围）模式由「非思考和思考模式」改为**仅思考模式**，输入 / 输出单价（华北 2（北京）与全球部署 8 / 28 元、国际部署 10.208 / 32.084 元每百万 Token）、免费额度与上下文缓存折扣均未变；百炼部署的 glm-5.2、glm-5.3-prime 等仍为非思考和思考模式，智谱部署的 ZHIPU/GLM-5.4 与 ZHIPU/GLM-5.3 仍为仅思考模式。百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变
