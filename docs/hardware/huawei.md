@@ -224,7 +224,7 @@
 
 #### 麒麟 8020
 
-- 搭载于：nova 14、nova 14 Pro、nova 14 Ultra、nova 14 活力版、畅享 100 Pro Max 512GB、nova 15、nova 16 SE、nova 16z、MatePad 11.5 鸿蒙焕新版 全网通
+- 搭载于：nova 14、nova 14 Pro、nova 14 Ultra、nova 14 活力版、畅享 100 Pro Max 512GB、nova 15、nova 16 SE、nova 16z、MatePad 11.5 鸿蒙焕新版 全网通、麦芒 50
 - 1x 大核（0xd05，带 SMT，2.29 GHz），3x 中核（0xd46，带 SMT，2.05 GHz），4x 小核（0xd23，无 SMT，1.31 GHz）
 - 麒麟 9020 降频
 - 大核中核有超线程，共 12 线程
@@ -863,6 +863,7 @@ Hi36 系列：
 | 2026.11 | Pura X Max                              | HOP-AL00                     | 麒麟 9030 Pro   | [华为商城](https://www.vmall.com/product/10086621059876.html)                                                                                         |
 | 2026.11 | Pura X Max 典藏版                          | HOP-AL10                     | 麒麟 9030 Pro   | [华为商城](https://www.vmall.com/product/10086621059876.html)                                                                                         |
 | 2026.11 | 星芒 O1 Pro                               | ACO-AL00                     | 麒麟 9030S      | [华为商城](https://www.vmall.com/product/10086155242482.html)                                                                                         |
+| 2026.12 | 麦芒 50                                   | YEW-AL90                     | 麒麟 8020       | [华为商城](https://item.vmall.com/product/comdetail/index.html?prdId=10086332748951&sbomCode=2601010661905)                                           |
 
 ### 内部代号（codename）
 
