@@ -76,14 +76,17 @@
 区间说明：最多 Tokens 为全部在非高峰时段按 0.5 倍消耗；最少 Tokens 为全部在高峰时段按 1 倍消耗。GLM-5.3-Flash 一列为 2026-11-24 至 2026-12-24 限时活动期间的额度（按原抵扣系数的 50% 结算），活动结束后恢复为原值的一半
 
 - API 价格（RMB 每 1M tokens）：
-    - [GLM-5.4](https://bigmodel.cn/pricing)：旗舰模型，1M 上下文、最大输出 128K，输入模态含图片、视频、文件、文本，输入命中缓存 2、输入未命中缓存 8、输出 28，缓存存储限时免费
-    - [GLM-5.3](https://bigmodel.cn/pricing)：输入命中缓存 2、输入未命中缓存 8、输出 28，1M 上下文
-    - [GLM-5.3-Flash](https://bigmodel.cn/pricing)：输入命中缓存 0.23、输入未命中缓存 0.8、输出 2.8，1M 上下文
-    - [GLM-5.3-FlashX](https://bigmodel.cn/pricing)：原生多模态（输入模态含图片、视频、文件、文本），输入命中缓存 0.57、输入未命中缓存 2、输出 7，1M 上下文
-    - [GLM-5.2](https://bigmodel.cn/pricing)：输入命中缓存 2、输入未命中缓存 8、输出 28，1M 上下文
-    - [GLM-5.1](https://bigmodel.cn/pricing)：输入命中缓存 1.3/2、输入未命中缓存 6/8、输出 24/28，200K 上下文
-    - [GLM-5-Turbo](https://bigmodel.cn/pricing)：输入命中缓存 1.2/1.8、输入未命中缓存 5/7、输出 22/26，200K 上下文
-    - [GLM-4.7](https://bigmodel.cn/pricing)：输入命中缓存 0.4/0.6/0.8、输入未命中缓存 2/3/4、输出 8/14/16，200K 上下文
+
+| 模型 | 上下文 | 输入命中缓存 | 输入未命中缓存 | 输出 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| [GLM-5.4](https://bigmodel.cn/pricing) | 1M（最大输出 128K） | 2 | 8 | 28 | 旗舰模型；输入模态含图片、视频、文件、文本；缓存存储限时免费 |
+| [GLM-5.3](https://bigmodel.cn/pricing) | 1M | 2 | 8 | 28 | — |
+| [GLM-5.3-Flash](https://bigmodel.cn/pricing) | 1M | 0.23 | 0.8 | 2.8 | — |
+| [GLM-5.3-FlashX](https://bigmodel.cn/pricing) | 1M | 0.57 | 2 | 7 | 原生多模态（输入模态含图片、视频、文件、文本） |
+| [GLM-5.2](https://bigmodel.cn/pricing) | 1M | 2 | 8 | 28 | — |
+| [GLM-5.1](https://bigmodel.cn/pricing) | 200K | 1.3 / 2 | 6 / 8 | 24 / 28 | 分档价格 |
+| [GLM-5-Turbo](https://bigmodel.cn/pricing) | 200K | 1.2 / 1.8 | 5 / 7 | 22 / 26 | 分档价格 |
+| [GLM-4.7](https://bigmodel.cn/pricing) | 200K | 0.4 / 0.6 / 0.8 | 2 / 3 / 4 | 8 / 14 / 16 | 分档价格 |
 
 #### 智谱团队版
 
@@ -117,8 +120,35 @@
 [文档](https://www.volcengine.com/docs/82379/2366394)
 
 - Agent 燃料值（AFP）：文本/向量模型 =（输入 token × 输入抵扣系数 + 输出 token × 输出抵扣系数）/ 10000；视频模型 = tokens / 10000 × 系数；图片模型 = ∑（计费输入图张数 × 对应输入图抵扣系数）+ ∑（成功生成的输出图张数 × 对应输出图抵扣系数）。抵扣系数由模型统一决定，不随输入长度变化
-- 各模型抵扣系数（输入/输出相同）：doubao-seed-2.0-mini 0.25（输入不含音频）/ 2.5（输入含音频）；deepseek-v4-flash 0.5；doubao-seed-2.1-lite 0.5 / 4.5（含音频）；glm-5.3-flash 0.5；doubao-seed-evolving、doubao-seed-2.1-pro 2.5；deepseek-v4.1-flash-1214 2.5（限时 0.75，即 3 折）；deepseek-v4.1-flash-economy 2（限时 5 折 1，2026-10-20 00:00 至 2026-12-30 23:59:59）；kimi-k2.8-preview 8（限时 6 折 4.8）；glm-5.3 4.5；glm-5.4 4.5（限时 8 折 3.6）；minimax-m4 2（限时 8 折 1.6）；deepseek-v4-pro 5.5；kimi-k3.1-pro 7（限时 5 折 3.5）；doubao-embedding-vision 0.5
-- 档位（AFP，每 5 小时/每周/每月/每日，RMB 每月）：Small 40（2000/7000/20000/10000）、Medium 200（10000/35000/100000/50000）、Large 500（25000/87500/250000/125000）、Max 1000（50000/175000/500000/250000）
+- 各模型抵扣系数（输入 / 输出相同）：
+
+| 模型 | 抵扣系数 | 说明 |
+| --- | --- | --- |
+| doubao-seed-2.0-mini | 0.25 / 2.5 | 0.25 用于输入不含音频；2.5 用于输入含音频 |
+| deepseek-v4-flash | 0.5 | — |
+| doubao-seed-2.1-lite | 0.5 / 4.5 | 4.5 用于输入含音频 |
+| glm-5.3-flash | 0.5 | — |
+| doubao-seed-evolving | 2.5 | — |
+| doubao-seed-2.1-pro | 2.5 | — |
+| deepseek-v4.1-flash-1214 | 2.5 | 限时 0.75（3 折） |
+| deepseek-v4.1-flash-economy | 2 | 限时 1（5 折，2026-10-20 00:00 至 2026-12-30 23:59:59） |
+| kimi-k2.8-preview | 8 | 限时 4.8（6 折） |
+| glm-5.3 | 4.5 | — |
+| glm-5.4 | 4.5 | 限时 3.6（8 折） |
+| minimax-m4 | 2 | 限时 1.6（8 折） |
+| deepseek-v4-pro | 5.5 | — |
+| kimi-k3.1-pro | 7 | 限时 3.5（5 折） |
+| doubao-embedding-vision | 0.5 | — |
+
+- 档位（AFP；RMB 每月）：
+
+| 档位 | 月费 | 5 小时 | 每周 | 每月 | 每日 |
+| --- | --- | --- | --- | --- | --- |
+| Small | 40 | 2000 | 7000 | 20000 | 10000 |
+| Medium | 200 | 10000 | 35000 | 100000 | 50000 |
+| Large | 500 | 25000 | 87500 | 250000 | 125000 |
+| Max | 1000 | 50000 | 175000 | 500000 | 250000 |
+
 - 限制规则：图片、视频、语音模型与 Harness 无 5 小时与周限制，仅受日额度与月额度限制，日额度为月额度的一半
 - 全套餐支持：doubao-seed-2.1-pro、doubao-seed-2.1-lite、doubao-seed-2.0-mini、deepseek-v4-flash、deepseek-v3.2、glm-5.3、glm-5.3-flash、glm-5.4（1024K 上下文 / 128K 输出）、minimax-m4（1049K 上下文 / 256K 输出，支持文本与图片输入）、kimi-k2.8-preview、kimi-k3.1-pro、deepseek-v4-pro、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-economy、doubao-embedding-vision、doubao-seedream-5-0-pro（图片生成，输出图单图生成 ≤2.61M 像素 150 AFP/张、>2.61M 像素 300 AFP/张，图层拆分 75 / 150 AFP/张；输入图第一张免费、第二张起 10 AFP/张）、doubao-seedream-5.0-flash（图片生成，输出图 60 AFP/张、输入图不计）、doubao-seedream-5.5（图片生成，输入图 25 AFP/张，输出图 ≤2.61M 像素 65 AFP/张、2.61M～4.63M 像素 115 AFP/张、4.63M～8.30M 像素 260 AFP/张）、doubao-seed-tts-2.0、doubao-seed-asr-2.0
 - Large 以上额外支持：doubao-seedance-2.0、doubao-seedance-2.0-fast、doubao-seedance-2.0-mini、doubao-seedance-2.5、doubao-seedance-2.5-flash（输出 480p / 720p，抵扣系数输入含视频 140、输入不含视频 230）
@@ -170,7 +200,24 @@
 - 峰谷计费：DeepSeek 模型工作日（周一至周五）9:00–12:00、14:00–18:00 为高峰，其余为空闲；周末全天按空闲计费
 - 联网搜索计费：DeepSeek 原厂直供模型发起的联网搜索调用（Search 搜索 / Fetch 网页抓取）计入套餐积分抵扣，Search 与 Fetch 均 500 积分/千次成功请求，搜索结果注入的内容计入输入 Token、按模型输入积分抵扣
 - 缓存写入计费：Kimi K3 的缓存写入按 5 分钟、1 小时两档计价并计入套餐积分抵扣，单次请求积分消耗在缓存命中输入、未命中缓存输入、输出三项之外增加「缓存写入 token 数 × 缓存写入价」一项；广州缓存写入 5 分钟 2,000、1 小时 4,000 积分每百万 tokens，新加坡 2,197.4 / 4,394.8；缓存写入不计入综合单价与可抵扣 token 数预估。新加坡积分价表同时列出 Kimi K3：缓存命中 219.7 / 未命中 2,197.4 / 输出 10,986.9 积分每百万 tokens（广州为 200 / 2,000 / 10,000）
-- 积分抵扣价（积分每百万 tokens）：DeepSeek-V4.1-Flash、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1214（含原厂直供与非原厂直供版本）缓存命中 2 / 未命中 100 / 输出 400（空闲）、4 / 200 / 800（高峰）；Hy4 flash 2 / 50 / 200（综合单价预估约 15，50 万积分预估约 333.33 亿 tokens、100 万积分约 666.67 亿，广州与新加坡一致）；MiMo-V2.6-Pro 广州 2.5/300/600、新加坡 2.59/313.05/626.1；MiMo-V2.6-Flash 广州 2/100/200、新加坡 2.02/100.75/201.5；GLM-5.3-FlashX 广州 57 / 200 / 700、新加坡 54 / 266 / 900（综合单价预估约 97 / 108）；Kimi K3.1 Pro 广州 130 / 1300 / 6800、新加坡 146.5 / 1464.9 / 7324.7（综合单价预估约 570 / 626），缓存写入 5 分钟广州 1300、1 小时 2600，新加坡 1464.9 / 2929.9；Kimi K3.1 Pro HighSpeed 广州 130 / 2600 / 13600、新加坡 146.5 / 2929.9 / 14649.3（综合单价预估约 936 / 1023），缓存写入 5 分钟广州 2600、1 小时 5200，新加坡 2929.9 / 5859.7；Kimi K2.8 Preview 广州与新加坡均为 170 / 650 / 2700（综合单价预估约 318）；MiniMax-M3.1-Flash 广州 10 / 100 / 400、新加坡 10.79 / 107.95 / 431.79（综合单价预估约 34 / 36）；GLM-5.4 广州 200 / 800 / 2800、新加坡 187.1116 / 1007.524 / 3166.504（综合单价预估约 387 / 415），与 GLM-5.3 同价；MiniMax-M4 广州 30 / 500 / 2000、新加坡 35.980 / 575.720 / 2230.930（综合单价预估约 160 / 182）；MiniMax-M4-Highspeed 广州 60 / 1000 / 4000、新加坡 72 / 1151 / 4462（综合单价预估约 319 / 363）；Step 5 广州 70 / 700 / 2000、新加坡 71.166 / 711.663 / 1921.490（综合单价预估约 204 / 202）
+- 积分抵扣价（积分每百万 tokens，命中缓存 / 未命中缓存 / 输出）：
+
+| 模型 | 广州 | 新加坡 | 备注 |
+| --- | --- | --- | --- |
+| DeepSeek-V4.1-Flash、DeepSeek-V4.1-Flash-1017、DeepSeek-V4.1-Flash-1214（含原厂直供与非原厂直供版本） | 空闲 2 / 100 / 400；高峰 4 / 200 / 800 | 同广州 | — |
+| Hy4 flash | 2 / 50 / 200 | 同广州 | 综合单价预估约 15；50 万积分约 333.33 亿 tokens，100 万积分约 666.67 亿 |
+| MiMo-V2.6-Pro | 2.5 / 300 / 600 | 2.59 / 313.05 / 626.1 | — |
+| MiMo-V2.6-Flash | 2 / 100 / 200 | 2.02 / 100.75 / 201.5 | — |
+| GLM-5.3-FlashX | 57 / 200 / 700 | 54 / 266 / 900 | 综合单价预估约 97 / 108 |
+| Kimi K3.1 Pro | 130 / 1,300 / 6,800 | 146.5 / 1,464.9 / 7,324.7 | 综合单价预估约 570 / 626；缓存写入 5 分钟 / 1 小时：广州 1,300 / 2,600，新加坡 1,464.9 / 2,929.9 |
+| Kimi K3.1 Pro HighSpeed | 130 / 2,600 / 13,600 | 146.5 / 2,929.9 / 14,649.3 | 综合单价预估约 936 / 1,023；缓存写入 5 分钟 / 1 小时：广州 2,600 / 5,200，新加坡 2,929.9 / 5,859.7 |
+| Kimi K2.8 Preview | 170 / 650 / 2,700 | 同广州 | 综合单价预估约 318 |
+| MiniMax-M3.1-Flash | 10 / 100 / 400 | 10.79 / 107.95 / 431.79 | 综合单价预估约 34 / 36 |
+| GLM-5.4 | 200 / 800 / 2,800 | 187.1116 / 1,007.524 / 3,166.504 | 综合单价预估约 387 / 415；与 GLM-5.3 同价 |
+| MiniMax-M4 | 30 / 500 / 2,000 | 35.980 / 575.720 / 2,230.930 | 综合单价预估约 160 / 182 |
+| MiniMax-M4-Highspeed | 60 / 1,000 / 4,000 | 72 / 1,151 / 4,462 | 综合单价预估约 319 / 363 |
+| Step 5 | 70 / 700 / 2,000 | 71.166 / 711.663 / 1,921.490 | 综合单价预估约 204 / 202 |
+
 - 限时优惠：2026-11-04 至 2026-12-31 23:59:59（北京时间），Hy4 积分价按刊例价 5 折计，缓存命中 15 / 未命中 300 / 输出 900 积分每百万 tokens（广州与新加坡一致，跨活动周期的调用按请求发起时间的积分价抵扣，活动结束后恢复刊例价）
 - 个人版 Hy Token Plan：Lite 28 RMB 每月（560 积分）、Standard 78（1560）、Pro 238（4760）、Max 468（9360）；支持 Hy4 flash、Hy4、Hy3（2026-12-30 下线）
 - 个人版通用 Token Plan：Lite 39（780 积分）、Standard 99（1980）、Pro 299（5980）、Max 599（11980）；支持 Auto、DeepSeek-V4.1-Flash-1214（非原厂直供）、DeepSeek-V4.1-Flash-1017（非原厂直供）、DeepSeek-V4.1-Flash-1017 原厂直供、DeepSeek-V4-Pro 0813 正式版、DeepSeek-V4-Pro 正式版 原厂直供、MiniMax-M4-Highspeed、MiniMax-M4、MiniMax-M3.1-Flash、MiniMax-M3、GLM-5.4、GLM-5.2、GLM-5.3、GLM-5.3-Flash、Kimi K3.1 Pro、Kimi K2.8 Preview、Kimi K2.7 Code（2027-01-07 下线）、Kimi K3、Hy4 flash、Hy4、MiMo-V2.6-Flash、Step 5
@@ -257,8 +304,59 @@
 - 成员与工作区：Go 与 Go Plus 覆盖订阅者本人及工作区的 API 密钥，受邀加入的其他成员使用免费模型或工作区余额；两者均可随时升级为 Go Teams，未使用部分按剩余时间折算抵扣；Go Teams 覆盖工作区全部成员，每人每月 20 美元、不再有 2 人下限（单人工作区即可订阅），期中加入的成员按剩余周期天数折算 20 美元（最低 1 美元）并按相同比例获得当月月度额度，之后按 20 美元续费并获得完整月度额度；服务账号不在覆盖范围内；Go Teams 默认开启 Use balance（额度用尽后转用工作区余额），可在 Go subscription 页面关闭或重新开启
 - 用量额度：Go 与 Go Plus 的所有付费模型共用同一份额度（Go Teams 每位成员各有独立额度）；5 小时限制为月额度的 20%（从首次使用额度起算 5 小时）、每周限制为 50%（每周一 00:00 UTC 重置）、月度额度在每个计费月的月初重置（3、6、12 个月周期同样按月重置）；切换模型仍从同一份额度扣除，达到限制后可使用免费模型或开启 Use balance 动用工作区余额；各模型标注的月额度表示「整月只用该模型时套餐可覆盖的用量」，Go Teams 每位成员的月额度为同档 Go 额度加 5 美元；每次响应通过 `opencode.allowance` 字段报告该请求计入的额度；用量查询接口 `https://opencode.ai/inference/go/v1/usage` 一次返回 5 小时（`rolling`）、每周与每月三个额度计量，各含状态、已用百分比与重置时间，调用时使用订阅者本人的个人 API 密钥或服务账号密钥（Go Teams 用任一成员的个人密钥）
 - 接入点：OpenAI 兼容 `https://opencode.ai/inference/go/openai/v1/{chat/completions,responses}`、Anthropic 兼容 `https://opencode.ai/inference/go/anthropic/v1/messages`、Google 兼容 `https://opencode.ai/inference/go/google/v1beta/models/<model-id>`（Gemini 4 Argon）；在 OpenCode 内以 `opencode-go/<model-id>` 引用模型（如 `opencode-go/kimi-k3`），模型列表接口 `https://opencode.ai/inference/go/v1/models`
-- 每月使用额度（Go / Go Plus，Go Teams 为同档 Go 额度 +\$5）：\$15 / \$60 —— Kimi K3.1 Pro、Kimi K3、MiMo-V2.6-Pro、Qwen4 Max、Qwen3.8 Max、DeepSeek V4 Pro、Grok 4.7、GPT 6 Luna、GPT 5.6 Luna、Claude Haiku 5.5；\$30 / \$90 —— Qwen3.8 Flash；\$30 / \$120 —— Gemini 4 Argon；\$60 / \$120 —— MiMo-V2.6-Flash；\$60 / \$180 —— GLM-5.3-Flash、MiniMax M3、Qwen3.7 Plus；\$60 / \$240 —— LongCat 2.5、Hy4；\$100 / \$200 —— DeepSeek V4.1 Flash 1214（Go Teams 为 \$105；5 小时预估请求数 Go 43,330、Go Plus 108,330）；\$20 / \$80 —— MiniMax M3.1 Flash；\$15 / \$60 —— Step 5；限时无限制 —— Iceman Contributor Free；限时免费、不消耗额度 —— SubQ Savant 1.4 Free；免费、不消耗额度 —— Beam Contributor；\$200 / \$400 —— GLM-5.3
-- token 价格（Go、Go Plus 与 Go Teams 相同，每 1M tokens，输入 / 输出 / 缓存读取 / 缓存写入）：GLM-5.3-Flash 0.15 / 0.50 / 0.03；GLM-5.3 1.40 / 4.40 / 0.26；Kimi K3.1 Pro 2.00 / 10.00 / 0.20 / 2.00；Kimi K3 3.00 / 15.00 / 0.30；LongCat 2.5 0.30 / 1.20 / 0.006；MiMo-V2.6-Flash 0.14 / 0.28 / 0.0028；MiMo-V2.6-Pro 0.435 / 0.87 / 0.003625；MiniMax M3（≤512K tokens）0.30 / 1.20 / 0.06、（>512K tokens）0.60 / 2.40 / 0.12；Qwen4 Max 1.50 / 4.50 / 0.075 / 1.875；Qwen3.8 Max 2.00 / 6.00 / 0.25 / 2.50；Qwen3.8 Flash 0.15 / 0.47 / 0.016 / 0.20；Qwen3.7 Plus（≤256K tokens）0.40 / 1.60 / 0.04 / 0.50、（>256K tokens）1.20 / 4.80 / 0.12 / 1.50；DeepSeek V4.1 Flash 1214（空闲时段）0.15 / 0.60 / 0.003、（高峰时段）0.30 / 1.20 / 0.006；DeepSeek V4 Pro（空闲时段）0.66 / 1.98 / 0.022、（高峰时段）1.32 / 3.96 / 0.044（高峰时段为 UTC 周一至周五 01:00–04:00 与 06:00–10:00）；Hy4 0.834 / 2.501 / 0.042；MiniMax M3.1 Flash 0.15 / 0.60 / 0.015；Step 5 1.00 / 2.70 / 0.10；Grok 4.7（≤200K tokens）2.00 / 6.00 / 0.50、（>200K tokens）4.00 / 12.00 / 1.00；GPT 6 Luna（≤272K tokens）0.10 / 0.50 / 0.01 / 0.125、（>272K tokens）0.20 / 0.75 / 0.02 / 0.25；GPT 5.6 Luna（≤272K tokens）0.20 / 1.20 / 0.02 / 0.25、（>272K tokens）0.40 / 1.80 / 0.04 / 0.50；Claude Haiku 5.5（≤100K tokens）0.10 / 0.50 / 0.01 / 0.125、（>100K tokens）0.50 / 2.50 / 0.05 / 0.625；Gemini 4 Argon 4.00 / 20.00 / 0.20
+- 每月使用额度（美元/月；Go Teams 为同档 Go 额度 + \$5）：
+
+| 模型 | Go | Go Plus | 说明 |
+| --- | --- | --- | --- |
+| Kimi K3.1 Pro、Kimi K3、MiMo-V2.6-Pro、Qwen4 Max、Qwen3.8 Max、DeepSeek V4 Pro、Grok 4.7、GPT 6 Luna、GPT 5.6 Luna、Claude Haiku 5.5 | 15 | 60 | — |
+| Qwen3.8 Flash | 30 | 90 | — |
+| Gemini 4 Argon | 30 | 120 | — |
+| MiMo-V2.6-Flash | 60 | 120 | — |
+| GLM-5.3-Flash、MiniMax M3、Qwen3.7 Plus | 60 | 180 | — |
+| LongCat 2.5、Hy4 | 60 | 240 | — |
+| DeepSeek V4.1 Flash 1214 | 100 | 200 | Go Teams 为 \$105；5 小时预估请求数 Go 43,330、Go Plus 108,330 |
+| MiniMax M3.1 Flash | 20 | 80 | — |
+| Step 5 | 15 | 60 | — |
+| Iceman Contributor Free | 无限制 | 无限制 | 限时 |
+| SubQ Savant 1.4 Free | 免费 | 免费 | 限时免费、不消耗额度 |
+| Beam Contributor | 免费 | 免费 | 不消耗额度 |
+| GLM-5.3 | 200 | 400 | — |
+
+- token 价格（Go、Go Plus 与 Go Teams 相同，每 1M tokens，美元）：
+
+| 模型 | 输入 | 输出 | 缓存读取 | 缓存写入 | 备注 |
+| --- | --- | --- | --- | --- | --- |
+| GLM-5.3-Flash | 0.15 | 0.50 | 0.03 | — | — |
+| GLM-5.3 | 1.40 | 4.40 | 0.26 | — | — |
+| Kimi K3.1 Pro | 2.00 | 10.00 | 0.20 | 2.00 | — |
+| Kimi K3 | 3.00 | 15.00 | 0.30 | — | — |
+| LongCat 2.5 | 0.30 | 1.20 | 0.006 | — | — |
+| MiMo-V2.6-Flash | 0.14 | 0.28 | 0.0028 | — | — |
+| MiMo-V2.6-Pro | 0.435 | 0.87 | 0.003625 | — | — |
+| MiniMax M3（≤512K tokens） | 0.30 | 1.20 | 0.06 | — | — |
+| MiniMax M3（>512K tokens） | 0.60 | 2.40 | 0.12 | — | — |
+| Qwen4 Max | 1.50 | 4.50 | 0.075 | 1.875 | — |
+| Qwen3.8 Max | 2.00 | 6.00 | 0.25 | 2.50 | — |
+| Qwen3.8 Flash | 0.15 | 0.47 | 0.016 | 0.20 | — |
+| Qwen3.7 Plus（≤256K tokens） | 0.40 | 1.60 | 0.04 | 0.50 | — |
+| Qwen3.7 Plus（>256K tokens） | 1.20 | 4.80 | 0.12 | 1.50 | — |
+| DeepSeek V4.1 Flash 1214（空闲时段） | 0.15 | 0.60 | 0.003 | — | 高峰时段为 0.30 / 1.20 / 0.006 |
+| DeepSeek V4 Pro（空闲时段） | 0.66 | 1.98 | 0.022 | — | 高峰时段为 1.32 / 3.96 / 0.044 |
+| Hy4 | 0.834 | 2.501 | 0.042 | — | — |
+| MiniMax M3.1 Flash | 0.15 | 0.60 | 0.015 | — | — |
+| Step 5 | 1.00 | 2.70 | 0.10 | — | — |
+| Grok 4.7（≤200K tokens） | 2.00 | 6.00 | 0.50 | — | — |
+| Grok 4.7（>200K tokens） | 4.00 | 12.00 | 1.00 | — | — |
+| GPT 6 Luna（≤272K tokens） | 0.10 | 0.50 | 0.01 | 0.125 | — |
+| GPT 6 Luna（>272K tokens） | 0.20 | 0.75 | 0.02 | 0.25 | — |
+| GPT 5.6 Luna（≤272K tokens） | 0.20 | 1.20 | 0.02 | 0.25 | — |
+| GPT 5.6 Luna（>272K tokens） | 0.40 | 1.80 | 0.04 | 0.50 | — |
+| Claude Haiku 5.5（≤100K tokens） | 0.10 | 0.50 | 0.01 | 0.125 | — |
+| Claude Haiku 5.5（>100K tokens） | 0.50 | 2.50 | 0.05 | 0.625 | — |
+| Gemini 4 Argon | 4.00 | 20.00 | 0.20 | — | — |
+
+（DeepSeek 高峰时段为 UTC 周一至周五 01:00–04:00 与 06:00–10:00。）
+
 - 决策模型与向量化模型：两类模型按目录价计费、不享 Go 折扣，月额度与其价格等值——Go \$10、Go Plus \$40、Go Teams \$15（比 Go 高 5 美元）；请求无需 `x-opencode-session` 会话头，任意客户端（如 RAG 库、记忆服务或脚本）均可直接用 Go 密钥调用
     - 决策模型针对 `state` 回答结构化问题、不生成文本，接入点为 System One `https://opencode.ai/inference/go/systemone/v1/systemone`（OpenAI Decisions 格式为 `https://opencode.ai/inference/go/openai/v1/decisions`），输出均免费；每 1M tokens 输入 / 缓存读取 / 缓存写入：Jev 1.14（`jev-1.14`）\$0.042；Jev 1.16（`jev-1.16`）\$0.021（限时 5 折，原价 \$0.042，优惠截至 2026-12-31）；Gemini Decision 1（`gemini-decision-1`）\$0.10；GPT 6 Luna Decision（`gpt-6-luna-decision`）≤272K tokens 为 \$0.10 / \$0.01 / \$0.125，>272K tokens 为 \$0.20 / \$0.02 / \$0.25
     - 向量化模型接入 OpenAI Embeddings API `https://opencode.ai/inference/go/openai/v1/embeddings`，请求另支持 `dimensions` 与 `encoding_format`；每 1M 输入 tokens：text-embedding-3-small（`text-embedding-3-small`）\$0.02、Qwen3 Embedding 8B（`qwen3-embedding-8b`）\$0.01、Gemini Embedding 2（`gemini-embedding-2`）\$0.20
@@ -307,31 +405,94 @@
 - 限时免费模型：Glyph Cluster（256K 上下文，Go、GOAT、Pro、Max 各档位）、Flint 1.1（262K 上下文，Go、GOAT、Pro、Max 10×、Max 20× 五档一致提供）与 **Beam 1.0 Contributor**（1M 上下文，Go、GOAT、Pro 三档一致提供），免费期内每次请求计费 \$0、不消耗额度
 - 模型库款数：共 119 款，Go 列出 68 款、GOAT 86 款、Pro 105 款
 - 支持模型（部分）：taste-1（官方自研模型）、Ergo 1.0（1M 上下文）、GLM-5.4（1M 上下文，仅 GOAT 与 Pro 档）、DeepSeek V4.1 Flash 1214（latest）（1M 上下文）、DeepSeek V4.1 Flash Ultrafast（仅 GOAT 与 Pro 档）、DeepSeek V4.1 Flash Fast、GLM-5.3 FlashX、GLM-5.2、Qwen 3.8 Omni Flash、Qwen 3.8 27B、Qwen 3.8 Max Prime、Qwen 3.7 Max、Qwen 3.7 Plus、Qwen 4 Max（1M 上下文）、Tencent Hy3、Tencent Hy4 Flash（1M 上下文）、Tencent Hy4（1M 上下文）、MiMo V2.6 Flash / Pro / Pro UltraSpeed、Grok 4.7、Step 5（1M 上下文，仅 GOAT 与 Pro 档）、Muse Spark Open、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Terra（1.1M 上下文，仅 Pro 档）、GPT-6.2 Sol（1.1M 上下文，仅 Pro 档）、Claude Haiku 5.5、Claude Sonnet 5.5、Claude Sonnet 5.6、Gemini 4 Argon、Gemini 4 Carbon（1M 上下文，仅 Pro 档）、Gemini 4 Neon（1M 上下文，仅 Pro 档）、Gemini Helium（1M 上下文，仅 GOAT 与 Pro 档）、Mistral Large 4、Mistral 5 Flash（1M 上下文）、Mistral 5 Nano（1M 上下文）、Jev（决策模型，仅可通过 headless `cmd -p` 与 API 使用）、Jev 1.14.0（决策模型，32K 上下文，与 Jev 同样仅可通过 headless `cmd -p` 与 API 使用）、Ling 3.1、Nemotron、Nemotron 3.5 Super VL、MiniMax M4（1M 上下文）、MiniMax M3.1 Flash、Ornith 1.5 122B、Muse Ember（1M 上下文）、Muse Ember 1.1（1M 上下文）、Inkling、Inkling 2 Small（1M 上下文）、Inkling 2 Mini（1M 上下文）、SubQ Savant 1.5（4.2M 上下文）、SubQ Savant 1.4（4.2M 上下文）、Flint 1.1（262K 上下文，限时免费）等
-- 各套餐月额度（按模型分配，单位美元）：**Ling 3.1 Flash** Go \$6 / GOAT \$100 / Pro \$110；**DeepSeek V4.1 Flash 1214（latest）** Go \$10 / GOAT \$100 / Pro \$110；**GLM-5.3 Flash** Go \$10 / GOAT \$100 / Pro \$110；**GLM-5.3** Go \$10 / GOAT \$60 / Pro \$70；**DeepSeek V4.1 Flash Fast** Go \$6 / GOAT \$45 / Pro \$55；**DeepSeek V4.1 Flash Ultrafast** GOAT \$10 / Pro \$20；**Qwen 3.8 27B** Go \$6 / GOAT \$15 / Pro \$25；**Qwen 3.7 Max** Go \$10 / GOAT \$33 / Pro \$43；**GPT-5.6 Sol** GOAT \$20 / Pro \$30；**Muse Spark Open**、**Nemotron 3.5 Super VL**、**Muse Ember**、**Muse Ember 1.1** 均为 Go \$6 / GOAT \$20 / Pro \$30；**Jev 1.14.0** GOAT \$20 / Pro \$30；**Qwen 3.8 Max Prime** GOAT \$20 / Pro \$30；**MiniMax M3.1 Flash** Go \$6 / GOAT \$20 / Pro \$30；**Ornith 1.5 122B** Go \$6 / GOAT \$20 / Pro \$30；**Kimi K3.1 Pro** Go \$6 / GOAT \$60 / Pro \$70；**GPT-6.1 Terra**、**GPT-6.2 Sol**、**Gemini 4 Neon** Pro \$20；**Qwen 4 Max**、**Tencent Hy4 Flash**、**Inkling 2 Mini**、**Mistral 5 Flash** 与 **Mistral 5 Nano** 均为 Go \$6 / GOAT \$15 / Pro \$25；**Tencent Hy4** Go \$6 / GOAT \$20 / Pro \$30（按常规新模型起计额度）；**Step 5** 月额度 GOAT 20 美元 / Pro 30 美元；**GLM-5.4** GOAT \$15 / Pro \$25（按新模型起计额度）；**Gemini Helium** GOAT \$15 / Pro \$25（按新模型起计额度）；**Ergo 1.0** Go \$6 / GOAT \$20 / Pro \$30；**MiniMax M4** 与 **Inkling 2 Small** 均为 Go \$6 / GOAT \$20 / Pro \$30（按常规新模型起计额度）；**SubQ Savant 1.4** Go \$6 / GOAT \$15 / Pro \$25；**SubQ Savant 1.5** Go \$6 / GOAT \$30 / Pro \$40；**Claude Sonnet 5.6** GOAT \$10 / Pro \$20
-- 各模型 token 价格与预估请求数（每 1M tokens，输入 / 输出 / 缓存读取，注明缓存写入）：
-    - MiniMax M4 与 Inkling 2 Small：MiniMax M4 \$0.80 / \$3.10 / \$0.05、Inkling 2 Small \$0.30 / \$1.00 / \$0.03（均无缓存写入价），1M 上下文，Go、GOAT、Pro 三档一致提供；月额度均为 Go \$6 / GOAT \$20 / Pro \$30；预估请求数（5 小时 / 周 / 月）MiniMax M4 Go 510 / 1,020 / 1,700、GOAT 1,130 / 2,830 / 5,670、Pro 1,700 / 4,250 / 8,500，Inkling 2 Small Go 928 / 1,860 / 3,090、GOAT 2,060 / 5,150 / 10,300、Pro 3,090 / 7,730 / 15,500
-    - SubQ Savant 1.4：\$0.10 / \$0.50 / \$0.01（无缓存写入价），4.2M 上下文，Go、GOAT、Pro 三档一致提供；预估请求数（5 小时 / 周 / 月）Go 2,650 / 5,290 / 8,820、GOAT 4,410 / 11,000 / 22,100、Pro 7,350 / 18,400 / 36,800，月额度 Go \$6 / GOAT \$15 / Pro \$25
-    - SubQ Savant 1.5：\$0.10 / \$0.50 / \$0.01（无缓存写入价），4.2M 上下文，Go、GOAT、Pro 三档一致提供；月额度 Go \$6 / GOAT \$30 / Pro \$40，预估请求数（5 小时 / 周 / 月）Go 2,650 / 5,290 / 8,820、GOAT 8,820 / 22,100 / 44,100、Pro 11,800 / 29,400 / 58,800
-    - Claude Sonnet 5.6：\$2.00 / \$10.00 / \$0.10 / \$2.50，1M 上下文，仅 GOAT 与 Pro 档提供；月额度 GOAT \$10 / Pro \$20，预估请求数（5 小时 / 周 / 月）GOAT 238 / 595 / 1,190、Pro 476 / 1,190 / 2,380
-    - Qwen 4 Max 与 Tencent Hy4 Flash：Qwen 4 Max \$1.50 / \$4.50 / \$0.075 / \$1.875，Tencent Hy4 Flash \$0.07 / \$0.281 / \$0.003（无缓存写入价），均为 1M 上下文；月额度 Go \$6 / GOAT \$15 / Pro \$25，低于 Pro 档常规新模型 \$30、GOAT 档常规新模型 \$20 的起计额度；预估请求数（5 小时 / 周 / 月）Qwen 4 Max Go 308 / 615 / 1,030、GOAT 513 / 1,280 / 2,560、Pro 855 / 2,140 / 4,270，Tencent Hy4 Flash Go 6,860 / 13,700 / 22,900、GOAT 11,400 / 28,600 / 57,200、Pro 19,100 / 47,700 / 95,300
-    - Mistral 5 Flash 与 Mistral 5 Nano：Mistral 5 Flash \$0.21 / \$0.60 / \$0.025，Mistral 5 Nano \$0.105 / \$0.30 / \$0.0125（均无缓存写入价），均为 1M 上下文，Go、GOAT、Pro 三档一致提供；月额度均为 Go \$6 / GOAT \$15 / Pro \$25（按新模型起计额度）；预估请求数（5 小时 / 周 / 月）Mistral 5 Flash Go 1,170 / 2,340 / 3,900、GOAT 1,950 / 4,880 / 9,750、Pro 3,250 / 8,130 / 16,300，Mistral 5 Nano Go 2,340 / 4,680 / 7,800、GOAT 3,900 / 9,750 / 19,500、Pro 6,500 / 16,300 / 32,500
-    - Tencent Hy4：\$0.834 / \$2.501 / \$0.042（无缓存写入价，与 Hy4 preview 相同），1M 上下文，Go、GOAT、Pro 三档一致提供；月额度 Go \$6 / GOAT \$20 / Pro \$30，预估请求数（5 小时 / 周 / 月）Go 551 / 1,100 / 1,840、GOAT 1,220 / 3,060 / 6,120、Pro 1,840 / 4,590 / 9,180
-    - Inkling 2 Mini：\$0.075 / \$0.30 / \$0.015（无缓存写入价），1M 上下文，Go、GOAT、Pro 三档一致提供；月额度 Go \$6 / GOAT \$15 / Pro \$25（按新模型起计额度），预估请求数（5 小时 / 周 / 月）Go 2,070 / 4,140 / 6,900、GOAT 3,450 / 8,620 / 17,200、Pro 5,750 / 14,400 / 28,700
-    - Step 5：\$1.00 / \$2.70 / \$0.10（无缓存写入价），1M 上下文，仅 GOAT 与 Pro 档提供；月额度 GOAT \$20 / Pro \$30；预估请求数（5 小时 / 周 / 月）GOAT 631 / 1,580 / 3,150、Pro 946 / 2,370 / 4,730
-    - Ergo 1.0：1.00 / 3.00 / 0.03 / 1.25 美元，1M 上下文，Go、GOAT、Pro 三档一致提供；月额度 Go \$6 / GOAT \$20 / Pro \$30（按常规新模型起计额度），预估请求数（5 小时 / 周 / 月）Go 621 / 1,240 / 2,070、GOAT 1,380 / 3,450 / 6,900、Pro 2,070 / 5,170 / 10,300
-    - GLM-5.4：\$1.40 / \$4.40 / \$0.26（无缓存写入价），1M 上下文，仅 GOAT 与 Pro 档提供；月额度 GOAT \$15 / Pro \$25（按新模型起计额度），预估请求数（5 小时 / 周 / 月）GOAT 203 / 507 / 1,010、Pro 338 / 846 / 1,690
-    - Gemini Helium：\$1.50 / \$7.50 / \$0.075（无缓存写入价），1M 上下文，仅 GOAT 与 Pro 档提供；月额度 GOAT \$15 / Pro \$25（按新模型起计额度），预估请求数（5 小时 / 周 / 月）GOAT 465 / 1,160 / 2,330、Pro 775 / 1,940 / 3,880
-    - MiniMax M3.1 Flash：\$0.15 / \$0.60 / \$0.015，1M 上下文；月额度 Go \$6 / GOAT \$20 / Pro \$30
-    - Ornith 1.5 122B：\$0.16 / \$0.64 / \$0.02，262K 上下文；月额度 Go \$6 / GOAT \$20 / Pro \$30；预估请求数 Go 1,430 / 5 小时、2,870 / 周、4,780 / 月，GOAT 3,180 / 7,960 / 15,900，Pro 4,780 / 11,900 / 23,900
-    - Kimi K3.1 Pro：\$2.00 / \$10.00 / \$0.20，1M 上下文；月额度 Go \$6 / GOAT \$60 / Pro \$70；预估请求数 Go 132 / 5 小时、265 / 周、441 / 月，GOAT 882 / 2,210 / 4,410，Pro 1,030 / 2,570 / 5,150
-    - Muse Ember：\$0.10 / \$0.50 / \$0.004，1M 上下文，Go、GOAT、Pro 三档均提供；月额度 Go \$6 / GOAT \$20 / Pro \$30，预估请求数 Go 4,740 / 5 小时、9,470 / 周、15,800 / 月，GOAT 10,500 / 26,300 / 52,600，Pro 15,800 / 39,500 / 78,900
-    - Muse Ember 1.1：\$0.07 / \$0.35 / \$0.002（无缓存写入价），1M 上下文，Go、GOAT、Pro 三档均提供；月额度 Go \$6 / GOAT \$20 / Pro \$30，预估请求数（5 小时 / 周 / 月）Go 7,960 / 15,900 / 26,500、GOAT 17,700 / 44,200 / 88,500、Pro 26,500 / 66,400 / 133,000
-    - GPT-6.1 Terra：\$1.00 / \$5.00 / \$0.05 / \$1.25，1.1M 上下文，仅 Pro 档提供；月额度 Pro \$20，预估请求数 976 / 5 小时、2,440 / 周、4,880 / 月
-    - GPT-6.2 Sol：\$2.00 / \$10.00 / \$0.10 / \$2.50，1.1M 上下文，仅 Pro 档提供；月额度 Pro \$20（GPT 系列常规为每模型 \$20），预估请求数 488 / 5 小时、1,220 / 周、2,440 / 月
-    - Gemini 4 Carbon：\$2.00 / \$10.00 / \$0.10（无缓存写入价），1M 上下文，仅 Pro 档提供；月额度 Pro \$30（Claude、GPT、Gemini 系列常规为每模型 \$20，Claude Haiku 5.5 与该模型为 \$30），预估请求数 698 / 5 小时、1,740 / 周、3,490 / 月
-    - Gemini 4 Neon：\$3.00 / \$15.00 / \$0.15（无缓存写入价），1M 上下文，仅 Pro 档提供；月额度 Pro \$20（Gemini 系列常规为每模型 \$20），预估请求数 310 / 5 小时、775 / 周、1,550 / 月
-    - DeepSeek V4.1 Flash 1214（latest）：空闲时段 \$0.15 / \$0.60 / \$0.003、高峰时段 \$0.30 / \$1.20 / \$0.006（高峰时段为 UTC 周一至周五 01:00–04:00 与 06:00–10:00），1M 上下文，Go、GOAT、Pro 三档一致提供；月额度 Go \$10 / GOAT \$100 / Pro \$110；预估请求数（5 小时 / 周 / 月）Go 7,690 / 15,400 / 25,600、GOAT 51,300 / 128,000 / 256,000、Pro 56,400 / 141,000 / 282,000
-    - DeepSeek V4.1 Flash Ultrafast：\$1.20 / \$4.80 / \$0.024，1M 上下文，仅 GOAT 与 Pro 档提供；月额度 GOAT \$10、Pro \$20，预估请求数 GOAT 641 / 5 小时、1,600 / 周、3,210 / 月，Pro 1,280 / 3,210 / 6,410（Ultrafast 的定价为 DeepSeek V4.1 Flash 的数倍，故两款套餐给它的额度低于同档其他模型）
+- 各套餐月额度（按模型分配，单位美元）：
+
+| 模型 | Go | GOAT | Pro |
+| --- | --- | --- | --- |
+| Ling 3.1 Flash | 6 | 100 | 110 |
+| DeepSeek V4.1 Flash 1214（latest）、GLM-5.3 Flash | 10 | 100 | 110 |
+| GLM-5.3 | 10 | 60 | 70 |
+| DeepSeek V4.1 Flash Fast | 6 | 45 | 55 |
+| DeepSeek V4.1 Flash Ultrafast | — | 10 | 20 |
+| Qwen 3.8 27B | 6 | 15 | 25 |
+| Qwen 3.7 Max | 10 | 33 | 43 |
+| GPT-5.6 Sol | — | 20 | 30 |
+| Muse Spark Open、Nemotron 3.5 Super VL、Muse Ember、Muse Ember 1.1 | 6 | 20 | 30 |
+| Jev 1.14.0、Qwen 3.8 Max Prime | — | 20 | 30 |
+| MiniMax M3.1 Flash、Ornith 1.5 122B | 6 | 20 | 30 |
+| Kimi K3.1 Pro | 6 | 60 | 70 |
+| GPT-6.1 Terra、GPT-6.2 Sol、Gemini 4 Neon | — | — | 20 |
+| Gemini 4 Carbon | — | — | 30 |
+| Qwen 4 Max、Tencent Hy4 Flash、Inkling 2 Mini、Mistral 5 Flash、Mistral 5 Nano | 6 | 15 | 25 |
+| Tencent Hy4 | 6 | 20 | 30 |
+| Step 5 | — | 20 | 30 |
+| GLM-5.4、Gemini Helium | — | 15 | 25 |
+| Ergo 1.0、MiniMax M4、Inkling 2 Small | 6 | 20 | 30 |
+| SubQ Savant 1.4 | 6 | 15 | 25 |
+| SubQ Savant 1.5 | 6 | 30 | 40 |
+| Claude Sonnet 5.6 | — | 10 | 20 |
+
+- 各模型 token 价格（每 1M tokens，美元；输入 / 输出 / 缓存读取 / 缓存写入）：
+
+| 模型 | 上下文 | 输入 | 输出 | 缓存读取 | 缓存写入 | 可用档位 | 说明 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MiniMax M4 | 1M | 0.80 | 3.10 | 0.05 | — | Go / GOAT / Pro | — |
+| Inkling 2 Small | 1M | 0.30 | 1.00 | 0.03 | — | Go / GOAT / Pro | — |
+| SubQ Savant 1.4 | 4.2M | 0.10 | 0.50 | 0.01 | — | Go / GOAT / Pro | — |
+| SubQ Savant 1.5 | 4.2M | 0.10 | 0.50 | 0.01 | — | Go / GOAT / Pro | — |
+| Claude Sonnet 5.6 | 1M | 2.00 | 10.00 | 0.10 | 2.50 | GOAT / Pro | — |
+| Qwen 4 Max | 1M | 1.50 | 4.50 | 0.075 | 1.875 | Go / GOAT / Pro | 月额度低于常规新模型起计额度 |
+| Tencent Hy4 Flash | 1M | 0.07 | 0.281 | 0.003 | — | Go / GOAT / Pro | 月额度低于常规新模型起计额度 |
+| Mistral 5 Flash | 1M | 0.21 | 0.60 | 0.025 | — | Go / GOAT / Pro | 按新模型起计额度 |
+| Mistral 5 Nano | 1M | 0.105 | 0.30 | 0.0125 | — | Go / GOAT / Pro | 按新模型起计额度 |
+| Tencent Hy4 | 1M | 0.834 | 2.501 | 0.042 | — | Go / GOAT / Pro | — |
+| Inkling 2 Mini | 1M | 0.075 | 0.30 | 0.015 | — | Go / GOAT / Pro | 按新模型起计额度 |
+| Step 5 | 1M | 1.00 | 2.70 | 0.10 | — | GOAT / Pro | — |
+| Ergo 1.0 | 1M | 1.00 | 3.00 | 0.03 | 1.25 | Go / GOAT / Pro | — |
+| GLM-5.4 | 1M | 1.40 | 4.40 | 0.26 | — | GOAT / Pro | 按新模型起计额度 |
+| Gemini Helium | 1M | 1.50 | 7.50 | 0.075 | — | GOAT / Pro | 按新模型起计额度 |
+| MiniMax M3.1 Flash | 1M | 0.15 | 0.60 | 0.015 | — | Go / GOAT / Pro | — |
+| Ornith 1.5 122B | 262K | 0.16 | 0.64 | 0.02 | — | Go / GOAT / Pro | — |
+| Kimi K3.1 Pro | 1M | 2.00 | 10.00 | 0.20 | — | Go / GOAT / Pro | — |
+| Muse Ember | 1M | 0.10 | 0.50 | 0.004 | — | Go / GOAT / Pro | — |
+| Muse Ember 1.1 | 1M | 0.07 | 0.35 | 0.002 | — | Go / GOAT / Pro | — |
+| GPT-6.1 Terra | 1.1M | 1.00 | 5.00 | 0.05 | 1.25 | Pro | — |
+| GPT-6.2 Sol | 1.1M | 2.00 | 10.00 | 0.10 | 2.50 | Pro | — |
+| Gemini 4 Carbon | 1M | 2.00 | 10.00 | 0.10 | — | Pro | 月额度 Pro 30 |
+| Gemini 4 Neon | 1M | 3.00 | 15.00 | 0.15 | — | Pro | — |
+| DeepSeek V4.1 Flash 1214（latest） | 1M | 0.15 / 0.30 | 0.60 / 1.20 | 0.003 / 0.006 | — | Go / GOAT / Pro | 空闲 / 高峰；高峰为 UTC 周一至周五 01:00–04:00、06:00–10:00 |
+| DeepSeek V4.1 Flash Ultrafast | 1M | 1.20 | 4.80 | 0.024 | — | GOAT / Pro | 定价为 DeepSeek V4.1 Flash 的数倍，额度低于同档其他模型 |
+
+- 各模型预估请求数（5 小时 / 周 / 月）：
+
+| 模型 | Go | GOAT | Pro |
+| --- | --- | --- | --- |
+| MiniMax M4 | 510 / 1,020 / 1,700 | 1,130 / 2,830 / 5,670 | 1,700 / 4,250 / 8,500 |
+| Inkling 2 Small | 928 / 1,860 / 3,090 | 2,060 / 5,150 / 10,300 | 3,090 / 7,730 / 15,500 |
+| SubQ Savant 1.4 | 2,650 / 5,290 / 8,820 | 4,410 / 11,000 / 22,100 | 7,350 / 18,400 / 36,800 |
+| SubQ Savant 1.5 | 2,650 / 5,290 / 8,820 | 8,820 / 22,100 / 44,100 | 11,800 / 29,400 / 58,800 |
+| Claude Sonnet 5.6 | — | 238 / 595 / 1,190 | 476 / 1,190 / 2,380 |
+| Qwen 4 Max | 308 / 615 / 1,030 | 513 / 1,280 / 2,560 | 855 / 2,140 / 4,270 |
+| Tencent Hy4 Flash | 6,860 / 13,700 / 22,900 | 11,400 / 28,600 / 57,200 | 19,100 / 47,700 / 95,300 |
+| Mistral 5 Flash | 1,170 / 2,340 / 3,900 | 1,950 / 4,880 / 9,750 | 3,250 / 8,130 / 16,300 |
+| Mistral 5 Nano | 2,340 / 4,680 / 7,800 | 3,900 / 9,750 / 19,500 | 6,500 / 16,300 / 32,500 |
+| Tencent Hy4 | 551 / 1,100 / 1,840 | 1,220 / 3,060 / 6,120 | 1,840 / 4,590 / 9,180 |
+| Inkling 2 Mini | 2,070 / 4,140 / 6,900 | 3,450 / 8,620 / 17,200 | 5,750 / 14,400 / 28,700 |
+| Step 5 | — | 631 / 1,580 / 3,150 | 946 / 2,370 / 4,730 |
+| Ergo 1.0 | 621 / 1,240 / 2,070 | 1,380 / 3,450 / 6,900 | 2,070 / 5,170 / 10,300 |
+| GLM-5.4 | — | 203 / 507 / 1,010 | 338 / 846 / 1,690 |
+| Gemini Helium | — | 465 / 1,160 / 2,330 | 775 / 1,940 / 3,880 |
+| Ornith 1.5 122B | 1,430 / 2,870 / 4,780 | 3,180 / 7,960 / 15,900 | 4,780 / 11,900 / 23,900 |
+| Kimi K3.1 Pro | 132 / 265 / 441 | 882 / 2,210 / 4,410 | 1,030 / 2,570 / 5,150 |
+| Muse Ember | 4,740 / 9,470 / 15,800 | 10,500 / 26,300 / 52,600 | 15,800 / 39,500 / 78,900 |
+| Muse Ember 1.1 | 7,960 / 15,900 / 26,500 | 17,700 / 44,200 / 88,500 | 26,500 / 66,400 / 133,000 |
+| GPT-6.1 Terra | — | — | 976 / 2,440 / 4,880 |
+| GPT-6.2 Sol | — | — | 488 / 1,220 / 2,440 |
+| Gemini 4 Carbon | — | — | 698 / 1,740 / 3,490 |
+| Gemini 4 Neon | — | — | 310 / 775 / 1,550 |
+| DeepSeek V4.1 Flash 1214（latest） | 7,690 / 15,400 / 25,600 | 51,300 / 128,000 / 256,000 | 56,400 / 141,000 / 282,000 |
+| DeepSeek V4.1 Flash Ultrafast | — | 641 / 1,600 / 3,210 | 1,280 / 3,210 / 6,410 |
+
 - 零数据保留（ZDR）：对所有模型可用，以 `CMD_ZDR=1`（如 `CMD_ZDR=1 cmd`）强制开启；本就含 ZDR 的模型不额外加价，其余模型按该套餐默认用量计量（Go 档 \$6），即使该模型有提高后的额度也按默认用量而非提高后的数值计
 
 #### DeepSeek API 定价

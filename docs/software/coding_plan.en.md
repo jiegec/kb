@@ -76,14 +76,17 @@
 Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× points; minimum tokens assumes all usage in peak hours at 1×. The GLM-5.3-Flash row shows the allowance during the 2026-11-24 to 2026-12-24 limited-time campaign (charged at 50% of the original coefficients); it reverts to half these values once the campaign ends
 
 - API pricing (RMB per 1M tokens):
-    - [GLM-5.4](https://bigmodel.cn/pricing): flagship model, 1M context with up to 128K output, input modalities cover images, video, files and text; cached input 2, uncached input 8, output 28, cache storage free for a limited time
-    - [GLM-5.3](https://bigmodel.cn/pricing): cached input 2, uncached input 8, output 28, 1M context
-    - [GLM-5.3-Flash](https://bigmodel.cn/pricing): cached input 0.23, uncached input 0.8, output 2.8, 1M context
-    - [GLM-5.3-FlashX](https://bigmodel.cn/pricing): natively multimodal (input modalities cover images, video, files and text), cached input 0.57, uncached input 2, output 7, 1M context
-    - [GLM-5.2](https://bigmodel.cn/pricing): cached input 2, uncached input 8, output 28, 1M context
-    - [GLM-5.1](https://bigmodel.cn/pricing): cached input 1.3/2, uncached input 6/8, output 24/28, 200K context
-    - [GLM-5-Turbo](https://bigmodel.cn/pricing): cached input 1.2/1.8, uncached input 5/7, output 22/26, 200K context
-    - [GLM-4.7](https://bigmodel.cn/pricing): cached input 0.4/0.6/0.8, uncached input 2/3/4, output 8/14/16, 200K context
+
+| Model | Context | Cached input | Uncached input | Output | Notes |
+| --- | --- | --- | --- | --- | --- |
+| [GLM-5.4](https://bigmodel.cn/pricing) | 1M (up to 128K output) | 2 | 8 | 28 | Flagship model; input modalities cover images, video, files and text; cache storage free for a limited time |
+| [GLM-5.3](https://bigmodel.cn/pricing) | 1M | 2 | 8 | 28 | — |
+| [GLM-5.3-Flash](https://bigmodel.cn/pricing) | 1M | 0.23 | 0.8 | 2.8 | — |
+| [GLM-5.3-FlashX](https://bigmodel.cn/pricing) | 1M | 0.57 | 2 | 7 | Natively multimodal (images, video, files and text input) |
+| [GLM-5.2](https://bigmodel.cn/pricing) | 1M | 2 | 8 | 28 | — |
+| [GLM-5.1](https://bigmodel.cn/pricing) | 200K | 1.3 / 2 | 6 / 8 | 24 / 28 | Tiered prices |
+| [GLM-5-Turbo](https://bigmodel.cn/pricing) | 200K | 1.2 / 1.8 | 5 / 7 | 22 / 26 | Tiered prices |
+| [GLM-4.7](https://bigmodel.cn/pricing) | 200K | 0.4 / 0.6 / 0.8 | 2 / 3 / 4 | 8 / 14 / 16 | Tiered prices |
 
 #### Zhipu Team Edition
 
@@ -117,8 +120,35 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 [Documentation](https://www.volcengine.com/docs/82379/2366394)
 
 - Agent Fuel Points (AFP): text/embedding models = (input token × input coefficient + output token × output coefficient) / 10,000; video models = tokens / 10,000 × coefficient; image models = Σ (billable input images × the corresponding input-image coefficient) + Σ (successfully generated output images × the corresponding output-image coefficient). Coefficients are determined solely by the model and do not vary with input length
-- Deduction coefficients per model (input/output identical): doubao-seed-2.0-mini 0.25 (without audio input) / 2.5 (with audio input); deepseek-v4-flash 0.5; doubao-seed-2.1-lite 0.5 / 4.5 (with audio input); glm-5.3-flash 0.5; doubao-seed-evolving, doubao-seed-2.1-pro 2.5; deepseek-v4.1-flash-1214 2.5 (0.75 at a limited time, 30% of standard); deepseek-v4.1-flash-economy 2 (1 at a limited-time 50% off, 2026-10-20 00:00 to 2026-12-30 23:59:59); kimi-k2.8-preview 8 (4.8 at a limited-time 40% off); glm-5.3 4.5; glm-5.4 4.5 (3.6 during a limited-time 20% discount); minimax-m4 2 (1.6 during a limited-time 20% discount); deepseek-v4-pro 5.5; kimi-k3.1-pro 7 (3.5 at a limited-time 50% off); doubao-embedding-vision 0.5
-- Tiers (AFP, per 5 hours / week / month / day, RMB/month): Small 40 (2000/7000/20000/10000), Medium 200 (10000/35000/100000/50000), Large 500 (25000/87500/250000/125000), Max 1000 (50000/175000/500000/250000)
+- Deduction coefficients per model (input/output identical):
+
+| Model | Coefficient | Notes |
+| --- | --- | --- |
+| doubao-seed-2.0-mini | 0.25 / 2.5 | 0.25 without audio input; 2.5 with audio input |
+| deepseek-v4-flash | 0.5 | — |
+| doubao-seed-2.1-lite | 0.5 / 4.5 | 4.5 with audio input |
+| glm-5.3-flash | 0.5 | — |
+| doubao-seed-evolving | 2.5 | — |
+| doubao-seed-2.1-pro | 2.5 | — |
+| deepseek-v4.1-flash-1214 | 2.5 | 0.75 at a limited time (30% of standard) |
+| deepseek-v4.1-flash-economy | 2 | 1 at a limited time (50% off, 2026-10-20 00:00 to 2026-12-30 23:59:59) |
+| kimi-k2.8-preview | 8 | 4.8 at a limited time (40% off) |
+| glm-5.3 | 4.5 | — |
+| glm-5.4 | 4.5 | 3.6 at a limited time (20% off) |
+| minimax-m4 | 2 | 1.6 at a limited time (20% off) |
+| deepseek-v4-pro | 5.5 | — |
+| kimi-k3.1-pro | 7 | 3.5 at a limited time (50% off) |
+| doubao-embedding-vision | 0.5 | — |
+
+- Tiers (AFP; RMB/month):
+
+| Tier | Monthly fee | 5 hours | Weekly | Monthly | Daily |
+| --- | --- | --- | --- | --- | --- |
+| Small | 40 | 2000 | 7000 | 20000 | 10000 |
+| Medium | 200 | 10000 | 35000 | 100000 | 50000 |
+| Large | 500 | 25000 | 87500 | 250000 | 125000 |
+| Max | 1000 | 50000 | 175000 | 500000 | 250000 |
+
 - Limit rules: image, video and speech models and Harness have no 5-hour or weekly limits; they are subject only to the daily and monthly limits, with the daily limit equal to half the monthly limit
 - All plans support: doubao-seed-2.1-pro, doubao-seed-2.1-lite, doubao-seed-2.0-mini, deepseek-v4-flash, deepseek-v3.2, glm-5.3, glm-5.3-flash, glm-5.4 (1024K context / 128K output), minimax-m4 (1049K context / 256K output, text and image input), kimi-k2.8-preview, kimi-k3.1-pro, deepseek-v4-pro, deepseek-v4.1-flash-1214, deepseek-v4.1-flash-economy, doubao-embedding-vision, doubao-seedream-5-0-pro (image generation: 150 AFP per output image at ≤2.61M pixels and 300 AFP above 2.61M for single-image generation, 75 / 150 AFP for layer separation; input images are free for the first image and 10 AFP per image thereafter), doubao-seedream-5.0-flash (image generation, 60 AFP per output image with input images not counted), doubao-seedream-5.5 (image generation, 25 AFP per input image, 65 AFP per output image at ≤2.61M pixels, 115 AFP between 2.61M and 4.63M pixels, and 260 AFP between 4.63M and 8.30M pixels), doubao-seed-tts-2.0, doubao-seed-asr-2.0
 - Large and above additionally support: doubao-seedance-2.0, doubao-seedance-2.0-fast, doubao-seedance-2.0-mini, doubao-seedance-2.5, doubao-seedance-2.5-flash (480p / 720p output, deduction coefficient 140 with video input and 230 without)
@@ -170,7 +200,24 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 - Peak-valley billing: for DeepSeek models, peak hours are weekdays (Mon–Fri) 9:00–12:00 and 14:00–18:00 with all other times off-peak; weekends are billed at off-peak rates all day
 - Web search billing: web search calls initiated by DeepSeek Official direct-supply models (Search / Fetch) draw on the plan's credits — 500 credits per 1,000 successful requests for both Search and Fetch — and search results injected into the prompt count as input tokens billed at that model's input credit price
 - Cache-write billing: Kimi K3's cache writes are priced in 5-minute and 1-hour tiers and count toward plan credit deductions; the per-request credit formula adds a "cache-write tokens × cache-write price" term to cached input, uncached input and output. Cache writes cost 2,000 (5-minute) and 4,000 (1-hour) credits per 1M tokens in Guangzhou and 2,197.4 / 4,394.8 in Singapore, and are excluded from the blended-price and deductible-token estimates. The Singapore credit-price table also lists Kimi K3 at 219.7 cached input / 2,197.4 uncached input / 10,986.9 output credits per 1M tokens (Guangzhou: 200 / 2,000 / 10,000)
-- Credit prices (credits per 1M tokens): DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash-1017 and DeepSeek-V4.1-Flash-1214 (including Official direct-supply and non-Official versions) cached 2 / uncached 100 / output 400 (off-peak), 4 / 200 / 800 (peak); Hy4 flash 2 / 50 / 200 (estimated blended price about 15, 500K credits covering roughly 33.333B tokens and 1M credits roughly 66.667B, identical in Guangzhou and Singapore); MiMo-V2.6-Pro 2.5/300/600 in Guangzhou and 2.59/313.05/626.1 in Singapore; MiMo-V2.6-Flash 2/100/200 in Guangzhou and 2.02/100.75/201.5 in Singapore; GLM-5.3-FlashX 57 / 200 / 700 in Guangzhou and 54 / 266 / 900 in Singapore (estimated blended price about 97 / 108); Kimi K3.1 Pro 130 / 1,300 / 6,800 in Guangzhou and 146.5 / 1,464.9 / 7,324.7 in Singapore (estimated blended price about 570 / 626), with cache writes at 1,300 (5-minute) and 2,600 (1-hour) in Guangzhou and 1,464.9 / 2,929.9 in Singapore; Kimi K3.1 Pro HighSpeed 130 / 2,600 / 13,600 in Guangzhou and 146.5 / 2,929.9 / 14,649.3 in Singapore (estimated blended price about 936 / 1,023), with cache writes at 2,600 (5-minute) and 5,200 (1-hour) in Guangzhou and 2,929.9 / 5,859.7 in Singapore; Kimi K2.8 Preview 170 / 650 / 2,700 in both Guangzhou and Singapore (estimated blended price about 318); MiniMax-M3.1-Flash 10 / 100 / 400 in Guangzhou and 10.79 / 107.95 / 431.79 in Singapore (estimated blended price about 34 / 36); GLM-5.4 200 / 800 / 2,800 in Guangzhou and 187.1116 / 1,007.524 / 3,166.504 in Singapore (estimated blended price about 387 / 415), the same credit price as GLM-5.3; MiniMax-M4 30 / 500 / 2,000 in Guangzhou and 35.980 / 575.720 / 2,230.930 in Singapore (estimated blended price about 160 / 182); MiniMax-M4-Highspeed 60 / 1,000 / 4,000 in Guangzhou and 72 / 1,151 / 4,462 in Singapore (estimated blended price about 319 / 363); Step 5 70 / 700 / 2,000 in Guangzhou and 71.166 / 711.663 / 1,921.490 in Singapore (estimated blended price about 204 / 202)
+- Credit prices (credits per 1M tokens; cached input / uncached input / output):
+
+| Model | Guangzhou | Singapore | Notes |
+| --- | --- | --- | --- |
+| DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash-1017 and DeepSeek-V4.1-Flash-1214 (including Official direct-supply and non-Official versions) | Off-peak 2 / 100 / 400; peak 4 / 200 / 800 | Same as Guangzhou | — |
+| Hy4 flash | 2 / 50 / 200 | Same as Guangzhou | Estimated blended price about 15; 500K credits cover roughly 33.333B tokens and 1M credits roughly 66.667B |
+| MiMo-V2.6-Pro | 2.5 / 300 / 600 | 2.59 / 313.05 / 626.1 | — |
+| MiMo-V2.6-Flash | 2 / 100 / 200 | 2.02 / 100.75 / 201.5 | — |
+| GLM-5.3-FlashX | 57 / 200 / 700 | 54 / 266 / 900 | Estimated blended price about 97 / 108 |
+| Kimi K3.1 Pro | 130 / 1,300 / 6,800 | 146.5 / 1,464.9 / 7,324.7 | Estimated blended price about 570 / 626; cache writes (5-minute / 1-hour): Guangzhou 1,300 / 2,600, Singapore 1,464.9 / 2,929.9 |
+| Kimi K3.1 Pro HighSpeed | 130 / 2,600 / 13,600 | 146.5 / 2,929.9 / 14,649.3 | Estimated blended price about 936 / 1,023; cache writes (5-minute / 1-hour): Guangzhou 2,600 / 5,200, Singapore 2,929.9 / 5,859.7 |
+| Kimi K2.8 Preview | 170 / 650 / 2,700 | Same as Guangzhou | Estimated blended price about 318 |
+| MiniMax-M3.1-Flash | 10 / 100 / 400 | 10.79 / 107.95 / 431.79 | Estimated blended price about 34 / 36 |
+| GLM-5.4 | 200 / 800 / 2,800 | 187.1116 / 1,007.524 / 3,166.504 | Estimated blended price about 387 / 415; same credit price as GLM-5.3 |
+| MiniMax-M4 | 30 / 500 / 2,000 | 35.980 / 575.720 / 2,230.930 | Estimated blended price about 160 / 182 |
+| MiniMax-M4-Highspeed | 60 / 1,000 / 4,000 | 72 / 1,151 / 4,462 | Estimated blended price about 319 / 363 |
+| Step 5 | 70 / 700 / 2,000 | 71.166 / 711.663 / 1,921.490 | Estimated blended price about 204 / 202 |
+
 - Limited-time offer: from 2026-11-04 through 2026-12-31 23:59:59 Beijing time, Hy4 credits are billed at 50% of list price — cached input 15 / uncached input 300 / output 900 credits per 1M tokens, identical in Guangzhou and Singapore; requests spanning the campaign period are deducted at the credit price in effect when the request was initiated, and list prices resume after the campaign
 - Personal Hy Token Plan: Lite 28 RMB/month (560 credits), Standard 78 (1,560), Pro 238 (4,760), Max 468 (9,360); supports Hy4 flash, Hy4 and Hy3 (retiring 2026-12-30)
 - Personal Universal Token Plan: Lite 39 (780 credits), Standard 99 (1,980), Pro 299 (5,980), Max 599 (11,980); supports Auto, DeepSeek-V4.1-Flash-1214 (not Official direct-supply), DeepSeek-V4.1-Flash-1017 (not Official direct-supply), DeepSeek-V4.1-Flash-1017 Official direct-supply, DeepSeek-V4-Pro 0813 Official, DeepSeek-V4-Pro Official direct-supply, MiniMax-M4-Highspeed, MiniMax-M4, MiniMax-M3.1-Flash, MiniMax-M3, GLM-5.4, GLM-5.2, GLM-5.3, GLM-5.3-Flash, Kimi K3.1 Pro, Kimi K2.8 Preview, Kimi K2.7 Code (retiring 2027-01-07), Kimi K3, Hy4 flash, Hy4, MiMo-V2.6-Flash, Step 5
@@ -257,8 +304,59 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 - Members and workspaces: Go and Go Plus cover the subscribing member and the workspace's API keys, and other members you invite use free models or the workspace balance; either can upgrade to Go Teams at any time with the unused part of the allowance credited by the time remaining; Go Teams covers every member of the workspace at \$20 per member per month with no 2-member minimum any more (a single-member workspace can subscribe), a member who joins mid-period is charged a prorated share of \$20 for the days left in the cycle (minimum \$1) and gets a matching share of the monthly allowance, then renews at \$20 with a full allowance; service accounts are not covered; Go Teams starts with Use balance on (falling back to the workspace balance once the limits are reached), which can be turned off or on again on the Go subscription page
 - Usage allowances: on Go and Go Plus all paid models draw from a single shared allowance (on Go Teams every member has an independent allowance); the 5-hour limit is 20% of the monthly allowance (the window starts on first use and lasts five hours), the weekly limit is 50% (resetting Monday 00:00 UTC) and the monthly allowance resets at the start of each billing month (a 3-, 6- or 12-month term still resets monthly); switching models draws from the same allowance, and once a limit is reached you can use a free model or turn on Use balance to spend the workspace balance; each model's monthly limit states the usage covered if only that model is used over the month, Go Teams gives each member the same-tier Go allowance plus \$5, and each response reports how much the request counted via the `opencode.allowance` field; the usage endpoint `https://opencode.ai/inference/go/v1/usage` returns the 5-hour (`rolling`), weekly and monthly meters at once, each with its status, percentage used and reset time, and is called with the subscriber's personal API key or a service account key (on Go Teams any member's personal key)
 - Endpoints: OpenAI-compatible `https://opencode.ai/inference/go/openai/v1/{chat/completions,responses}`, Anthropic-compatible `https://opencode.ai/inference/go/anthropic/v1/messages` and Google-compatible `https://opencode.ai/inference/go/google/v1beta/models/<model-id>` (Gemini 4 Argon); reference models inside OpenCode as `opencode-go/<model-id>` (e.g. `opencode-go/kimi-k3`), and list them via `https://opencode.ai/inference/go/v1/models`
-- Monthly usage allowances (Go / Go Plus; Go Teams is the same-tier Go allowance +\$5): \$15 / \$60 — Kimi K3.1 Pro, Kimi K3, MiMo-V2.6-Pro, Qwen4 Max, Qwen3.8 Max, DeepSeek V4 Pro, Grok 4.7, GPT 6 Luna, GPT 5.6 Luna, Claude Haiku 5.5; \$30 / \$90 — Qwen3.8 Flash; \$30 / \$120 — Gemini 4 Argon; \$60 / \$120 — MiMo-V2.6-Flash; \$60 / \$180 — GLM-5.3-Flash, MiniMax M3, Qwen3.7 Plus; \$60 / \$240 — LongCat 2.5, Hy4; \$100 / \$200 — DeepSeek V4.1 Flash 1214 (\$105 on Go Teams; estimated 5-hour requests 43,330 on Go and 108,330 on Go Plus); \$20 / \$80 — MiniMax M3.1 Flash; \$15 / \$60 — Step 5; unlimited for a limited time — Iceman Contributor Free; free for a limited time without drawing on the allowance — SubQ Savant 1.4 Free; free without drawing on the allowance — Beam Contributor; \$200 / \$400 — GLM-5.3
-- Token prices (identical on Go, Go Plus and Go Teams, per 1M tokens: input / output / cache read / cache write): GLM-5.3-Flash 0.15 / 0.50 / 0.03; GLM-5.3 1.40 / 4.40 / 0.26; Kimi K3.1 Pro 2.00 / 10.00 / 0.20 / 2.00; Kimi K3 3.00 / 15.00 / 0.30; LongCat 2.5 0.30 / 1.20 / 0.006; MiMo-V2.6-Flash 0.14 / 0.28 / 0.0028; MiMo-V2.6-Pro 0.435 / 0.87 / 0.003625; MiniMax M3 (≤512K tokens) 0.30 / 1.20 / 0.06, (>512K tokens) 0.60 / 2.40 / 0.12; Qwen4 Max 1.50 / 4.50 / 0.075 / 1.875; Qwen3.8 Max 2.00 / 6.00 / 0.25 / 2.50; Qwen3.8 Flash 0.15 / 0.47 / 0.016 / 0.20; Qwen3.7 Plus (≤256K tokens) 0.40 / 1.60 / 0.04 / 0.50, (>256K tokens) 1.20 / 4.80 / 0.12 / 1.50; DeepSeek V4.1 Flash 1214 (off-peak) 0.15 / 0.60 / 0.003, (peak) 0.30 / 1.20 / 0.006; DeepSeek V4 Pro (off-peak) 0.66 / 1.98 / 0.022, (peak) 1.32 / 3.96 / 0.044 (peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday); Hy4 0.834 / 2.501 / 0.042; MiniMax M3.1 Flash 0.15 / 0.60 / 0.015; Step 5 1.00 / 2.70 / 0.10; Grok 4.7 (≤200K tokens) 2.00 / 6.00 / 0.50, (>200K tokens) 4.00 / 12.00 / 1.00; GPT 6 Luna (≤272K tokens) 0.10 / 0.50 / 0.01 / 0.125, (>272K tokens) 0.20 / 0.75 / 0.02 / 0.25; GPT 5.6 Luna (≤272K tokens) 0.20 / 1.20 / 0.02 / 0.25, (>272K tokens) 0.40 / 1.80 / 0.04 / 0.50; Claude Haiku 5.5 (≤100K tokens) 0.10 / 0.50 / 0.01 / 0.125, (>100K tokens) 0.50 / 2.50 / 0.05 / 0.625; Gemini 4 Argon 4.00 / 20.00 / 0.20
+- Monthly usage allowances (USD/month; Go Teams is the same-tier Go allowance + \$5):
+
+| Model | Go | Go Plus | Notes |
+| --- | --- | --- | --- |
+| Kimi K3.1 Pro, Kimi K3, MiMo-V2.6-Pro, Qwen4 Max, Qwen3.8 Max, DeepSeek V4 Pro, Grok 4.7, GPT 6 Luna, GPT 5.6 Luna, Claude Haiku 5.5 | 15 | 60 | — |
+| Qwen3.8 Flash | 30 | 90 | — |
+| Gemini 4 Argon | 30 | 120 | — |
+| MiMo-V2.6-Flash | 60 | 120 | — |
+| GLM-5.3-Flash, MiniMax M3, Qwen3.7 Plus | 60 | 180 | — |
+| LongCat 2.5, Hy4 | 60 | 240 | — |
+| DeepSeek V4.1 Flash 1214 | 100 | 200 | Go Teams \$105; estimated 5-hour requests 43,330 on Go and 108,330 on Go Plus |
+| MiniMax M3.1 Flash | 20 | 80 | — |
+| Step 5 | 15 | 60 | — |
+| Iceman Contributor Free | Unlimited | Unlimited | Limited time |
+| SubQ Savant 1.4 Free | Free | Free | Free for a limited time, no allowance consumed |
+| Beam Contributor | Free | Free | No allowance consumed |
+| GLM-5.3 | 200 | 400 | — |
+
+- Token prices (identical on Go, Go Plus and Go Teams, per 1M tokens, USD):
+
+| Model | Input | Output | Cache read | Cache write | Notes |
+| --- | --- | --- | --- | --- | --- |
+| GLM-5.3-Flash | 0.15 | 0.50 | 0.03 | — | — |
+| GLM-5.3 | 1.40 | 4.40 | 0.26 | — | — |
+| Kimi K3.1 Pro | 2.00 | 10.00 | 0.20 | 2.00 | — |
+| Kimi K3 | 3.00 | 15.00 | 0.30 | — | — |
+| LongCat 2.5 | 0.30 | 1.20 | 0.006 | — | — |
+| MiMo-V2.6-Flash | 0.14 | 0.28 | 0.0028 | — | — |
+| MiMo-V2.6-Pro | 0.435 | 0.87 | 0.003625 | — | — |
+| MiniMax M3 (≤512K tokens) | 0.30 | 1.20 | 0.06 | — | — |
+| MiniMax M3 (>512K tokens) | 0.60 | 2.40 | 0.12 | — | — |
+| Qwen4 Max | 1.50 | 4.50 | 0.075 | 1.875 | — |
+| Qwen3.8 Max | 2.00 | 6.00 | 0.25 | 2.50 | — |
+| Qwen3.8 Flash | 0.15 | 0.47 | 0.016 | 0.20 | — |
+| Qwen3.7 Plus (≤256K tokens) | 0.40 | 1.60 | 0.04 | 0.50 | — |
+| Qwen3.7 Plus (>256K tokens) | 1.20 | 4.80 | 0.12 | 1.50 | — |
+| DeepSeek V4.1 Flash 1214 (off-peak) | 0.15 | 0.60 | 0.003 | — | Peak 0.30 / 1.20 / 0.006 |
+| DeepSeek V4 Pro (off-peak) | 0.66 | 1.98 | 0.022 | — | Peak 1.32 / 3.96 / 0.044 |
+| Hy4 | 0.834 | 2.501 | 0.042 | — | — |
+| MiniMax M3.1 Flash | 0.15 | 0.60 | 0.015 | — | — |
+| Step 5 | 1.00 | 2.70 | 0.10 | — | — |
+| Grok 4.7 (≤200K tokens) | 2.00 | 6.00 | 0.50 | — | — |
+| Grok 4.7 (>200K tokens) | 4.00 | 12.00 | 1.00 | — | — |
+| GPT 6 Luna (≤272K tokens) | 0.10 | 0.50 | 0.01 | 0.125 | — |
+| GPT 6 Luna (>272K tokens) | 0.20 | 0.75 | 0.02 | 0.25 | — |
+| GPT 5.6 Luna (≤272K tokens) | 0.20 | 1.20 | 0.02 | 0.25 | — |
+| GPT 5.6 Luna (>272K tokens) | 0.40 | 1.80 | 0.04 | 0.50 | — |
+| Claude Haiku 5.5 (≤100K tokens) | 0.10 | 0.50 | 0.01 | 0.125 | — |
+| Claude Haiku 5.5 (>100K tokens) | 0.50 | 2.50 | 0.05 | 0.625 | — |
+| Gemini 4 Argon | 4.00 | 20.00 | 0.20 | — | — |
+
+(Peak hours for DeepSeek are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday.)
+
 - Decision and embedding models: both are billed at list price with no Go discount, and their monthly allowance equals what you pay — \$10 on Go, \$40 on Go Plus and \$15 on Go Teams (\$5 above Go like every other model); their requests don't need the `x-opencode-session` header, so any client — a RAG library, a memory provider or a script — can call them with a Go key
     - Decision models answer typed questions about a `state` instead of generating text and always return output for free; the System One endpoint is `https://opencode.ai/inference/go/systemone/v1/systemone` (OpenAI's Decisions format works at `https://opencode.ai/inference/go/openai/v1/decisions`), and per 1M tokens (input / cache read / cache write): Jev 1.14 (`jev-1.14`) \$0.042; Jev 1.16 (`jev-1.16`) \$0.021 (limited-time 50% off the \$0.042 list price through 2026-12-31); Gemini Decision 1 (`gemini-decision-1`) \$0.10; GPT 6 Luna Decision (`gpt-6-luna-decision`) \$0.10 / \$0.01 / \$0.125 at ≤272K tokens and \$0.20 / \$0.02 / \$0.25 above 272K tokens
     - Embedding models are served on OpenAI's Embeddings API at `https://opencode.ai/inference/go/openai/v1/embeddings`, whose request also takes `dimensions` and `encoding_format`; per 1M input tokens: text-embedding-3-small (`text-embedding-3-small`) \$0.02, Qwen3 Embedding 8B (`qwen3-embedding-8b`) \$0.01 and Gemini Embedding 2 (`gemini-embedding-2`) \$0.20
@@ -307,31 +405,94 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 - Limited-time free models: Glyph Cluster (256K context, on every tier — Go, GOAT, Pro and Max), Flint 1.1 (262K context, on all five tiers — Go, GOAT, Pro, Max 10x and Max 20x) and **Beam 1.0 Contributor** (1M context, on Go, GOAT and Pro alike) — with every request billed \$0 without drawing on credits while the free tier lasts
 - Model counts: 119 models in all — Go lists 68, GOAT 86 and Pro 105
 - Supported models (partial): taste-1 (the vendor's own model), Ergo 1.0 (1M context), GLM-5.4 (1M context, GOAT and Pro only), DeepSeek V4.1 Flash 1214 (latest) (1M context), DeepSeek V4.1 Flash Ultrafast (GOAT and Pro only), DeepSeek V4.1 Flash Fast, GLM-5.3 FlashX, GLM-5.2, Qwen 3.8 Omni Flash, Qwen 3.8 27B, Qwen 3.8 Max Prime, Qwen 3.7 Max, Qwen 3.7 Plus, Qwen 4 Max (1M context), Tencent Hy3, Tencent Hy4 Flash (1M context), Tencent Hy4 (1M context), MiMo V2.6 Flash / Pro / Pro UltraSpeed, Grok 4.7, Step 5 (1M context, GOAT and Pro only), Muse Spark Open, GPT-6 Luna, GPT-6 Sol, GPT-6.1 Terra (1.1M context, Pro only), GPT-6.2 Sol (1.1M context, Pro only), Claude Haiku 5.5, Claude Sonnet 5.5, Claude Sonnet 5.6, Gemini 4 Argon, Gemini 4 Carbon (1M context, Pro only), Gemini 4 Neon (1M context, Pro only), Gemini Helium (1M context, GOAT and Pro only), Mistral Large 4, Mistral 5 Flash (1M context), Mistral 5 Nano (1M context), Jev (a decision model usable only headless via `cmd -p` and the API), Jev 1.14.0 (a decision model with 32K context, likewise usable only headless via `cmd -p` and the API), Ling 3.1, Nemotron, Nemotron 3.5 Super VL, MiniMax M4 (1M context), MiniMax M3.1 Flash, Ornith 1.5 122B, Muse Ember (1M context), Muse Ember 1.1 (1M context), Inkling, Inkling 2 Small (1M context), Inkling 2 Mini (1M context), SubQ Savant 1.5 (4.2M context), SubQ Savant 1.4 (4.2M context), Flint 1.1 (262K context, limited-time free) and others
-- Monthly credits per plan (per-model, in USD): **Ling 3.1 Flash** Go \$6 / GOAT \$100 / Pro \$110; **DeepSeek V4.1 Flash 1214 (latest)** Go \$10 / GOAT \$100 / Pro \$110; **GLM-5.3 Flash** Go \$10 / GOAT \$100 / Pro \$110; **GLM-5.3** Go \$10 / GOAT \$60 / Pro \$70; **DeepSeek V4.1 Flash Fast** Go \$6 / GOAT \$45 / Pro \$55; **DeepSeek V4.1 Flash Ultrafast** GOAT \$10 / Pro \$20; **Qwen 3.8 27B** Go \$6 / GOAT \$15 / Pro \$25; **Qwen 3.7 Max** Go \$10 / GOAT \$33 / Pro \$43; **GPT-5.6 Sol** GOAT \$20 / Pro \$30; **Muse Spark Open**, **Nemotron 3.5 Super VL**, **Muse Ember** and **Muse Ember 1.1** Go \$6 / GOAT \$20 / Pro \$30 each; **Jev 1.14.0** GOAT \$20 / Pro \$30; **Qwen 3.8 Max Prime** GOAT \$20 / Pro \$30; **MiniMax M3.1 Flash** Go \$6 / GOAT \$20 / Pro \$30; **Ornith 1.5 122B** Go \$6 / GOAT \$20 / Pro \$30; **Kimi K3.1 Pro** Go \$6 / GOAT \$60 / Pro \$70; **GPT-6.1 Terra** and **GPT-6.2 Sol**, plus **Gemini 4 Neon**, Pro \$20; **Qwen 4 Max**, **Tencent Hy4 Flash**, **Inkling 2 Mini**, **Mistral 5 Flash** and **Mistral 5 Nano** Go \$6 / GOAT \$15 / Pro \$25; **Tencent Hy4** Go \$6 / GOAT \$20 / Pro \$30 (standard new-model starting credits); **Step 5** GOAT \$20 / Pro \$30 monthly credits; **GLM-5.4** GOAT \$15 / Pro \$25 (new-model starting credits); **Gemini Helium** GOAT \$15 / Pro \$25 (new-model starting credits); **Ergo 1.0** Go \$6 / GOAT \$20 / Pro \$30; **MiniMax M4** and **Inkling 2 Small** Go \$6 / GOAT \$20 / Pro \$30 (standard new-model starting credits); **SubQ Savant 1.4** Go \$6 / GOAT \$15 / Pro \$25; **SubQ Savant 1.5** Go \$6 / GOAT \$30 / Pro \$40; **Claude Sonnet 5.6** GOAT \$10 / Pro \$20
-- Token prices and estimated requests per model (per 1M tokens: input / output / cache read; cache write noted where present):
-    - MiniMax M4 and Inkling 2 Small: MiniMax M4 \$0.80 / \$3.10 / \$0.05 and Inkling 2 Small \$0.30 / \$1.00 / \$0.03 (neither has a cache-write price), both with 1M context, available on Go, GOAT and Pro alike; monthly credits are Go \$6 / GOAT \$20 / Pro \$30 for both; estimated requests (5 hours / week / month) are MiniMax M4 510 / 1,020 / 1,700 on Go, 1,130 / 2,830 / 5,670 on GOAT and 1,700 / 4,250 / 8,500 on Pro, Inkling 2 Small 928 / 1,860 / 3,090 on Go, 2,060 / 5,150 / 10,300 on GOAT and 3,090 / 7,730 / 15,500 on Pro
-    - SubQ Savant 1.4: \$0.10 / \$0.50 / \$0.01 (no cache-write price) with 4.2M context, available on Go, GOAT and Pro alike; estimated requests (5 hours / week / month) are 2,650 / 5,290 / 8,820 on Go, 4,410 / 11,000 / 22,100 on GOAT and 7,350 / 18,400 / 36,800 on Pro, with monthly credits of Go \$6 / GOAT \$15 / Pro \$25
-    - SubQ Savant 1.5: \$0.10 / \$0.50 / \$0.01 (no cache-write price) with 4.2M context, available on Go, GOAT and Pro alike; monthly credits Go \$6 / GOAT \$30 / Pro \$40; estimated requests (5 hours / week / month) 2,650 / 5,290 / 8,820 on Go, 8,820 / 22,100 / 44,100 on GOAT and 11,800 / 29,400 / 58,800 on Pro
-    - Claude Sonnet 5.6: \$2.00 / \$10.00 / \$0.10 / \$2.50 with 1M context, available on GOAT and Pro only; monthly credits GOAT \$10 / Pro \$20; estimated requests (5 hours / week / month) 238 / 595 / 1,190 on GOAT and 476 / 1,190 / 2,380 on Pro
-    - Qwen 4 Max and Tencent Hy4 Flash: Qwen 4 Max \$1.50 / \$4.50 / \$0.075 / \$1.875 and Tencent Hy4 Flash \$0.07 / \$0.281 / \$0.003 (no cache-write price), both with 1M context; monthly credits are Go \$6 / GOAT \$15 / Pro \$25, below the standard new-model starting credits of \$30 on Pro and \$20 on GOAT; estimated requests (5 hours / week / month) are Qwen 4 Max 308 / 615 / 1,030 on Go, 513 / 1,280 / 2,560 on GOAT and 855 / 2,140 / 4,270 on Pro, Tencent Hy4 Flash 6,860 / 13,700 / 22,900 on Go, 11,400 / 28,600 / 57,200 on GOAT and 19,100 / 47,700 / 95,300 on Pro
-    - Mistral 5 Flash and Mistral 5 Nano: Mistral 5 Flash \$0.21 / \$0.60 / \$0.025 and Mistral 5 Nano \$0.105 / \$0.30 / \$0.0125 (neither has a cache-write price), both with 1M context, available on Go, GOAT and Pro alike; monthly credits are Go \$6 / GOAT \$15 / Pro \$25 (new-model starting credits); estimated requests (5 hours / week / month) are Mistral 5 Flash 1,170 / 2,340 / 3,900 on Go, 1,950 / 4,880 / 9,750 on GOAT and 3,250 / 8,130 / 16,300 on Pro, Mistral 5 Nano 2,340 / 4,680 / 7,800 on Go, 3,900 / 9,750 / 19,500 on GOAT and 6,500 / 16,300 / 32,500 on Pro
-    - Tencent Hy4: \$0.834 / \$2.501 / \$0.042 (no cache-write price, the same as Hy4 preview) with 1M context, available on Go, GOAT and Pro alike; monthly credits Go \$6 / GOAT \$20 / Pro \$30, estimated requests (5 hours / week / month) 551 / 1,100 / 1,840 on Go, 1,220 / 3,060 / 6,120 on GOAT and 1,840 / 4,590 / 9,180 on Pro
-    - Inkling 2 Mini: \$0.075 / \$0.30 / \$0.015 (no cache-write price) with 1M context, available on Go, GOAT and Pro alike; monthly credits Go \$6 / GOAT \$15 / Pro \$25 (new-model starting credits), estimated requests (5 hours / week / month) 2,070 / 4,140 / 6,900 on Go, 3,450 / 8,620 / 17,200 on GOAT and 5,750 / 14,400 / 28,700 on Pro
-    - Step 5: \$1.00 / \$2.70 / \$0.10 (no cache-write price) with 1M context, available on GOAT and Pro only; monthly credits GOAT \$20 / Pro \$30; estimated requests (5 hours / week / month) 631 / 1,580 / 3,150 on GOAT and 946 / 2,370 / 4,730 on Pro
-    - Ergo 1.0: 1.00 / 3.00 / 0.03 / 1.25 USD with 1M context, available on Go, GOAT and Pro alike; monthly credits Go \$6 / GOAT \$20 / Pro \$30 (standard new-model starting credits), estimated requests (5 hours / week / month) 621 / 1,240 / 2,070 on Go, 1,380 / 3,450 / 6,900 on GOAT and 2,070 / 5,170 / 10,300 on Pro
-    - GLM-5.4: \$1.40 / \$4.40 / \$0.26 (no cache-write price) with 1M context, available on GOAT and Pro only; monthly credits GOAT \$15 / Pro \$25 (new-model starting credits), estimated requests (5 hours / week / month) 203 / 507 / 1,010 on GOAT and 338 / 846 / 1,690 on Pro
-    - Gemini Helium: \$1.50 / \$7.50 / \$0.075 (no cache-write price) with 1M context, available on GOAT and Pro only; monthly credits GOAT \$15 / Pro \$25 (new-model starting credits), estimated requests (5 hours / week / month) 465 / 1,160 / 2,330 on GOAT and 775 / 1,940 / 3,880 on Pro
-    - MiniMax M3.1 Flash: \$0.15 / \$0.60 / \$0.015 with 1M context; monthly credits Go \$6 / GOAT \$20 / Pro \$30
-    - Ornith 1.5 122B: \$0.16 / \$0.64 / \$0.02 with 262K context; monthly credits Go \$6 / GOAT \$20 / Pro \$30; estimated requests are 1,430 per 5 hours, 2,870 per week and 4,780 per month on Go, 3,180 / 7,960 / 15,900 on GOAT and 4,780 / 11,900 / 23,900 on Pro
-    - Kimi K3.1 Pro: \$2.00 / \$10.00 / \$0.20 with 1M context; monthly credits are Go \$6 / GOAT \$60 / Pro \$70; estimated requests are 132 per 5 hours, 265 per week and 441 per month on Go, 882 / 2,210 / 4,410 on GOAT and 1,030 / 2,570 / 5,150 on Pro
-    - Muse Ember: \$0.10 / \$0.50 / \$0.004 with 1M context, available on Go, GOAT and Pro; monthly credits Go \$6 / GOAT \$20 / Pro \$30, estimated requests 4,740 per 5 hours, 9,470 per week and 15,800 per month on Go, 10,500 / 26,300 / 52,600 on GOAT and 15,800 / 39,500 / 78,900 on Pro
-    - Muse Ember 1.1: \$0.07 / \$0.35 / \$0.002 (no cache-write price) with 1M context, available on Go, GOAT and Pro; monthly credits Go \$6 / GOAT \$20 / Pro \$30, estimated requests (5 hours / week / month) 7,960 / 15,900 / 26,500 on Go, 17,700 / 44,200 / 88,500 on GOAT and 26,500 / 66,400 / 133,000 on Pro
-    - GPT-6.1 Terra: \$1.00 / \$5.00 / \$0.05 / \$1.25 with 1.1M context, offered on Pro only; monthly credits are Pro \$20 and estimated requests are 976 per 5 hours, 2,440 per week and 4,880 per month
-    - GPT-6.2 Sol: \$2.00 / \$10.00 / \$0.10 / \$2.50 with 1.1M context, offered on Pro only; monthly credits are Pro \$20 (the standard \$20 per model for the GPT line) and estimated requests are 488 per 5 hours, 1,220 per week and 2,440 per month
-    - Gemini 4 Carbon: \$2.00 / \$10.00 / \$0.10 (no cache-write price) with 1M context, offered on Pro only; monthly credits are Pro \$30 (Claude, GPT and Gemini models normally carry \$20 per model, while Claude Haiku 5.5 and this model carry \$30) and estimated requests are 698 per 5 hours, 1,740 per week and 3,490 per month
-    - Gemini 4 Neon: \$3.00 / \$15.00 / \$0.15 (no cache-write price) with 1M context, offered on Pro only; monthly credits are Pro \$20 (the standard \$20 per model for the Gemini line) and estimated requests are 310 per 5 hours, 775 per week and 1,550 per month
-    - DeepSeek V4.1 Flash 1214 (latest): off-peak \$0.15 / \$0.60 / \$0.003 and peak \$0.30 / \$1.20 / \$0.006 (peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday), 1M context, available on Go, GOAT and Pro alike; monthly credits are Go \$10 / GOAT \$100 / Pro \$110, and estimated requests (5 hours / week / month) are Go 7,690 / 15,400 / 25,600, GOAT 51,300 / 128,000 / 256,000 and Pro 56,400 / 141,000 / 282,000
-    - DeepSeek V4.1 Flash Ultrafast: \$1.20 / \$4.80 / \$0.024 with 1M context, offered on GOAT and Pro only; monthly credits are GOAT \$10 and Pro \$20, and estimated requests are 641 per 5 hours, 1,600 per week and 3,210 per month on GOAT, 1,280 / 3,210 / 6,410 on Pro (Ultrafast is priced at several times DeepSeek V4.1 Flash, so both plans give it less credit than their other models)
+- Monthly credits per plan (per-model, USD):
+
+| Model | Go | GOAT | Pro |
+| --- | --- | --- | --- |
+| Ling 3.1 Flash | 6 | 100 | 110 |
+| DeepSeek V4.1 Flash 1214 (latest), GLM-5.3 Flash | 10 | 100 | 110 |
+| GLM-5.3 | 10 | 60 | 70 |
+| DeepSeek V4.1 Flash Fast | 6 | 45 | 55 |
+| DeepSeek V4.1 Flash Ultrafast | — | 10 | 20 |
+| Qwen 3.8 27B | 6 | 15 | 25 |
+| Qwen 3.7 Max | 10 | 33 | 43 |
+| GPT-5.6 Sol | — | 20 | 30 |
+| Muse Spark Open, Nemotron 3.5 Super VL, Muse Ember, Muse Ember 1.1 | 6 | 20 | 30 |
+| Jev 1.14.0, Qwen 3.8 Max Prime | — | 20 | 30 |
+| MiniMax M3.1 Flash, Ornith 1.5 122B | 6 | 20 | 30 |
+| Kimi K3.1 Pro | 6 | 60 | 70 |
+| GPT-6.1 Terra, GPT-6.2 Sol, Gemini 4 Neon | — | — | 20 |
+| Gemini 4 Carbon | — | — | 30 |
+| Qwen 4 Max, Tencent Hy4 Flash, Inkling 2 Mini, Mistral 5 Flash, Mistral 5 Nano | 6 | 15 | 25 |
+| Tencent Hy4 | 6 | 20 | 30 |
+| Step 5 | — | 20 | 30 |
+| GLM-5.4, Gemini Helium | — | 15 | 25 |
+| Ergo 1.0, MiniMax M4, Inkling 2 Small | 6 | 20 | 30 |
+| SubQ Savant 1.4 | 6 | 15 | 25 |
+| SubQ Savant 1.5 | 6 | 30 | 40 |
+| Claude Sonnet 5.6 | — | 10 | 20 |
+
+- Token prices per model (per 1M tokens, USD; input / output / cache read / cache write):
+
+| Model | Context | Input | Output | Cache read | Cache write | Available tiers | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MiniMax M4 | 1M | 0.80 | 3.10 | 0.05 | — | Go / GOAT / Pro | — |
+| Inkling 2 Small | 1M | 0.30 | 1.00 | 0.03 | — | Go / GOAT / Pro | — |
+| SubQ Savant 1.4 | 4.2M | 0.10 | 0.50 | 0.01 | — | Go / GOAT / Pro | — |
+| SubQ Savant 1.5 | 4.2M | 0.10 | 0.50 | 0.01 | — | Go / GOAT / Pro | — |
+| Claude Sonnet 5.6 | 1M | 2.00 | 10.00 | 0.10 | 2.50 | GOAT / Pro | — |
+| Qwen 4 Max | 1M | 1.50 | 4.50 | 0.075 | 1.875 | Go / GOAT / Pro | 月额度低于常规新模型起计额度 |
+| Tencent Hy4 Flash | 1M | 0.07 | 0.281 | 0.003 | — | Go / GOAT / Pro | 月额度低于常规新模型起计额度 |
+| Mistral 5 Flash | 1M | 0.21 | 0.60 | 0.025 | — | Go / GOAT / Pro | 按新模型起计额度 |
+| Mistral 5 Nano | 1M | 0.105 | 0.30 | 0.0125 | — | Go / GOAT / Pro | 按新模型起计额度 |
+| Tencent Hy4 | 1M | 0.834 | 2.501 | 0.042 | — | Go / GOAT / Pro | — |
+| Inkling 2 Mini | 1M | 0.075 | 0.30 | 0.015 | — | Go / GOAT / Pro | 按新模型起计额度 |
+| Step 5 | 1M | 1.00 | 2.70 | 0.10 | — | GOAT / Pro | — |
+| Ergo 1.0 | 1M | 1.00 | 3.00 | 0.03 | 1.25 | Go / GOAT / Pro | — |
+| GLM-5.4 | 1M | 1.40 | 4.40 | 0.26 | — | GOAT / Pro | 按新模型起计额度 |
+| Gemini Helium | 1M | 1.50 | 7.50 | 0.075 | — | GOAT / Pro | 按新模型起计额度 |
+| MiniMax M3.1 Flash | 1M | 0.15 | 0.60 | 0.015 | — | Go / GOAT / Pro | — |
+| Ornith 1.5 122B | 262K | 0.16 | 0.64 | 0.02 | — | Go / GOAT / Pro | — |
+| Kimi K3.1 Pro | 1M | 2.00 | 10.00 | 0.20 | — | Go / GOAT / Pro | — |
+| Muse Ember | 1M | 0.10 | 0.50 | 0.004 | — | Go / GOAT / Pro | — |
+| Muse Ember 1.1 | 1M | 0.07 | 0.35 | 0.002 | — | Go / GOAT / Pro | — |
+| GPT-6.1 Terra | 1.1M | 1.00 | 5.00 | 0.05 | 1.25 | Pro | — |
+| GPT-6.2 Sol | 1.1M | 2.00 | 10.00 | 0.10 | 2.50 | Pro | — |
+| Gemini 4 Carbon | 1M | 2.00 | 10.00 | 0.10 | — | Pro | 月额度 Pro 30 |
+| Gemini 4 Neon | 1M | 3.00 | 15.00 | 0.15 | — | Pro | — |
+| DeepSeek V4.1 Flash 1214 (latest) | 1M | 0.15 / 0.30 | 0.60 / 1.20 | 0.003 / 0.006 | — | Go / GOAT / Pro | 空闲 / 高峰；高峰为 UTC 周一至周五 01:00–04:00、06:00–10:00 |
+| DeepSeek V4.1 Flash Ultrafast | 1M | 1.20 | 4.80 | 0.024 | — | GOAT / Pro | 定价为 DeepSeek V4.1 Flash 的数倍，额度低于同档其他模型 |
+
+- Estimated requests per model (5 hours / week / month):
+
+| Model | Go | GOAT | Pro |
+| --- | --- | --- | --- |
+| MiniMax M4 | 510 / 1,020 / 1,700 | 1,130 / 2,830 / 5,670 | 1,700 / 4,250 / 8,500 |
+| Inkling 2 Small | 928 / 1,860 / 3,090 | 2,060 / 5,150 / 10,300 | 3,090 / 7,730 / 15,500 |
+| SubQ Savant 1.4 | 2,650 / 5,290 / 8,820 | 4,410 / 11,000 / 22,100 | 7,350 / 18,400 / 36,800 |
+| SubQ Savant 1.5 | 2,650 / 5,290 / 8,820 | 8,820 / 22,100 / 44,100 | 11,800 / 29,400 / 58,800 |
+| Claude Sonnet 5.6 | — | 238 / 595 / 1,190 | 476 / 1,190 / 2,380 |
+| Qwen 4 Max | 308 / 615 / 1,030 | 513 / 1,280 / 2,560 | 855 / 2,140 / 4,270 |
+| Tencent Hy4 Flash | 6,860 / 13,700 / 22,900 | 11,400 / 28,600 / 57,200 | 19,100 / 47,700 / 95,300 |
+| Mistral 5 Flash | 1,170 / 2,340 / 3,900 | 1,950 / 4,880 / 9,750 | 3,250 / 8,130 / 16,300 |
+| Mistral 5 Nano | 2,340 / 4,680 / 7,800 | 3,900 / 9,750 / 19,500 | 6,500 / 16,300 / 32,500 |
+| Tencent Hy4 | 551 / 1,100 / 1,840 | 1,220 / 3,060 / 6,120 | 1,840 / 4,590 / 9,180 |
+| Inkling 2 Mini | 2,070 / 4,140 / 6,900 | 3,450 / 8,620 / 17,200 | 5,750 / 14,400 / 28,700 |
+| Step 5 | — | 631 / 1,580 / 3,150 | 946 / 2,370 / 4,730 |
+| Ergo 1.0 | 621 / 1,240 / 2,070 | 1,380 / 3,450 / 6,900 | 2,070 / 5,170 / 10,300 |
+| GLM-5.4 | — | 203 / 507 / 1,010 | 338 / 846 / 1,690 |
+| Gemini Helium | — | 465 / 1,160 / 2,330 | 775 / 1,940 / 3,880 |
+| Ornith 1.5 122B | 1,430 / 2,870 / 4,780 | 3,180 / 7,960 / 15,900 | 4,780 / 11,900 / 23,900 |
+| Kimi K3.1 Pro | 132 / 265 / 441 | 882 / 2,210 / 4,410 | 1,030 / 2,570 / 5,150 |
+| Muse Ember | 4,740 / 9,470 / 15,800 | 10,500 / 26,300 / 52,600 | 15,800 / 39,500 / 78,900 |
+| Muse Ember 1.1 | 7,960 / 15,900 / 26,500 | 17,700 / 44,200 / 88,500 | 26,500 / 66,400 / 133,000 |
+| GPT-6.1 Terra | — | — | 976 / 2,440 / 4,880 |
+| GPT-6.2 Sol | — | — | 488 / 1,220 / 2,440 |
+| Gemini 4 Carbon | — | — | 698 / 1,740 / 3,490 |
+| Gemini 4 Neon | — | — | 310 / 775 / 1,550 |
+| DeepSeek V4.1 Flash 1214 (latest) | 7,690 / 15,400 / 25,600 | 51,300 / 128,000 / 256,000 | 56,400 / 141,000 / 282,000 |
+| DeepSeek V4.1 Flash Ultrafast | — | 641 / 1,600 / 3,210 | 1,280 / 3,210 / 6,410 |
+
 - Zero data retention (ZDR): available on every model and enforced with `CMD_ZDR=1` (e.g. `CMD_ZDR=1 cmd`); models where ZDR is included carry no extra cost, while on the rest ZDR requests meter at the plan's default usage (Go: \$6) even when the model carries a boosted figure
 
 #### DeepSeek API Pricing
