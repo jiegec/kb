@@ -110,9 +110,9 @@
 [活动页](https://www.volcengine.com/activity/codingplan) | [文档](https://www.volcengine.com/docs/82379/1925114)
 
 - 档位与价格（RMB 每月）：Lite 40（每 5 小时最多约 1,200 次请求、每周最多约 9,000 次、每订阅月最多约 18,000 次）；Pro 200（Lite 的 5 倍用量）
-- 支持模型：Doubao-Seed-2.1-pro、Doubao-Seed-2.1-lite、Doubao-Seed-2.0-mini、Doubao-Seed-Evolving、Kimi-K2.8-Preview、Kimi-K3.1-Pro、GLM-5.4、GLM-5.3（即将下线）、GLM-5.3-Flash、DeepSeek-V4-Flash、DeepSeek-V4-Pro、DeepSeek-V4.1-Flash-1214、DeepSeek-V4.1-Flash-Economy、Doubao-Embedding-Vision（向量化模型，128K 上下文，文本 / 图片 / 视频输入）
+- 支持模型：Doubao-Seed-2.2-Turbo、Coze-2.2-Turbo、Doubao-Seed-2.1-pro、Doubao-Seed-2.1-lite、Doubao-Seed-2.0-mini、Doubao-Seed-Evolving、Kimi-K2.8-Preview、Kimi-K3.1-Pro、GLM-5.4、GLM-5.3（即将下线）、GLM-5.3-Flash、DeepSeek-V4-Flash、DeepSeek-V4-Pro、DeepSeek-V4.1-Flash-1214、DeepSeek-V4.1-Flash-Economy、Doubao-Embedding-Vision（向量化模型，128K 上下文，文本 / 图片 / 视频输入）
 - 1M 上下文支持：doubao-seed-evolving、glm-5.4、glm-5.3（即将下线）、glm-5.3-flash、kimi-k3.1-pro、kimi-k2.8-preview、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-economy、deepseek-v4-flash、deepseek-v4-pro
-- 主要模型规格：Doubao-Seed-2.1-pro（新一代旗舰，1024k 上下文/256k 输出）、Doubao-Seed-2.1-lite（轻量高效，1024k/256k）、Doubao-Seed-2.0-mini（极速响应，256k/128k）、DeepSeek-V4.1-Flash-1214（552B 总参数 MoE、原生多模态视觉理解，1024k/384k）、DeepSeek-V4.1-Flash-Economy（与 DeepSeek-V4.1-Flash 权重、能力与效果一致，价格更低、生成速度略慢，支持多模态输入，1024k/384k）、Kimi-K2.8-Preview（综合性能接近 K3、思考效率更高，1024k 上下文/128k 输出、支持文本与图片输入）、Kimi-K3.1-Pro（月之暗面旗舰模型，面向企业级长程任务与 Agentic 编程，支持深度思考、函数调用与上下文缓存，含 5min/1h 两档缓存写入，1024k 上下文/1024k 输出）、GLM-5.4（智谱 GLM 系列旗舰大语言模型，MoE 混合专家稀疏架构，面向长程 Agent 与多文件复杂开发任务优化，支持超长上下文与持续推理；具备视觉能力，支持文本与图片输入，1024k 上下文/128k 输出）、GLM-5.3-Flash（智谱首个原生多模态模型，320B 总参数/18B 激活，1M/128K）
+- 主要模型规格：Doubao-Seed-2.2-Turbo（1024k 上下文/256k 输出，支持文本、图片、视频、音频输入，支持深度思考、GUI 任务处理、工具调用与结构化输出）、Coze-2.2-Turbo（1024k 上下文/256k 输出，支持文本、图片、视频、音频输入，支持深度思考、GUI 任务处理、工具调用与结构化输出）、Doubao-Seed-2.1-pro（新一代旗舰，1024k 上下文/256k 输出）、Doubao-Seed-2.1-lite（轻量高效，1024k/256k）、Doubao-Seed-2.0-mini（极速响应，256k/128k）、DeepSeek-V4.1-Flash-1214（552B 总参数 MoE、原生多模态视觉理解，1024k/384k）、DeepSeek-V4.1-Flash-Economy（与 DeepSeek-V4.1-Flash 权重、能力与效果一致，价格更低、生成速度略慢，支持多模态输入，1024k/384k）、Kimi-K2.8-Preview（综合性能接近 K3、思考效率更高，1024k 上下文/128k 输出、支持文本与图片输入）、Kimi-K3.1-Pro（月之暗面旗舰模型，面向企业级长程任务与 Agentic 编程，支持深度思考、函数调用与上下文缓存，含 5min/1h 两档缓存写入，1024k 上下文/1024k 输出）、GLM-5.4（智谱 GLM 系列旗舰大语言模型，MoE 混合专家稀疏架构，面向长程 Agent 与多文件复杂开发任务优化，支持超长上下文与持续推理；具备视觉能力，支持文本与图片输入，1024k 上下文/128k 输出）、GLM-5.3-Flash（智谱首个原生多模态模型，320B 总参数/18B 激活，1M/128K）
 - 限时活动：deepseek-v4.1-flash-1214 的可用量与 Agent Plan 3 折抵扣活动期间相当；deepseek-v4.1-flash-economy 抵扣系数 5 折（2026-10-20 00:00 至 2026-12-30 23:59:59）；Kimi-K3.1-Pro 的 5 折抵扣活动生效中
 
 #### 方舟 Agent Plan 个人版
@@ -128,6 +128,8 @@
 | deepseek-v4-flash | 0.5 | — |
 | doubao-seed-2.1-lite | 0.5 / 4.5 | 4.5 用于输入含音频 |
 | glm-5.3-flash | 0.5 | — |
+| doubao-seed-2.2-turbo | 2 | — |
+| coze-2.2-turbo | 2 | — |
 | doubao-seed-evolving | 2.5 | — |
 | doubao-seed-2.1-pro | 2.5 | — |
 | deepseek-v4.1-flash-1214 | 2.5 | 限时 0.75（3 折） |
@@ -150,7 +152,7 @@
 | Max | 1000 | 50000 | 175000 | 500000 | 250000 |
 
 - 限制规则：图片、视频、语音模型与 Harness 无 5 小时与周限制，仅受日额度与月额度限制，日额度为月额度的一半
-- 全套餐支持：doubao-seed-2.1-pro、doubao-seed-2.1-lite、doubao-seed-2.0-mini、deepseek-v4-flash、deepseek-v3.2、glm-5.3（即将下线）、glm-5.3-flash、glm-5.4（1024K 上下文 / 128K 输出）、minimax-m4（1049K 上下文 / 256K 输出，支持文本与图片输入）、kimi-k2.8-preview、kimi-k3.1-pro、deepseek-v4-pro、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-economy、doubao-embedding-vision、doubao-seedream-5-0-pro（图片生成，输出图单图生成 ≤2.61M 像素 150 AFP/张、>2.61M 像素 300 AFP/张，图层拆分 75 / 150 AFP/张；输入图第一张免费、第二张起 10 AFP/张）、doubao-seedream-5.0-flash（图片生成，输出图 60 AFP/张、输入图不计）、doubao-seedream-5.5（图片生成，输入图 25 AFP/张，输出图 ≤2.61M 像素 65 AFP/张、2.61M～4.63M 像素 115 AFP/张、4.63M～8.30M 像素 260 AFP/张）、doubao-seed-tts-2.0、doubao-seed-asr-2.0
+- 全套餐支持：doubao-seed-2.2-turbo（1024K 上下文 / 256K 输出，支持文本、图片、视频、音频输入）、coze-2.2-turbo（1024K 上下文 / 256K 输出，支持文本、图片、视频、音频输入）、doubao-seed-2.1-pro、doubao-seed-2.1-lite、doubao-seed-2.0-mini、deepseek-v4-flash、deepseek-v3.2、glm-5.3（即将下线）、glm-5.3-flash、glm-5.4（1024K 上下文 / 128K 输出）、minimax-m4（1049K 上下文 / 256K 输出，支持文本与图片输入）、kimi-k2.8-preview、kimi-k3.1-pro、deepseek-v4-pro、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-economy、doubao-embedding-vision、doubao-seedream-5-0-pro（图片生成，输出图单图生成 ≤2.61M 像素 150 AFP/张、>2.61M 像素 300 AFP/张，图层拆分 75 / 150 AFP/张；输入图第一张免费、第二张起 10 AFP/张）、doubao-seedream-5.0-flash（图片生成，输出图 60 AFP/张、输入图不计）、doubao-seedream-5.5（图片生成，输入图 25 AFP/张，输出图 ≤2.61M 像素 65 AFP/张、2.61M～4.63M 像素 115 AFP/张、4.63M～8.30M 像素 260 AFP/张）、doubao-seed-tts-2.0、doubao-seed-asr-2.0
 - Large 以上额外支持：doubao-seedance-2.0、doubao-seedance-2.0-fast、doubao-seedance-2.0-mini、doubao-seedance-2.5、doubao-seedance-2.5-flash（输出 480p / 720p，抵扣系数输入含视频 140、输入不含视频 230）
 - Harness：含豆包搜索、Agent 进化、AI Native 应用开发底座、Agent 记忆等（Coding Plan 不含 Harness）；豆包搜索每账号每月 500 次免费调用、用尽后每次 5 AFP，Agent 进化前 50 个文件免费
 
@@ -556,6 +558,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/23：火山方舟 **Coding Plan 个人版** 与 **Agent Plan 个人版** 新增 **Doubao-Seed-2.2-Turbo** 与 **Coze-2.2-Turbo** 两款文本生成（进阶）模型：均支持 1024K 上下文 / 256K 最大输出，支持文本、图片、视频、音频输入，具备深度思考、GUI 任务处理、工具调用与结构化输出能力。Coding Plan 模型库（Auto 之外）由 14 款增至 **16 款**；Agent Plan 四档（Small / Medium / Large / Max）均提供，AFP 抵扣系数均为 **2**（输入 / 输出相同）。两档套餐的档位与价格（Coding Plan Lite 40 / Pro 200 元每月；Agent Plan Small 40 / Medium 200 / Large 500 / Max 1000 元每月）、额度与其余模型的抵扣系数均未变
 
 - 2026/12/23：Command Code 新增决策模型 **SubQ Snap 1.3**（393K 上下文，仅 GOAT 与 Pro 档提供，可通过 headless `cmd -p` 与 API 使用、不在 `/model` 中）：token 价格（每 1M tokens，输入 / 输出 / 缓存读取）**\$0.02 / \$0.00 / \$0.02**（无缓存写入价），月额度 GOAT \$10 / Pro \$20，预估请求数（5 小时 / 周 / 月）GOAT 1,970 / 4,920 / 9,840、Pro 3,940 / 9,840 / 19,700；模型库由 120 款增至 **121 款**（Go 仍为 69 款、GOAT 由 87 款增至 **88** 款、Pro 由 106 款增至 **107** 款）。各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）与其余模型的 token 价格、月额度均未变
 - 2026/12/23：OpenCode Go 新增 **Kimi K3.2 Flash**，数据保留 0 天；Go、Go Plus 与 Go Teams 三档套餐价格（Go \$10、Go Plus \$40、Go Teams 每人 \$20 每月）未变
