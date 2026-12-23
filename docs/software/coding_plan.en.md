@@ -57,8 +57,8 @@
 - Supported models: all plans support **GLM-5.4**, GLM-5.3 and GLM-5.3-Flash; GLM-5.4 has a **1M** context window, and when called through the GLM Coding Plan a client context window of `512000` tokens is recommended
 - Time-of-day rules: off-peak hours consume points at 50% of the base rate; peak hours are weekdays 14:00–18:00 (UTC+8)
 - API Key: coding plans use a dedicated API Key managed separately from the standard model API Key, and the two are not interchangeable — personal-plan subscribers (including those holding an experience card) create their key in the [personal Coding Plan](https://bigmodel.cn/apikey/coding-plan-per) console, and team-plan members create theirs in the [team Coding Plan](https://bigmodel.cn/apikey/coding-plan-team) console
-- Limited-time campaign: from 2026-11-24 to 2026-12-24 all GLM-5.3-Flash consumption is charged at 50% of the original coefficients (i.e. double the previous allowance)
-- Coefficients: GLM-5.4 — Input 4.6 / Cached Input 1.1 / Output 16; GLM-5.3 — Input 6.9 / Cached Input 1.7 / Output 24; GLM-5.3-Flash (including the visual understanding MCP) — Input 2.3 / Cached Input 0.56 / Output 8, charged at 50% (Input 1.15 / Cached Input 0.28 / Output 4) from 2026-11-24 to 2026-12-24
+- Limited-time campaign: from 2026-11-24 to 2027-01-31 all GLM-5.3-Flash consumption is charged at 50% of the original coefficients (i.e. double the previous allowance)
+- Coefficients: GLM-5.4 — Input 4.6 / Cached Input 1.1 / Output 16; GLM-5.3 — Input 6.9 / Cached Input 1.7 / Output 24; GLM-5.3-Flash (including the visual understanding MCP) — Input 2.3 / Cached Input 0.56 / Output 8, charged at 50% (Input 1.15 / Cached Input 0.28 / Output 4) from 2026-11-24 to 2027-01-31
 - Token usage varies with the cache hit rate:
 
 | Cache Hit Rate | Model         | Lite (100M Tokens/week) | Pro (100M Tokens/week) | Max (100M Tokens/week) |
@@ -73,7 +73,7 @@
 | 98%            | GLM-5.3       | 0.52～1.04              | 3.13～6.27             | 7.31～14.63            |
 | 98%            | GLM-5.3-Flash | 3.16～6.34              | 19.00～38.00           | 44.34～88.66           |
 
-Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× points; minimum tokens assumes all usage in peak hours at 1×. The GLM-5.3-Flash row shows the allowance during the 2026-11-24 to 2026-12-24 limited-time campaign (charged at 50% of the original coefficients); it reverts to half these values once the campaign ends
+Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× points; minimum tokens assumes all usage in peak hours at 1×. The GLM-5.3-Flash row shows the allowance during the 2026-11-24 to 2027-01-31 limited-time campaign (charged at 50% of the original coefficients); it reverts to half these values once the campaign ends
 
 - API pricing (RMB per 1M tokens):
 
@@ -101,7 +101,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 
 #### Zhipu International Edition
 
-[Zhipu International GLM Coding Plan](https://z.ai/subscribe): all plans support GLM-5.4, GLM-5.3 and GLM-5.3-Flash; the GLM-5.3-Flash 50%-of-coefficients campaign runs here as well from 2026-11-24 to 2026-12-24; like the domestic site it offers credit packs (Credits Pack), purchasable from the console's [usage page](https://z.ai/manage-apikey/coding-plan/personal/usage) at lower cost once a plan's 5-hour or weekly allowance runs out
+[Zhipu International GLM Coding Plan](https://z.ai/subscribe): all plans support GLM-5.4, GLM-5.3 and GLM-5.3-Flash; the GLM-5.3-Flash 50%-of-coefficients campaign runs here as well from 2026-11-24 to 2027-01-31; like the domestic site it offers credit packs (Credits Pack), purchasable from the console's [usage page](https://z.ai/manage-apikey/coding-plan/personal/usage) at lower cost once a plan's 5-hour or weekly allowance runs out
 
 ### Cloud Providers
 
@@ -560,6 +560,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/24: Zhipu's **GLM Coding Plan** extends the **GLM-5.3-Flash** limited-time campaign deadline from 2026-12-24 to **2027-01-31** (running from 2026-11-24): during the campaign all GLM-5.3-Flash consumption is charged at 50% of the original coefficients (i.e. double the previous allowance), giving effective coefficients of Input 1.15 / Cached Input 0.28 / Output 4; the international plans (z.ai) extend it as well. The three plan prices (Lite 118 / Pro 538 / Max 1,078 RMB per month), points allowances (2,000 / 12,000 / 28,000 per 5 hours and 10,000 / 60,000 / 140,000 per week), the 50% off-peak rule, the GLM-5.4 and GLM-5.3 coefficients and API prices, and the team-edition rules are unchanged
 
 - 2026/12/23: Volcano Engine's **Coding Plan (Personal Edition)** and **Agent Plan (Personal Edition)** mark **DeepSeek-V4-Flash** and **Kimi-K2.8-Preview** as "retiring soon": the Coding Plan supported-model table and the Agent Plan model table and AFP deduction-coefficient table all carry the label after the model names, and both remain callable for now with no retirement date announced. On Agent Plan the deduction coefficients stay at 0.5 for DeepSeek-V4-Flash and 8 for Kimi-K2.8-Preview (4.8 at a limited time, 40% off); both plans' tiers and prices (Coding Plan Lite 40 / Pro 200 RMB per month; Agent Plan Small 40 / Medium 200 / Large 500 / Max 1,000 RMB per month), quotas, model library (17 models on the Coding Plan excluding Auto) and every other model's specs and deduction coefficient are unchanged
 

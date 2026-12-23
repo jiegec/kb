@@ -57,8 +57,8 @@
 - 支持模型：所有套餐均支持 **GLM-5.4**、GLM-5.3、GLM-5.3-Flash；GLM-5.4 的上下文窗口为 **1M**，通过 GLM Coding Plan 调用时建议将客户端上下文窗口设置为 `512000` tokens
 - 时段规则：非高峰时段按基础积分消耗的 50% 抵扣；高峰时段为每周一至周五的 14:00–18:00（UTC+8）
 - API Key：编码套餐使用独立的 API Key，与模型标准 API 的 API Key 分开管理、互不通用——个人版套餐（含领取体验卡）用户在[个人版 Coding Plan](https://bigmodel.cn/apikey/coding-plan-per)新建，团队版套餐成员在[团队版 Coding Plan](https://bigmodel.cn/apikey/coding-plan-team)新建
-- 限时活动：2026-11-24 至 2026-12-24，调用 GLM-5.3-Flash 的消耗全部按原抵扣系数的 50% 结算（即可用额度为原来的 2 倍）
-- 抵扣系数：GLM-5.4 为 Input 4.6 / Cached Input 1.1 / Output 16；GLM-5.3 为 Input 6.9 / Cached Input 1.7 / Output 24；GLM-5.3-Flash（含视觉理解 MCP）为 Input 2.3 / Cached Input 0.56 / Output 8，2026-11-24 至 2026-12-24 期间按 50% 结算为 Input 1.15 / Cached Input 0.28 / Output 4
+- 限时活动：2026-11-24 至 2027-01-31，调用 GLM-5.3-Flash 的消耗全部按原抵扣系数的 50% 结算（即可用额度为原来的 2 倍）
+- 抵扣系数：GLM-5.4 为 Input 4.6 / Cached Input 1.1 / Output 16；GLM-5.3 为 Input 6.9 / Cached Input 1.7 / Output 24；GLM-5.3-Flash（含视觉理解 MCP）为 Input 2.3 / Cached Input 0.56 / Output 8，2026-11-24 至 2027-01-31 期间按 50% 结算为 Input 1.15 / Cached Input 0.28 / Output 4
 - 套餐 Token 用量因缓存命中率而异：
 
 | 缓存命中率 | 模型          | Lite（亿 Tokens/周） | Pro（亿 Tokens/周） | Max（亿 Tokens/周） |
@@ -73,7 +73,7 @@
 | 98%        | GLM-5.3       | 0.52～1.04          | 3.13～6.27         | 7.31～14.63        |
 | 98%        | GLM-5.3-Flash | 3.16～6.34          | 19.00～38.00       | 44.34～88.66       |
 
-区间说明：最多 Tokens 为全部在非高峰时段按 0.5 倍消耗；最少 Tokens 为全部在高峰时段按 1 倍消耗。GLM-5.3-Flash 一列为 2026-11-24 至 2026-12-24 限时活动期间的额度（按原抵扣系数的 50% 结算），活动结束后恢复为原值的一半
+区间说明：最多 Tokens 为全部在非高峰时段按 0.5 倍消耗；最少 Tokens 为全部在高峰时段按 1 倍消耗。GLM-5.3-Flash 一列为 2026-11-24 至 2027-01-31 限时活动期间的额度（按原抵扣系数的 50% 结算），活动结束后恢复为原值的一半
 
 - API 价格（RMB 每 1M tokens）：
 
@@ -101,7 +101,7 @@
 
 #### 智谱国际版
 
-[智谱国际版 GLM Coding Plan](https://z.ai/subscribe)：所有套餐均支持 GLM-5.4、GLM-5.3、GLM-5.3-Flash；2026-11-24 至 2026-12-24 同步执行 GLM-5.3-Flash 按原抵扣系数 50% 结算的限时活动；与国内站一致提供加油包（Credits Pack），套餐的 5 小时额度或周额度耗尽时，可在控制台[用量统计页](https://z.ai/manage-apikey/coding-plan/personal/usage)购买以较低成本补充额度
+[智谱国际版 GLM Coding Plan](https://z.ai/subscribe)：所有套餐均支持 GLM-5.4、GLM-5.3、GLM-5.3-Flash；2026-11-24 至 2027-01-31 同步执行 GLM-5.3-Flash 按原抵扣系数 50% 结算的限时活动；与国内站一致提供加油包（Credits Pack），套餐的 5 小时额度或周额度耗尽时，可在控制台[用量统计页](https://z.ai/manage-apikey/coding-plan/personal/usage)购买以较低成本补充额度
 
 ### 云厂商
 
@@ -560,6 +560,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/24：智谱 **GLM Coding Plan** 的 **GLM-5.3-Flash** 限时活动截止日期由 2026-12-24 延长至 **2027-01-31**（自 2026-11-24 起）：活动期间调用 GLM-5.3-Flash 的消耗全部按原抵扣系数的 50% 结算（即可用额度为原来的 2 倍），折后抵扣系数为 Input 1.15 / Cached Input 0.28 / Output 4；智谱国际版（z.ai）同步延长。三档套餐价格（Lite 118 / Pro 538 / Max 1078 元每月）、积分额度（每 5 小时 2000 / 12000 / 28000，每周 10000 / 60000 / 140000）、非高峰 50% 抵扣规则、GLM-5.4 与 GLM-5.3 的抵扣系数及 API 价格、团队版规则均未变
 
 - 2026/12/23：火山方舟 **Coding Plan 个人版** 与 **Agent Plan 个人版** 的 **DeepSeek-V4-Flash** 与 **Kimi-K2.8-Preview** 标注为「即将下线」：Coding Plan 的支持模型表与 Agent Plan 的模型表及 AFP 抵扣系数表均在模型名后标注，当前仍可调用，下线日期未公布。Agent Plan 的抵扣系数维持 DeepSeek-V4-Flash 0.5、Kimi-K2.8-Preview 8（限时 4.8，6 折）；两档套餐的档位与价格（Coding Plan Lite 40 / Pro 200 元每月；Agent Plan Small 40 / Medium 200 / Large 500 / Max 1000 元每月）、额度、模型库（Coding Plan 为 Auto 之外 17 款）与其余模型的规格和抵扣系数均未变
 
