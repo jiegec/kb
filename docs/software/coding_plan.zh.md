@@ -130,7 +130,7 @@
 | glm-5.3-flash | 0.5 | — |
 | doubao-seed-2.2-turbo | 2 | — |
 | coze-2.2-turbo | 2 | — |
-| doubao-seed-evolving | 2.5 | — |
+| doubao-seed-evolving | 2 | — |
 | doubao-seed-2.1-pro | 2.5 | — |
 | deepseek-v4.1-flash-1214 | 2.5 | 限时 0.75（3 折） |
 | deepseek-v4.1-flash-economy（已更新至 1214 版本） | 2 | 限时 0.6（3 折，2026-10-20 00:00 至 2026-12-30 23:59:59） |
@@ -558,6 +558,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/23：火山方舟 **Agent Plan 个人版** 的 **doubao-seed-evolving** 抵扣系数由 2.5 下调至 **2**（输入 / 输出相同）；四档套餐价格（Small 40 / Medium 200 / Large 500 / Max 1000 元每月）、AFP 额度、其余模型的抵扣系数与模型库均未变；Coding Plan 的档位、价格与模型规格未变
 
 - 2026/12/23：火山方舟 **Coding Plan 个人版** 与 **Agent Plan 个人版** 的 **DeepSeek-V4.1-Flash-Economy** 更新至 1214 版本（1024K 上下文 / 384K 最大输出，支持文本、图片、视频输入）；Agent Plan 中该模型的原抵扣系数为 **2**，限时折扣由 5 折（折后 1）调整为 **3 折（折后 0.6）**。两档套餐的档位与价格、额度、模型库范围与其余模型的抵扣系数均未变
 

@@ -130,7 +130,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 | glm-5.3-flash | 0.5 | — |
 | doubao-seed-2.2-turbo | 2 | — |
 | coze-2.2-turbo | 2 | — |
-| doubao-seed-evolving | 2.5 | — |
+| doubao-seed-evolving | 2 | — |
 | doubao-seed-2.1-pro | 2.5 | — |
 | deepseek-v4.1-flash-1214 | 2.5 | 0.75 at a limited time (30% of standard) |
 | deepseek-v4.1-flash-economy (updated to the 1214 version) | 2 | 0.6 at a limited time (30% of standard, 2026-10-20 00:00 to 2026-12-30 23:59:59) |
@@ -558,6 +558,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/23: Volcano Engine's **Agent Plan (Personal Edition)** lowers the **doubao-seed-evolving** deduction coefficient from 2.5 to **2** (input / output identical); the four tiers' prices (Small 40 / Medium 200 / Large 500 / Max 1,000 RMB per month), AFP quotas, every other model's coefficient and the model library are unchanged; the Coding Plan tiers, prices and model specs are unchanged
 
 - 2026/12/23: **DeepSeek-V4.1-Flash-Economy** on Volcano Engine's **Coding Plan (Personal Edition)** and **Agent Plan (Personal Edition)** is updated to the 1214 version (1024K context / 384K maximum output, text, image and video input). On Agent Plan its standard deduction coefficient is **2**, and the limited-time discount changes from 50% off (coefficient 1) to **30% of standard (coefficient 0.6)**. The tiers, prices, quotas, model-library scope and every other model's deduction coefficient of both plans are unchanged
 
