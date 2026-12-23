@@ -282,9 +282,10 @@
 [文档](https://platform.stepfun.com/docs/zh/step-plan/overview) | [套餐与计费](https://platform.stepfun.com/docs/zh/step-plan/pricing)
 
 - 档位与价格（RMB）：Plus 99 每月（1600M Credit）、Pro 199（8000M）、Max 399（20000M）；季付 269 / 539 / 1129、年付 936 / 1860 / 4266（季付与年付一次性支付，Credit 仍按月分 3 次与 12 次发放）
-- 分时段扣减：调用 step-5 时，高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，其余时间为低谷时段按常规扣减；部分历史订阅不受该规则约束
+- DeepSeek V4.1 Flash 额度：每月 Credit 额度中，DeepSeek V4.1 Flash 的月度使用上限为套餐月度总额度的 10%；Step 系列模型与 DeepSeek V4.1 Flash 共用套餐总余额，调用 Step 系列模型不占用 DeepSeek 额度，当月 DeepSeek 额度用完后剩余余额仍可继续用于 Step 系列模型
+- 分时段扣减：调用 step-5 或 DeepSeek V4.1 Flash 时，高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，其余时间为低谷时段按常规扣减；DeepSeek V4.1 Flash 的高峰时段不含中国法定节假日，按低谷时段 API 单价与对应时段倍率折算为 Credit；部分历史订阅调用 step-5 时不受该规则约束，调用 DeepSeek V4.1 Flash 时所有 Credit 套餐均按高峰 2 倍、低谷 1 倍扣减
 - 加油包（仅向已订阅用户开放，有效期 30 天、与套餐有效期分别计算）：小油包 49 RMB / 400M Credit、大油包 99 RMB / 1600M Credit；套餐 Credit 与加油包 Credit 同时存在时优先扣减先到期的额度
-- 支持模型：国内版 8 款——step-5（面向 Agentic Work 的最新旗舰模型）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr；国际版 6 款——step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr（不含 stepaudio-2.5-realtime、stepaudio-2.5-chat）；两版均不再提供 step-router-v1
+- 支持模型：国内版 9 款——step-5（面向 Agentic Work 的最新旗舰模型）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr、DeepSeek V4.1 Flash（第三方推理模型，月度使用上限为套餐月度 Credit 的 10%）；国际版 6 款——step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr（不含 stepaudio-2.5-realtime、stepaudio-2.5-chat）；两版均不再提供 step-router-v1
 
 #### 小米 MiMo Token Plan 个人版
 
@@ -558,6 +559,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/23：阶跃星辰 Step Plan（国内版）支持模型新增 **DeepSeek V4.1 Flash**（第三方推理模型）：国内版支持模型由 8 款增至 **9 款**，国际版仍为 6 款。每月 Credit 额度中 DeepSeek V4.1 Flash 的月度使用上限为套餐月度总额度的 **10%**，与 Step 系列模型共用套餐总余额；调用 Step 系列模型不占用 DeepSeek 额度，当月 DeepSeek 额度用完后剩余余额仍可用于 Step 系列模型。分时段扣减由仅适用于 step-5 扩展至 DeepSeek V4.1 Flash：高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，DeepSeek V4.1 Flash 的高峰时段不含中国法定节假日，按低谷时段 API 单价与对应时段倍率折算为 Credit；所有 Credit 套餐调用 DeepSeek V4.1 Flash 均按高峰 2 倍、低谷 1 倍扣减，部分历史订阅的豁免仅适用于 step-5。套餐档位与价格（Plus 99 / Pro 199 / Max 399 元每月，1,600M / 8,000M / 20,000M Credit）、季付（269 / 539 / 1,129 元）与年付（936 / 1,860 / 4,266 元）、加油包与额度扣减顺序均未变
 
 - 2026/12/23：火山方舟 **Agent Plan 个人版** 的 **doubao-seed-evolving** 抵扣系数由 2.5 下调至 **2**（输入 / 输出相同）；四档套餐价格（Small 40 / Medium 200 / Large 500 / Max 1000 元每月）、AFP 额度、其余模型的抵扣系数与模型库均未变；Coding Plan 的档位、价格与模型规格未变
 
