@@ -371,6 +371,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 [Documentation](https://platform.stepfun.ai/docs/en/step-plan/overview)
 
 - Plans and billing rules match StepFun Step Plan; see above for supported models (7 in the international edition)
+- International tiers and prices (USD per month): Flash Plus \$13.99 (1,600M Credits), Flash Pro \$29 (8,000M) and Flash Max \$59 (20,000M); quarterly \$37.99 / \$79 / \$159 and yearly \$129.99 / \$289 / \$589; Flash Plus monthly / quarterly / yearly prices rise from \$9.99 / \$26.99 / \$95.99; Flash Plus subscriptions purchased before 2026-12-24 follow separate renewal and repurchase rules
 
 #### SenseTime SenseNova TokenPlan
 
@@ -561,6 +562,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/24: StepFun's international Step Plan raises the **Flash Plus** price from \$9.99 / \$26.99 / \$95.99 (monthly / quarterly / yearly) to **\$13.99 / \$37.99 / \$129.99**; Flash Pro (\$29 / \$79 / \$289) and Flash Max (\$59 / \$159 / \$589), the per-tier monthly Credit allowances (1,600M / 8,000M / 20,000M) and the remaining billing rules are unchanged; Flash Plus subscriptions purchased before 2026-12-24 follow separate renewal and repurchase rules
 
 - 2026/12/24: StepFun's international Step Plan adds **DeepSeek V4.1 Flash** (a third-party reasoning model) to its supported models: the international edition grows from 6 to **7 models**, matching the mainland edition. Within each month's Credit allowance, DeepSeek V4.1 Flash is capped at **10%** of the plan's total monthly Credits and shares the plan's total balance with the Step-series models; calls to Step-series models do not consume the DeepSeek allowance, and once the month's DeepSeek allowance is exhausted the remaining balance can still be used for Step-series models. Time-of-day deduction applies to step-5 and DeepSeek V4.1 Flash: during peak hours (Monday–Friday 09:00–12:00 and 14:00–18:00 Beijing time) Credits consumed are twice those of off-peak hours; for DeepSeek V4.1 Flash peak hours exclude Chinese statutory holidays and Credits are converted from the off-peak API unit price using the applicable time-of-day multiplier; all Credit plans deduct DeepSeek V4.1 Flash at 2x in peak hours and 1x in off-peak hours, and the legacy-subscription exemption applies only to step-5. The international plan tiers and per-tier Credit allowances are unchanged
 

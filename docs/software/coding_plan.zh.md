@@ -371,6 +371,7 @@
 [文档](https://platform.stepfun.ai/docs/en/step-plan/overview)
 
 - 套餐与计费规则同阶跃星辰 Step Plan；支持模型见上（国际版 7 款）
+- 国际版档位与价格（USD 每月）：Flash Plus 13.99（1,600M Credit）、Flash Pro 29（8,000M）、Flash Max 59（20,000M）；季付 37.99 / 79 / 159、年付 129.99 / 289 / 589；Flash Plus 的月付 / 季付 / 年付由 9.99 / 26.99 / 95.99 上调；2026-12-24 之前购买的 Flash Plus 订阅的续费与重新购买适用单独规则
 
 #### 商汤 SenseNova TokenPlan
 
@@ -561,6 +562,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/24：阶跃星辰国际版 Step Plan 的 **Flash Plus** 价格由 9.99 / 26.99 / 95.99 美元（每月 / 每季 / 每年）上调至 **13.99 / 37.99 / 129.99** 美元；Flash Pro（29 / 79 / 289 美元）与 Flash Max（59 / 159 / 589 美元）的价格、各档月度 Credit 额度（1,600M / 8,000M / 20,000M）与其余计费规则均未变；2026-12-24 之前购买的 Flash Plus 订阅在续费与重新购买时适用单独规则
 
 - 2026/12/24：阶跃星辰国际版 Step Plan 支持模型新增 **DeepSeek V4.1 Flash**（第三方推理模型）：国际版支持模型由 6 款增至 **7 款**，与国内版一致。每月 Credit 额度中 DeepSeek V4.1 Flash 的月度使用上限为套餐月度总额度的 **10%**，与 Step 系列模型共用套餐总余额；调用 Step 系列模型不占用 DeepSeek 额度，当月 DeepSeek 额度用完后剩余余额仍可用于 Step 系列模型。分时段扣减适用于 step-5 与 DeepSeek V4.1 Flash：高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，DeepSeek V4.1 Flash 的高峰时段不含中国法定节假日，按低谷时段 API 单价与对应时段倍率折算为 Credit；所有 Credit 套餐调用 DeepSeek V4.1 Flash 均按高峰 2 倍、低谷 1 倍扣减，部分历史订阅的豁免仅适用于 step-5。国际版套餐档位与各档 Credit 额度未变
 
