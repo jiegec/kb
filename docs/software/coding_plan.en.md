@@ -224,8 +224,8 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 | Step 5 | 70 / 700 / 2,000 | 71.166 / 711.663 / 1,921.490 | Estimated blended price about 204 / 202 |
 
 - Limited-time offer: from 2026-11-04 through 2026-12-31 23:59:59 Beijing time, Hy4 credits are billed at 50% of list price — cached input 15 / uncached input 300 / output 900 credits per 1M tokens, identical in Guangzhou and Singapore; requests spanning the campaign period are deducted at the credit price in effect when the request was initiated, and list prices resume after the campaign
-- Personal Hy Token Plan: Lite 28 RMB/month (560 credits), Standard 78 (1,560), Pro 238 (4,760), Max 468 (9,360); supports Hy4 flash, Hy4 and Hy3 (retiring 2026-12-30)
-- Personal Universal Token Plan: Lite 39 (780 credits), Standard 99 (1,980), Pro 299 (5,980), Max 599 (11,980); supports Auto, DeepSeek-V4.1-Flash-1214 (not Official direct-supply), DeepSeek-V4.1-Flash-1017 (not Official direct-supply), DeepSeek-V4.1-Flash-1017 Official direct-supply, DeepSeek-V4-Pro 0813 Official, DeepSeek-V4-Pro Official direct-supply, MiniMax-M4-Highspeed, MiniMax-M4, MiniMax-M3.1-Flash, MiniMax-M3, GLM-5.4, GLM-5.2, GLM-5.3, GLM-5.3-Flash, Kimi K3.1 Pro, Kimi K2.8 Preview, Kimi K2.7 Code (retiring 2027-01-07), Kimi K3, Hy4 flash, Hy4, MiMo-V2.6-Flash, Step 5
+- Personal Hy Token Plan: Lite 28 RMB/month (560 credits), Standard 78 (1,560), Pro 238 (4,760), Max 468 (9,360); supports Hy4.1 flash, Hy4 and Hy3 (retiring 2026-12-30)
+- Personal Universal Token Plan: Lite 39 (780 credits), Standard 99 (1,980), Pro 299 (5,980), Max 599 (11,980); supports Auto, DeepSeek-V4.1-Flash-1214 (not Official direct-supply), DeepSeek-V4.1-Flash-1017 (not Official direct-supply), DeepSeek-V4.1-Flash-1017 Official direct-supply, DeepSeek-V4-Pro 0813 Official, DeepSeek-V4-Pro Official direct-supply, MiniMax-M4-Highspeed, MiniMax-M4, MiniMax-M3.1-Flash, MiniMax-M3, GLM-5.4, GLM-5.2, GLM-5.3, GLM-5.3-Flash, Kimi K3.1 Pro, Kimi K2.8 Preview, Kimi K2.7 Code (retiring 2027-01-07), Kimi K3, Hy4.1 flash, Hy4, MiMo-V2.6-Flash, Step 5
 
 #### Baidu Qianfan Token Plan (Personal Edition)
 
@@ -564,6 +564,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/24: Tencent Cloud LLM Token Plan's **Hy4 flash** is renamed to **Hy4.1 flash** on the Personal Hy Token Plan and Personal Universal Token Plan (model ID remains `hy4-flash`); the tiers, prices, credit allowances and other supported models of both personal plans are unchanged, as are the Enterprise Professional Plan's model list and credit prices
 
 - 2026/12/24: OpenCode Go's **Hy4 flash** is renamed to **Hy4.1 flash** (Model training Not used, data retention 0 days); the three plan prices and every other model's token prices and monthly allowances are unchanged
 

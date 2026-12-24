@@ -224,8 +224,8 @@
 | Step 5 | 70 / 700 / 2,000 | 71.166 / 711.663 / 1,921.490 | 综合单价预估约 204 / 202 |
 
 - 限时优惠：2026-11-04 至 2026-12-31 23:59:59（北京时间），Hy4 积分价按刊例价 5 折计，缓存命中 15 / 未命中 300 / 输出 900 积分每百万 tokens（广州与新加坡一致，跨活动周期的调用按请求发起时间的积分价抵扣，活动结束后恢复刊例价）
-- 个人版 Hy Token Plan：Lite 28 RMB 每月（560 积分）、Standard 78（1560）、Pro 238（4760）、Max 468（9360）；支持 Hy4 flash、Hy4、Hy3（2026-12-30 下线）
-- 个人版通用 Token Plan：Lite 39（780 积分）、Standard 99（1980）、Pro 299（5980）、Max 599（11980）；支持 Auto、DeepSeek-V4.1-Flash-1214（非原厂直供）、DeepSeek-V4.1-Flash-1017（非原厂直供）、DeepSeek-V4.1-Flash-1017 原厂直供、DeepSeek-V4-Pro 0813 正式版、DeepSeek-V4-Pro 正式版 原厂直供、MiniMax-M4-Highspeed、MiniMax-M4、MiniMax-M3.1-Flash、MiniMax-M3、GLM-5.4、GLM-5.2、GLM-5.3、GLM-5.3-Flash、Kimi K3.1 Pro、Kimi K2.8 Preview、Kimi K2.7 Code（2027-01-07 下线）、Kimi K3、Hy4 flash、Hy4、MiMo-V2.6-Flash、Step 5
+- 个人版 Hy Token Plan：Lite 28 RMB 每月（560 积分）、Standard 78（1560）、Pro 238（4760）、Max 468（9360）；支持 Hy4.1 flash、Hy4、Hy3（2026-12-30 下线）
+- 个人版通用 Token Plan：Lite 39（780 积分）、Standard 99（1980）、Pro 299（5980）、Max 599（11980）；支持 Auto、DeepSeek-V4.1-Flash-1214（非原厂直供）、DeepSeek-V4.1-Flash-1017（非原厂直供）、DeepSeek-V4.1-Flash-1017 原厂直供、DeepSeek-V4-Pro 0813 正式版、DeepSeek-V4-Pro 正式版 原厂直供、MiniMax-M4-Highspeed、MiniMax-M4、MiniMax-M3.1-Flash、MiniMax-M3、GLM-5.4、GLM-5.2、GLM-5.3、GLM-5.3-Flash、Kimi K3.1 Pro、Kimi K2.8 Preview、Kimi K2.7 Code（2027-01-07 下线）、Kimi K3、Hy4.1 flash、Hy4、MiMo-V2.6-Flash、Step 5
 
 #### 百度千帆 Token Plan 个人版
 
@@ -564,6 +564,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/24：腾讯云大模型 Token Plan 的 **Hy4 flash** 在个人版 Hy Token Plan 与通用 Token Plan 中更名为 **Hy4.1 flash**（model ID 仍为 `hy4-flash`）；两个个人版套餐的档位、价格、积分额度与其余支持模型均未变，企业版专业套餐的模型名单与积分价也均未变
 
 - 2026/12/24：OpenCode Go 的 **Hy4 flash** 更名为 **Hy4.1 flash**（Model training 为 Not used、数据保留 0 天）；三档套餐价格与其余模型的 token 价格、月额度均未变
 
