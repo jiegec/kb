@@ -286,7 +286,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 - DeepSeek V4.1 Flash allowance: within each month's Credit allowance, DeepSeek V4.1 Flash is capped at 10% of the plan's total monthly Credits; the Step-series models and DeepSeek V4.1 Flash share the plan's total balance, calls to Step-series models do not consume the DeepSeek allowance, and once the month's DeepSeek allowance is exhausted the remaining balance can still be used for Step-series models
 - Time-of-day deduction: calling step-5 or DeepSeek V4.1 Flash costs twice the Credits during peak hours (Monday–Friday 09:00–12:00 and 14:00–18:00 Beijing time) as during off-peak hours, which cover all other times and are deducted at the regular rate; for DeepSeek V4.1 Flash the peak hours exclude Chinese statutory holidays and Credits are converted from the off-peak API unit price using the applicable time-of-day multiplier; some legacy subscriptions are exempt from the rule when calling step-5, while calls to DeepSeek V4.1 Flash are deducted at 2x in peak hours and 1x in off-peak hours on all Credit plans
 - Booster packs (open to subscribers only, valid 30 days and counted separately from the subscription period): Small 49 RMB / 400M Credits, Large 99 RMB / 1600M Credits; when both subscription Credits and booster-pack Credits are held, the balance that expires first is deducted first
-- Supported models: 9 in the mainland edition — step-5 (latest flagship model for agentic work), step-3.7-flash, step-3.5-flash-2603, step-3.5-flash, stepaudio-2.5-realtime, stepaudio-2.5-chat, stepaudio-2.5-tts, stepaudio-2.5-asr and DeepSeek V4.1 Flash (a third-party reasoning model, capped at 10% of the plan's monthly Credits); 6 in the international edition — step-5, step-3.7-flash, step-3.5-flash, step-3.5-flash-2603, stepaudio-2.5-tts, stepaudio-2.5-asr (excluding stepaudio-2.5-realtime and stepaudio-2.5-chat); neither edition offers step-router-v1 any more
+- Supported models: 9 in the mainland edition — step-5 (latest flagship model for agentic work), step-3.7-flash, step-3.5-flash-2603, step-3.5-flash, stepaudio-2.5-realtime, stepaudio-2.5-chat, stepaudio-2.5-tts, stepaudio-2.5-asr and DeepSeek V4.1 Flash (a third-party reasoning model, capped at 10% of the plan's monthly Credits); 7 in the international edition — step-5, step-3.7-flash, step-3.5-flash, step-3.5-flash-2603, stepaudio-2.5-tts, stepaudio-2.5-asr and DeepSeek V4.1 Flash (a third-party reasoning model, capped at 10% of the plan's monthly Credits), excluding stepaudio-2.5-realtime and stepaudio-2.5-chat; neither edition offers step-router-v1 any more
 
 #### Xiaomi MiMo Token Plan (Personal Edition)
 
@@ -370,7 +370,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 
 [Documentation](https://platform.stepfun.ai/docs/en/step-plan/overview)
 
-- Plans and billing rules match StepFun Step Plan; see above for supported models (6 in the international edition)
+- Plans and billing rules match StepFun Step Plan; see above for supported models (7 in the international edition)
 
 #### SenseTime SenseNova TokenPlan
 
@@ -561,6 +561,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/24: StepFun's international Step Plan adds **DeepSeek V4.1 Flash** (a third-party reasoning model) to its supported models: the international edition grows from 6 to **7 models**, matching the mainland edition. Within each month's Credit allowance, DeepSeek V4.1 Flash is capped at **10%** of the plan's total monthly Credits and shares the plan's total balance with the Step-series models; calls to Step-series models do not consume the DeepSeek allowance, and once the month's DeepSeek allowance is exhausted the remaining balance can still be used for Step-series models. Time-of-day deduction applies to step-5 and DeepSeek V4.1 Flash: during peak hours (Monday–Friday 09:00–12:00 and 14:00–18:00 Beijing time) Credits consumed are twice those of off-peak hours; for DeepSeek V4.1 Flash peak hours exclude Chinese statutory holidays and Credits are converted from the off-peak API unit price using the applicable time-of-day multiplier; all Credit plans deduct DeepSeek V4.1 Flash at 2x in peak hours and 1x in off-peak hours, and the legacy-subscription exemption applies only to step-5. The international plan tiers and per-tier Credit allowances are unchanged
 
 - 2026/12/24: Alibaba Cloud Bailian's **happywan-prime-us** (US deployment) offers **4K** and **4K HDR** output again: 4K input / output **2.260439 / 3.718787 RMB per second** and 4K HDR **2.260439 / 4.302127 RMB per second** (previously only 480P / 720P / 1080P remained); the 480P / 720P / 1080P input / output prices of **0.297503 / 0.495838**, **0.612506 / 1.020844** and **1.225012 / 2.041687** RMB per second are unchanged. The 4K / 4K HDR prices of happywan-prime on the global and international deployments and happywan's 480P / 720P / 1080P prices are unchanged. Billing rules and the tiers, prices, allowances and supported-model lists of Bailian's Token Plan Personal and Team editions and Coding Plan are unchanged
 

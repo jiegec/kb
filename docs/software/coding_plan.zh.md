@@ -286,7 +286,7 @@
 - DeepSeek V4.1 Flash 额度：每月 Credit 额度中，DeepSeek V4.1 Flash 的月度使用上限为套餐月度总额度的 10%；Step 系列模型与 DeepSeek V4.1 Flash 共用套餐总余额，调用 Step 系列模型不占用 DeepSeek 额度，当月 DeepSeek 额度用完后剩余余额仍可继续用于 Step 系列模型
 - 分时段扣减：调用 step-5 或 DeepSeek V4.1 Flash 时，高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，其余时间为低谷时段按常规扣减；DeepSeek V4.1 Flash 的高峰时段不含中国法定节假日，按低谷时段 API 单价与对应时段倍率折算为 Credit；部分历史订阅调用 step-5 时不受该规则约束，调用 DeepSeek V4.1 Flash 时所有 Credit 套餐均按高峰 2 倍、低谷 1 倍扣减
 - 加油包（仅向已订阅用户开放，有效期 30 天、与套餐有效期分别计算）：小油包 49 RMB / 400M Credit、大油包 99 RMB / 1600M Credit；套餐 Credit 与加油包 Credit 同时存在时优先扣减先到期的额度
-- 支持模型：国内版 9 款——step-5（面向 Agentic Work 的最新旗舰模型）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr、DeepSeek V4.1 Flash（第三方推理模型，月度使用上限为套餐月度 Credit 的 10%）；国际版 6 款——step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr（不含 stepaudio-2.5-realtime、stepaudio-2.5-chat）；两版均不再提供 step-router-v1
+- 支持模型：国内版 9 款——step-5（面向 Agentic Work 的最新旗舰模型）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr、DeepSeek V4.1 Flash（第三方推理模型，月度使用上限为套餐月度 Credit 的 10%）；国际版 7 款——step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr、DeepSeek V4.1 Flash（第三方推理模型，月度使用上限为套餐月度 Credit 的 10%），不含 stepaudio-2.5-realtime、stepaudio-2.5-chat；两版均不再提供 step-router-v1
 
 #### 小米 MiMo Token Plan 个人版
 
@@ -370,7 +370,7 @@
 
 [文档](https://platform.stepfun.ai/docs/en/step-plan/overview)
 
-- 套餐与计费规则同阶跃星辰 Step Plan；支持模型见上（国际版 6 款）
+- 套餐与计费规则同阶跃星辰 Step Plan；支持模型见上（国际版 7 款）
 
 #### 商汤 SenseNova TokenPlan
 
@@ -561,6 +561,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/24：阶跃星辰国际版 Step Plan 支持模型新增 **DeepSeek V4.1 Flash**（第三方推理模型）：国际版支持模型由 6 款增至 **7 款**，与国内版一致。每月 Credit 额度中 DeepSeek V4.1 Flash 的月度使用上限为套餐月度总额度的 **10%**，与 Step 系列模型共用套餐总余额；调用 Step 系列模型不占用 DeepSeek 额度，当月 DeepSeek 额度用完后剩余余额仍可用于 Step 系列模型。分时段扣减适用于 step-5 与 DeepSeek V4.1 Flash：高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，DeepSeek V4.1 Flash 的高峰时段不含中国法定节假日，按低谷时段 API 单价与对应时段倍率折算为 Credit；所有 Credit 套餐调用 DeepSeek V4.1 Flash 均按高峰 2 倍、低谷 1 倍扣减，部分历史订阅的豁免仅适用于 step-5。国际版套餐档位与各档 Credit 额度未变
 
 - 2026/12/24：阿里云百炼的 **happywan-prime-us**（美国部署）重新提供 **4K** 与 **4K HDR** 输出规格：4K 输入 / 输出 **2.260439 / 3.718787 元每秒**、4K HDR **2.260439 / 4.302127 元每秒**（此前仅保留 480P / 720P / 1080P）；480P / 720P / 1080P 的输入 / 输出 **0.297503 / 0.495838**、**0.612506 / 1.020844**、**1.225012 / 2.041687** 元每秒均未变。全球部署 happywan-prime 与国际部署 happywan-prime 的 4K / 4K HDR 价格以及 happywan 的 480P / 720P / 1080P 价格均未变。计费规则与百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变
 
