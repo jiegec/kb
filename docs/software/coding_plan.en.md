@@ -406,8 +406,8 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
     - **Max**: \$100/month with \$150 in credits (up to \$300 equivalent with deals), roughly 385K requests; includes open and premium models, API access, higher rate limits and priority support
     - **MOAT** (which the vendor bills as "the Costco of AI"): \$10/month or \$60/year, with credit-paid requests at discounted prices, pay-as-you-go and no usage window; requests paid with credits are up to **70%** off list price, currently GLM-5.3 Flash 70% off, DeepSeek V4.1 Flash 1214 (latest) 60% off and GLM-5.3 60% off; works with OpenAI- and Anthropic-compatible clients, and credits can also be bought at list price
 - Limited-time free models: Glyph Cluster (256K context, on every tier — Go, GOAT, Pro and Max), **Crux Alpha** (1M context, on Go, GOAT, Pro and Max alike, free through 2027-01-05 00:00 UTC), Flint 1.1 (262K context, on all five tiers — Go, GOAT, Pro, Max 10x and Max 20x) and **Beam 1.0 Contributor** (1M context, on Go, GOAT and Pro alike) — with every request billed \$0 without drawing on credits while the free tier lasts
-- Model counts: 121 models in all — Go lists 69, GOAT 88 and Pro 107
-- Supported models (partial): taste-1 (the vendor's own model), Ergo 1.0 (1M context), GLM-5.4 (1M context, GOAT and Pro only), DeepSeek V4.1 Flash 1214 (latest) (1M context), DeepSeek V4.1 Flash Ultrafast (GOAT and Pro only), DeepSeek V4.1 Flash Fast, GLM-5.3 FlashX, GLM-5.2, Qwen 3.8 Omni Flash, Qwen 3.8 27B, Qwen 3.8 Max Prime, Qwen 3.7 Max, Qwen 3.7 Plus, Qwen 4 Max (1M context), Tencent Hy3, Tencent Hy4 Flash (1M context), Tencent Hy4 (1M context), MiMo V2.6 Flash / Pro / Pro UltraSpeed, Grok 4.7, Step 5 (1M context, GOAT and Pro only), Muse Spark Open, GPT-6 Luna, GPT-6 Sol, GPT-6.1 Terra (1.1M context, Pro only), GPT-6.2 Sol (1.1M context, Pro only), Claude Haiku 5.5, Claude Sonnet 5.5, Claude Sonnet 5.6, Gemini 4 Argon, Gemini 4 Carbon (1M context, Pro only), Gemini 4 Neon (1M context, Pro only), Gemini Helium (1M context, GOAT and Pro only), Mistral Large 4, Mistral 5 Flash (1M context), Mistral 5 Nano (1M context), Jev (a decision model usable only headless via `cmd -p` and the API), Jev 1.14.0 (a decision model with 32K context, likewise usable only headless via `cmd -p` and the API), Ling 3.1, Nemotron, Nemotron 3.5 Super VL, MiniMax M4 (1M context), MiniMax M3.1 Flash, Ornith 1.5 122B, Muse Ember (1M context), Muse Ember 1.1 (1M context), Inkling, Inkling 2 Small (1M context), Inkling 2 Mini (1M context), SubQ Snap 1.3 (a decision model with 393K context, usable only headless via `cmd -p` and the API and not in `/model`, GOAT and Pro only), SubQ Savant 1.5 (4.2M context), SubQ Savant 1.4 (4.2M context), Flint 1.1 (262K context, limited-time free) and others
+- Model counts: 122 models in all — Go lists 70, GOAT 89 and Pro 108
+- Supported models (partial): taste-1 (the vendor's own model), Ergo 1.0 (1M context), GLM-5.4 (1M context, GOAT and Pro only), DeepSeek V4.1 Flash 1214 (latest) (1M context), DeepSeek V4.1 Flash Ultrafast (GOAT and Pro only), DeepSeek V4.1 Flash Fast 1214 (latest), GLM-5.3 FlashX, GLM-5.2, Qwen 3.8 Omni Flash, Qwen 3.8 27B, Qwen 3.8 Max Prime, Qwen 3.7 Max, Qwen 3.7 Plus, Qwen 4 Max (1M context), Tencent Hy3, Tencent Hy4.1 Flash (1M context), Tencent Hy4 Flash (1M context), Tencent Hy4 (1M context), MiMo V2.6 Flash / Pro / Pro UltraSpeed, Grok 4.7, Step 5 (1M context, GOAT and Pro only), Muse Spark Open, GPT-6 Luna, GPT-6 Sol, GPT-6.1 Terra (1.1M context, Pro only), GPT-6.2 Sol (1.1M context, Pro only), Claude Haiku 5.5, Claude Sonnet 5.5, Claude Sonnet 5.6, Gemini 4 Argon, Gemini 4 Carbon (1M context, Pro only), Gemini 4 Neon (1M context, Pro only), Gemini Helium (1M context, GOAT and Pro only), Mistral Large 4, Mistral 5 Flash (1M context), Mistral 5 Nano (1M context), Jev (a decision model usable only headless via `cmd -p` and the API), Jev 1.14.0 (a decision model with 32K context, likewise usable only headless via `cmd -p` and the API), Ling 3.1, Nemotron, Nemotron 3.5 Super VL, MiniMax M4 (1M context), MiniMax M3.1 Flash, Ornith 1.5 122B, Muse Ember (1M context), Muse Ember 1.1 (1M context), Inkling, Inkling 2 Small (1M context), Inkling 2 Mini (1M context), SubQ Snap 1.3 (a decision model with 393K context, usable only headless via `cmd -p` and the API and not in `/model`, GOAT and Pro only), SubQ Savant 1.5 (4.2M context), SubQ Savant 1.4 (4.2M context), Flint 1.1 (262K context, limited-time free) and others
 - Monthly credits per plan (per-model, USD):
 
 | Model | Go | GOAT | Pro |
@@ -415,7 +415,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 | Ling 3.1 Flash | 6 | 100 | 110 |
 | DeepSeek V4.1 Flash 1214 (latest), GLM-5.3 Flash | 10 | 100 | 110 |
 | GLM-5.3 | 10 | 60 | 70 |
-| DeepSeek V4.1 Flash Fast | 6 | 45 | 55 |
+| DeepSeek V4.1 Flash Fast 1214 (latest) | 6 | 45 | 55 |
 | DeepSeek V4.1 Flash Ultrafast | — | 10 | 20 |
 | Qwen 3.8 27B | 6 | 15 | 25 |
 | Qwen 3.7 Max | 10 | 33 | 43 |
@@ -426,7 +426,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 | Kimi K3.1 Pro | 6 | 60 | 70 |
 | GPT-6.1 Terra, GPT-6.2 Sol, Gemini 4 Neon | — | — | 20 |
 | Gemini 4 Carbon | — | — | 30 |
-| Qwen 4 Max, Tencent Hy4 Flash, Inkling 2 Mini, Mistral 5 Flash, Mistral 5 Nano | 6 | 15 | 25 |
+| Qwen 4 Max, Tencent Hy4.1 Flash, Tencent Hy4 Flash, Inkling 2 Mini, Mistral 5 Flash, Mistral 5 Nano | 6 | 15 | 25 |
 | Tencent Hy4 | 6 | 20 | 30 |
 | Step 5 | — | 20 | 30 |
 | GLM-5.4, Gemini Helium | — | 15 | 25 |
@@ -447,6 +447,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 | SubQ Savant 1.5 | 4.2M | 0.10 | 0.50 | 0.01 | — | Go / GOAT / Pro | — |
 | Claude Sonnet 5.6 | 1M | 2.00 | 10.00 | 0.10 | 2.50 | GOAT / Pro | — |
 | Qwen 4 Max | 1M | 1.50 | 4.50 | 0.075 | 1.875 | Go / GOAT / Pro | Monthly credits below the standard new-model starting credits |
+| Tencent Hy4.1 Flash | 1M | 0.07 | 0.281 | 0.003 | — | Go / GOAT / Pro | Monthly credits below the standard new-model starting credits |
 | Tencent Hy4 Flash | 1M | 0.07 | 0.281 | 0.003 | — | Go / GOAT / Pro | Monthly credits below the standard new-model starting credits |
 | Mistral 5 Flash | 1M | 0.21 | 0.60 | 0.025 | — | Go / GOAT / Pro | New-model starting credits |
 | Mistral 5 Nano | 1M | 0.105 | 0.30 | 0.0125 | — | Go / GOAT / Pro | New-model starting credits |
@@ -479,6 +480,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 | SubQ Savant 1.5 | 2,650 / 5,290 / 8,820 | 8,820 / 22,100 / 44,100 | 11,800 / 29,400 / 58,800 |
 | Claude Sonnet 5.6 | — | 238 / 595 / 1,190 | 476 / 1,190 / 2,380 |
 | Qwen 4 Max | 308 / 615 / 1,030 | 513 / 1,280 / 2,560 | 855 / 2,140 / 4,270 |
+| Tencent Hy4.1 Flash | 6,860 / 13,700 / 22,900 | 11,400 / 28,600 / 57,200 | 19,100 / 47,700 / 95,300 |
 | Tencent Hy4 Flash | 6,860 / 13,700 / 22,900 | 11,400 / 28,600 / 57,200 | 19,100 / 47,700 / 95,300 |
 | Mistral 5 Flash | 1,170 / 2,340 / 3,900 | 1,950 / 4,880 / 9,750 | 3,250 / 8,130 / 16,300 |
 | Mistral 5 Nano | 2,340 / 4,680 / 7,800 | 3,900 / 9,750 / 19,500 | 6,500 / 16,300 / 32,500 |
@@ -559,6 +561,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/24: Command Code adds **Tencent Hy4.1 Flash** (1M context, on Go, GOAT and Pro alike): token prices (per 1M tokens: input / output / cache read) **\$0.07 / \$0.281 / \$0.003** (no cache-write price), monthly credits Go \$6 / GOAT \$15 / Pro \$25 and estimated requests (5 hours / week / month) 6,860 / 13,700 / 22,900 on Go, 11,400 / 28,600 / 57,200 on GOAT and 19,100 / 47,700 / 95,300 on Pro; **DeepSeek V4.1 Flash Fast** (1M context) is updated to the 1214 version (listed as **DeepSeek V4.1 Flash Fast 1214 (latest)**), while its token prices (per 1M tokens: input / output / cache read) \$0.16 / \$0.58 / \$0.016 (no cache-write price), monthly credits Go \$6 / GOAT \$45 / Pro \$55 and estimated requests (5 hours / week / month) 1,720 / 3,450 / 5,750 on Go, 8,620 / 21,600 / 43,100 on GOAT and 10,500 / 26,300 / 52,700 on Pro are unchanged. The model catalogue grows from 121 to **122 models** (Go from 69 to **70**, GOAT from 88 to **89** and Pro from 107 to **108**); plan prices (Go \$1, GOAT \$10, Pro \$20, Max \$100, MOAT \$10 per month) and every other model's token prices and monthly credits are unchanged
 
 - 2026/12/24: OpenCode Go no longer offers the limited-time free model **SubQ Savant 1.4 Free**; **SubQ Savant 1.5** and **SubQ Savant 1.4** do not train on request data, retain data for 30 days, and content flagged for safety review may be kept longer
 

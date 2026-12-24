@@ -406,8 +406,8 @@
     - **Max**：\$100/月含 \$150 额度（叠加优惠最高 \$300 等效），约 385K 次请求；含开源与高级模型、API 访问、更高限速与优先支持
     - **MOAT**（官方称「AI 界的 Costco」）：\$10/月或每年 \$60，额度支付享折扣价、按量付费、无用量窗口；使用额度支付的请求最高比标价优惠 **70%**，当前热门折扣为 GLM-5.3 Flash 优惠 70%、DeepSeek V4.1 Flash 1214（latest）优惠 60%、GLM-5.3 优惠 60%；兼容 OpenAI 与 Anthropic 客户端，也可按标价购买额度
 - 限时免费模型：Glyph Cluster（256K 上下文，Go、GOAT、Pro、Max 各档位）、**Crux Alpha**（1M 上下文，Go、GOAT、Pro、Max 各档位，免费期截至 2027-01-05 00:00 UTC）、Flint 1.1（262K 上下文，Go、GOAT、Pro、Max 10×、Max 20× 五档一致提供）与 **Beam 1.0 Contributor**（1M 上下文，Go、GOAT、Pro 三档一致提供），免费期内每次请求计费 \$0、不消耗额度
-- 模型库款数：共 121 款，Go 列出 69 款、GOAT 88 款、Pro 107 款
-- 支持模型（部分）：taste-1（官方自研模型）、Ergo 1.0（1M 上下文）、GLM-5.4（1M 上下文，仅 GOAT 与 Pro 档）、DeepSeek V4.1 Flash 1214（latest）（1M 上下文）、DeepSeek V4.1 Flash Ultrafast（仅 GOAT 与 Pro 档）、DeepSeek V4.1 Flash Fast、GLM-5.3 FlashX、GLM-5.2、Qwen 3.8 Omni Flash、Qwen 3.8 27B、Qwen 3.8 Max Prime、Qwen 3.7 Max、Qwen 3.7 Plus、Qwen 4 Max（1M 上下文）、Tencent Hy3、Tencent Hy4 Flash（1M 上下文）、Tencent Hy4（1M 上下文）、MiMo V2.6 Flash / Pro / Pro UltraSpeed、Grok 4.7、Step 5（1M 上下文，仅 GOAT 与 Pro 档）、Muse Spark Open、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Terra（1.1M 上下文，仅 Pro 档）、GPT-6.2 Sol（1.1M 上下文，仅 Pro 档）、Claude Haiku 5.5、Claude Sonnet 5.5、Claude Sonnet 5.6、Gemini 4 Argon、Gemini 4 Carbon（1M 上下文，仅 Pro 档）、Gemini 4 Neon（1M 上下文，仅 Pro 档）、Gemini Helium（1M 上下文，仅 GOAT 与 Pro 档）、Mistral Large 4、Mistral 5 Flash（1M 上下文）、Mistral 5 Nano（1M 上下文）、Jev（决策模型，仅可通过 headless `cmd -p` 与 API 使用）、Jev 1.14.0（决策模型，32K 上下文，与 Jev 同样仅可通过 headless `cmd -p` 与 API 使用）、Ling 3.1、Nemotron、Nemotron 3.5 Super VL、MiniMax M4（1M 上下文）、MiniMax M3.1 Flash、Ornith 1.5 122B、Muse Ember（1M 上下文）、Muse Ember 1.1（1M 上下文）、Inkling、Inkling 2 Small（1M 上下文）、Inkling 2 Mini（1M 上下文）、SubQ Snap 1.3（决策模型，393K 上下文，仅可通过 headless `cmd -p` 与 API 使用，不在 `/model` 中，仅 GOAT 与 Pro 档）、SubQ Savant 1.5（4.2M 上下文）、SubQ Savant 1.4（4.2M 上下文）、Flint 1.1（262K 上下文，限时免费）等
+- 模型库款数：共 122 款，Go 列出 70 款、GOAT 89 款、Pro 108 款
+- 支持模型（部分）：taste-1（官方自研模型）、Ergo 1.0（1M 上下文）、GLM-5.4（1M 上下文，仅 GOAT 与 Pro 档）、DeepSeek V4.1 Flash 1214（latest）（1M 上下文）、DeepSeek V4.1 Flash Ultrafast（仅 GOAT 与 Pro 档）、DeepSeek V4.1 Flash Fast 1214（latest）、GLM-5.3 FlashX、GLM-5.2、Qwen 3.8 Omni Flash、Qwen 3.8 27B、Qwen 3.8 Max Prime、Qwen 3.7 Max、Qwen 3.7 Plus、Qwen 4 Max（1M 上下文）、Tencent Hy3、Tencent Hy4.1 Flash（1M 上下文）、Tencent Hy4 Flash（1M 上下文）、Tencent Hy4（1M 上下文）、MiMo V2.6 Flash / Pro / Pro UltraSpeed、Grok 4.7、Step 5（1M 上下文，仅 GOAT 与 Pro 档）、Muse Spark Open、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Terra（1.1M 上下文，仅 Pro 档）、GPT-6.2 Sol（1.1M 上下文，仅 Pro 档）、Claude Haiku 5.5、Claude Sonnet 5.5、Claude Sonnet 5.6、Gemini 4 Argon、Gemini 4 Carbon（1M 上下文，仅 Pro 档）、Gemini 4 Neon（1M 上下文，仅 Pro 档）、Gemini Helium（1M 上下文，仅 GOAT 与 Pro 档）、Mistral Large 4、Mistral 5 Flash（1M 上下文）、Mistral 5 Nano（1M 上下文）、Jev（决策模型，仅可通过 headless `cmd -p` 与 API 使用）、Jev 1.14.0（决策模型，32K 上下文，与 Jev 同样仅可通过 headless `cmd -p` 与 API 使用）、Ling 3.1、Nemotron、Nemotron 3.5 Super VL、MiniMax M4（1M 上下文）、MiniMax M3.1 Flash、Ornith 1.5 122B、Muse Ember（1M 上下文）、Muse Ember 1.1（1M 上下文）、Inkling、Inkling 2 Small（1M 上下文）、Inkling 2 Mini（1M 上下文）、SubQ Snap 1.3（决策模型，393K 上下文，仅可通过 headless `cmd -p` 与 API 使用，不在 `/model` 中，仅 GOAT 与 Pro 档）、SubQ Savant 1.5（4.2M 上下文）、SubQ Savant 1.4（4.2M 上下文）、Flint 1.1（262K 上下文，限时免费）等
 - 各套餐月额度（按模型分配，单位美元）：
 
 | 模型 | Go | GOAT | Pro |
@@ -415,7 +415,7 @@
 | Ling 3.1 Flash | 6 | 100 | 110 |
 | DeepSeek V4.1 Flash 1214（latest）、GLM-5.3 Flash | 10 | 100 | 110 |
 | GLM-5.3 | 10 | 60 | 70 |
-| DeepSeek V4.1 Flash Fast | 6 | 45 | 55 |
+| DeepSeek V4.1 Flash Fast 1214（latest） | 6 | 45 | 55 |
 | DeepSeek V4.1 Flash Ultrafast | — | 10 | 20 |
 | Qwen 3.8 27B | 6 | 15 | 25 |
 | Qwen 3.7 Max | 10 | 33 | 43 |
@@ -426,7 +426,7 @@
 | Kimi K3.1 Pro | 6 | 60 | 70 |
 | GPT-6.1 Terra、GPT-6.2 Sol、Gemini 4 Neon | — | — | 20 |
 | Gemini 4 Carbon | — | — | 30 |
-| Qwen 4 Max、Tencent Hy4 Flash、Inkling 2 Mini、Mistral 5 Flash、Mistral 5 Nano | 6 | 15 | 25 |
+| Qwen 4 Max、Tencent Hy4.1 Flash、Tencent Hy4 Flash、Inkling 2 Mini、Mistral 5 Flash、Mistral 5 Nano | 6 | 15 | 25 |
 | Tencent Hy4 | 6 | 20 | 30 |
 | Step 5 | — | 20 | 30 |
 | GLM-5.4、Gemini Helium | — | 15 | 25 |
@@ -447,6 +447,7 @@
 | SubQ Savant 1.5 | 4.2M | 0.10 | 0.50 | 0.01 | — | Go / GOAT / Pro | — |
 | Claude Sonnet 5.6 | 1M | 2.00 | 10.00 | 0.10 | 2.50 | GOAT / Pro | — |
 | Qwen 4 Max | 1M | 1.50 | 4.50 | 0.075 | 1.875 | Go / GOAT / Pro | 月额度低于常规新模型起计额度 |
+| Tencent Hy4.1 Flash | 1M | 0.07 | 0.281 | 0.003 | — | Go / GOAT / Pro | 月额度低于常规新模型起计额度 |
 | Tencent Hy4 Flash | 1M | 0.07 | 0.281 | 0.003 | — | Go / GOAT / Pro | 月额度低于常规新模型起计额度 |
 | Mistral 5 Flash | 1M | 0.21 | 0.60 | 0.025 | — | Go / GOAT / Pro | 按新模型起计额度 |
 | Mistral 5 Nano | 1M | 0.105 | 0.30 | 0.0125 | — | Go / GOAT / Pro | 按新模型起计额度 |
@@ -479,6 +480,7 @@
 | SubQ Savant 1.5 | 2,650 / 5,290 / 8,820 | 8,820 / 22,100 / 44,100 | 11,800 / 29,400 / 58,800 |
 | Claude Sonnet 5.6 | — | 238 / 595 / 1,190 | 476 / 1,190 / 2,380 |
 | Qwen 4 Max | 308 / 615 / 1,030 | 513 / 1,280 / 2,560 | 855 / 2,140 / 4,270 |
+| Tencent Hy4.1 Flash | 6,860 / 13,700 / 22,900 | 11,400 / 28,600 / 57,200 | 19,100 / 47,700 / 95,300 |
 | Tencent Hy4 Flash | 6,860 / 13,700 / 22,900 | 11,400 / 28,600 / 57,200 | 19,100 / 47,700 / 95,300 |
 | Mistral 5 Flash | 1,170 / 2,340 / 3,900 | 1,950 / 4,880 / 9,750 | 3,250 / 8,130 / 16,300 |
 | Mistral 5 Nano | 2,340 / 4,680 / 7,800 | 3,900 / 9,750 / 19,500 | 6,500 / 16,300 / 32,500 |
@@ -559,6 +561,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/24：Command Code 新增 **Tencent Hy4.1 Flash**（1M 上下文，Go、GOAT、Pro 三档一致提供）：token 价格（每 1M tokens，输入 / 输出 / 缓存读取）**\$0.07 / \$0.281 / \$0.003**（无缓存写入价），月额度 Go \$6 / GOAT \$15 / Pro \$25，预估请求数（5 小时 / 周 / 月）Go 6,860 / 13,700 / 22,900、GOAT 11,400 / 28,600 / 57,200、Pro 19,100 / 47,700 / 95,300；**DeepSeek V4.1 Flash Fast**（1M 上下文）更新至 1214 版本（显示为 **DeepSeek V4.1 Flash Fast 1214（latest）**），token 价格（每 1M tokens，输入 / 输出 / 缓存读取）\$0.16 / \$0.58 / \$0.016（无缓存写入价）、月额度 Go \$6 / GOAT \$45 / Pro \$55、预估请求数（5 小时 / 周 / 月）Go 1,720 / 3,450 / 5,750、GOAT 8,620 / 21,600 / 43,100、Pro 10,500 / 26,300 / 52,700 均未变。模型库由 121 款增至 **122 款**（Go 由 69 款增至 **70** 款、GOAT 由 88 款增至 **89** 款、Pro 由 107 款增至 **108** 款）；各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）与其余模型的 token 价格、月额度均未变
 
 - 2026/12/24：OpenCode Go 不再提供限时免费模型 **SubQ Savant 1.4 Free**；SubQ Savant 1.5 与 **SubQ Savant 1.4** 均不使用请求数据训练模型，数据保留 30 天，被标记为安全审查的内容可能保留更久
 
