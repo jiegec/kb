@@ -322,7 +322,6 @@
 | MiniMax M3.1 Flash | 20 | 80 | — |
 | Step 5 | 15 | 60 | — |
 | Iceman Contributor Free | 无限制 | 无限制 | 限时 |
-| SubQ Savant 1.4 Free | 免费 | 免费 | 限时免费、不消耗额度 |
 | Beam Contributor | 免费 | 免费 | 不消耗额度 |
 | GLM-5.3 | 200 | 400 | — |
 
@@ -365,7 +364,7 @@
     - 决策模型针对 `state` 回答结构化问题、不生成文本，接入点为 System One `https://opencode.ai/inference/go/systemone/v1/systemone`（OpenAI Decisions 格式为 `https://opencode.ai/inference/go/openai/v1/decisions`），输出均免费；每 1M tokens 输入 / 缓存读取 / 缓存写入：Jev 1.14（`jev-1.14`）\$0.042；Jev 1.16（`jev-1.16`）\$0.021（限时 5 折，原价 \$0.042，优惠截至 2026-12-31）；Gemini Decision 1（`gemini-decision-1`）\$0.10；GPT 6 Luna Decision（`gpt-6-luna-decision`）≤272K tokens 为 \$0.10 / \$0.01 / \$0.125，>272K tokens 为 \$0.20 / \$0.02 / \$0.25
     - 向量化模型接入 OpenAI Embeddings API `https://opencode.ai/inference/go/openai/v1/embeddings`，请求另支持 `dimensions` 与 `encoding_format`；每 1M 输入 tokens：text-embedding-3-small（`text-embedding-3-small`）\$0.02、Qwen3 Embedding 8B（`qwen3-embedding-8b`）\$0.01、Gemini Embedding 2（`gemini-embedding-2`）\$0.20
 - 客户端要求：请求需携带会话头 `x-opencode-session` 以便路由与提示缓存优化（决策模型与向量化模型除外）；官方列出已验证客户端（Hermes、Claude Code、Codex、ZCode、Pi、jcode、OpenClaw、Kilo Code CLI、MiMo Code，其中 OpenClaw 的浏览器登录需 2026.11.7 或更高版本，MiMo Code 需 v0.1.16 或更高版本）与已知有问题的客户端（DeepSeek Harness、GitHub Copilot Chat、Kimi Code）
-- 受限模型与隐私：默认阻止会在请求数据上训练的付费端点、允许区域为欧洲与美国，未保存隐私设置的工作区对中国区请求额外允许 Global；DeepSeek V4.1 Flash 1214 与 V4 Pro 需由 owner / admin 在 Settings › Privacy 的 Regions 中选 Global；Gemini 4 Argon 不使用请求数据训练，其请求数据为滥用监控保留最多 55 天（依据 Google Gemini API 条款），不受该开关限制；Beam Contributor 需开启「Allow paid endpoints that train on request data」，以允许使用提示词与补全结果训练模型换取免费，数据保留 30 天（依据 Reflection 服务条款）；Iceman Contributor Free 以允许使用提示词与补全结果改进模型换取限时免费，数据保留标注为 Not ZDR；LongCat 2.5 托管于中国，同样需在 Regions 中选 Global，Model training 为 Not used、数据保留 0 天；Hy4 flash 不用于训练（Model training 为 Not used）、数据保留 0 天；Kimi K3.2 Flash 数据保留 0 天；SubQ Savant 1.4 Free 不使用请求数据训练模型，但请求会被保留并可能由厂商审查以检测滥用（Data retention 标注为 Not ZDR）；Muse Ember 1.1 同样不用于训练（Model training 为 Not used），数据保留 30 天，可用地区限于 Meta 地理使用政策（Geographic Use Policy）允许的范围
+- 受限模型与隐私：默认阻止会在请求数据上训练的付费端点、允许区域为欧洲与美国，未保存隐私设置的工作区对中国区请求额外允许 Global；DeepSeek V4.1 Flash 1214 与 V4 Pro 需由 owner / admin 在 Settings › Privacy 的 Regions 中选 Global；Gemini 4 Argon 不使用请求数据训练，其请求数据为滥用监控保留最多 55 天（依据 Google Gemini API 条款），不受该开关限制；Beam Contributor 需开启「Allow paid endpoints that train on request data」，以允许使用提示词与补全结果训练模型换取免费，数据保留 30 天（依据 Reflection 服务条款）；Iceman Contributor Free 以允许使用提示词与补全结果改进模型换取限时免费，数据保留标注为 Not ZDR；LongCat 2.5 托管于中国，同样需在 Regions 中选 Global，Model training 为 Not used、数据保留 0 天；Hy4 flash 不用于训练（Model training 为 Not used）、数据保留 0 天；Kimi K3.2 Flash 数据保留 0 天；SubQ Savant 1.5 与 SubQ Savant 1.4 不使用请求数据训练模型，数据保留 30 天，被标记为安全审查的内容可能保留更久；Muse Ember 1.1 同样不用于训练（Model training 为 Not used），数据保留 30 天，可用地区限于 Meta 地理使用政策（Geographic Use Policy）允许的范围
 
 #### 阶跃星辰国际版 Coding Plan
 
@@ -560,6 +559,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/24：OpenCode Go 不再提供限时免费模型 **SubQ Savant 1.4 Free**；SubQ Savant 1.5 与 **SubQ Savant 1.4** 均不使用请求数据训练模型，数据保留 30 天，被标记为安全审查的内容可能保留更久
 
 - 2026/12/24：阿里云百炼通用模型目录大面积取消免费额度（各模型单价均未变）：qwen3.7-plus（当前能力等同于 qwen3.7-plus-2026-05-26）、qwen-vl-ocr（当前能力等同于 qwen-vl-ocr-2025-11-20）、glm-5.3（华北2（北京）/全球部署与国际部署）、MiniMax-M2.5、qwen3-livetranslate-flash、text-embedding-v4、qwen3-rerank、tongyi-intent-detect-v3、qwen-plus-character 的免费额度由 100 万 Token 改为「无」；qwen-mt-image、z-image-turbo 由 100 张改为「无」；wanx-sketch-to-image-lite、wanx-style-repaint-v1 由 500 张改为「无」；qwen3-asr-flash-filetrans、qwen3-asr-flash、qwen3-asr-flash-realtime、fun-asr 由 36,000 秒（10 小时）改为「无」；paraformer-v2、paraformer-8k-v2、paraformer-realtime-v2、paraformer-realtime-8k-v2 由每月 36,000 秒（10 小时）改为「无」；qwen3-tts-flash、qwen3-tts-flash-realtime（原为 2025 年 11 月 13 日 0 点后开通阿里云百炼赠送）由 1 万字符改为「无」，Sambert 由每主账号每模型每月 3 万字符改为「无」；happyhorse-1.1-t2v、happyhorse-1.1-i2v、happyhorse-1.1-r2v、happyhorse-1.0-video-edit 由 10 秒改为「无」，videoretalk 由 1800 秒（30 分钟）改为「无」，video-style-transform 由 600 秒改为「无」；text-embedding-async-v2 由 2000 万 Token 改为「无」。上述模型在所有地域均无免费额度。其余模型的单价与免费额度均未变；该调整属百炼通用模型目录的免费额度，百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、额度与支持模型名单均未变
 
