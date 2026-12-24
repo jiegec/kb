@@ -366,7 +366,7 @@
     - 决策模型针对 `state` 回答结构化问题、不生成文本，接入点为 System One `https://opencode.ai/inference/go/systemone/v1/systemone`（OpenAI Decisions 格式为 `https://opencode.ai/inference/go/openai/v1/decisions`），输出均免费；每 1M tokens 输入 / 缓存读取 / 缓存写入：Jev 1.14（`jev-1.14`）\$0.042；Jev 1.16（`jev-1.16`）\$0.021（限时 5 折，原价 \$0.042，优惠截至 2026-12-31）；Gemini Decision 1（`gemini-decision-1`）\$0.10；GPT 6 Luna Decision（`gpt-6-luna-decision`）≤272K tokens 为 \$0.10 / \$0.01 / \$0.125，>272K tokens 为 \$0.20 / \$0.02 / \$0.25
     - 向量化模型接入 OpenAI Embeddings API `https://opencode.ai/inference/go/openai/v1/embeddings`，请求另支持 `dimensions` 与 `encoding_format`；每 1M 输入 tokens：text-embedding-3-small（`text-embedding-3-small`）\$0.02、Qwen3 Embedding 8B（`qwen3-embedding-8b`）\$0.01、Gemini Embedding 2（`gemini-embedding-2`）\$0.20
 - 客户端要求：请求需携带会话头 `x-opencode-session` 以便路由与提示缓存优化（决策模型与向量化模型除外）；官方列出已验证客户端（Hermes、Claude Code、Codex、ZCode、Pi、jcode、OpenClaw、Kilo Code CLI、MiMo Code，其中 OpenClaw 的浏览器登录需 2026.11.7 或更高版本，MiMo Code 需 v0.1.16 或更高版本）与已知有问题的客户端（DeepSeek Harness、GitHub Copilot Chat、Kimi Code）
-- 受限模型与隐私：默认阻止会在请求数据上训练的付费端点、允许区域为欧洲与美国，未保存隐私设置的工作区对中国区请求额外允许 Global；DeepSeek V4.1 Flash 1214 与 V4 Pro 需由 owner / admin 在 Settings › Privacy 的 Regions 中选 Global；Gemini 4 Argon 不使用请求数据训练，其请求数据为滥用监控保留最多 55 天（依据 Google Gemini API 条款），不受该开关限制；Beam Contributor 需开启「Allow paid endpoints that train on request data」，以允许使用提示词与补全结果训练模型换取免费，数据保留 30 天（依据 Reflection 服务条款）；Iceman Contributor Free 以允许使用提示词与补全结果改进模型换取限时免费，数据保留标注为 Not ZDR；LongCat 2.5 托管于中国，同样需在 Regions 中选 Global，Model training 为 Not used、数据保留 0 天；Hy4 flash 不用于训练（Model training 为 Not used）、数据保留 0 天；Kimi K3.2 Flash 数据保留 0 天；SubQ Savant 1.5 与 SubQ Savant 1.4 不使用请求数据训练模型，数据保留 30 天，被标记为安全审查的内容可能保留更久；Muse Ember 1.1 同样不用于训练（Model training 为 Not used），数据保留 30 天，可用地区限于 Meta 地理使用政策（Geographic Use Policy）允许的范围
+- 受限模型与隐私：默认阻止会在请求数据上训练的付费端点、允许区域为欧洲与美国，未保存隐私设置的工作区对中国区请求额外允许 Global；DeepSeek V4.1 Flash 1214 与 V4 Pro 需由 owner / admin 在 Settings › Privacy 的 Regions 中选 Global；Gemini 4 Argon 不使用请求数据训练，其请求数据为滥用监控保留最多 55 天（依据 Google Gemini API 条款），不受该开关限制；Beam Contributor 需开启「Allow paid endpoints that train on request data」，以允许使用提示词与补全结果训练模型换取免费，数据保留 30 天（依据 Reflection 服务条款）；Iceman Contributor Free 以允许使用提示词与补全结果改进模型换取限时免费，数据保留标注为 Not ZDR；LongCat 2.5 托管于中国，同样需在 Regions 中选 Global，Model training 为 Not used、数据保留 0 天；Hy4.1 flash 不用于训练（Model training 为 Not used）、数据保留 0 天；Kimi K3.2 Flash 数据保留 0 天；SubQ Savant 1.5 与 SubQ Savant 1.4 不使用请求数据训练模型，数据保留 30 天，被标记为安全审查的内容可能保留更久；Muse Ember 1.1 同样不用于训练（Model training 为 Not used），数据保留 30 天，可用地区限于 Meta 地理使用政策（Geographic Use Policy）允许的范围
 
 #### 阶跃星辰国际版 Coding Plan
 
@@ -564,6 +564,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/24：OpenCode Go 的 **Hy4 flash** 更名为 **Hy4.1 flash**（Model training 为 Not used、数据保留 0 天）；三档套餐价格与其余模型的 token 价格、月额度均未变
 
 - 2026/12/24：阿里云百炼 Token Plan 个人版与团队版支持多个 API Key：个人版每个阿里云账号最多创建 5 个 API Key（1 个主 API Key 与最多 4 个副 API Key），团队版每个席位最多创建 5 个 API Key（管理员分配席位时自动生成主 API Key，可再创建最多 4 个副 API Key）；同一订阅或席位下的全部 API Key 共享 Credits 额度、调用模型时功能相同，用量按订阅或席位维度统计；主 API Key 支持编辑名称与描述、可单独重置但不可删除，副 API Key 支持编辑、重置与删除；每个 API Key 的重置或删除仅影响该 Key，新 Key 只在创建或重置后完整显示一次。个人版与团队版的档位、价格、额度、支持模型与其余计费规则均未变
 
