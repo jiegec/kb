@@ -514,7 +514,7 @@
 - 峰谷定价：空闲时段价格为高峰时段的一半；高峰时段为北京时间周一至周五 9:00–12:00、14:00–18:00
 - deepseek-flash（DeepSeek-V4.1-Flash-1214，1M 上下文，支持图像理解）：空闲时段输入命中缓存 0.02 / 输入未命中缓存 1 / 输出 4 RMB 每 1M tokens；高峰时段 0.04 / 2 / 8
 - deepseek-v4-pro（DeepSeek-V4-Pro-0813，1M 上下文，不支持图像理解）：空闲时段输入命中缓存 0.15 / 输入未命中缓存 4.5 / 输出 13.5 RMB 每 1M tokens；高峰时段 0.30 / 9.0 / 27.0
-- 联网搜索与抓取（Search、Fetch）：Search API（文字）与 Fetch API 均按每 1,000 次**成功请求** 5 元计费；调用模型时触发的服务端搜索与网页抓取，其工具调用本身不计费；工具返回的结果会拼接到模型上下文中参与推理，按模型 Token 用量计费，触发服务端搜索的接口为联网工具、Anthropic API 的 `web_search` 工具与 Responses API 的 `web_search` 工具
+- 联网搜索与抓取（Search、Fetch）：Search API（文本与图片搜索）与 Fetch API 均按每 1,000 次**成功请求** 5 元计费；调用模型时触发的服务端搜索与网页抓取，其工具调用本身不计费；工具返回的结果会拼接到模型上下文中参与推理，按模型 Token 用量计费，触发服务端搜索的接口为联网工具、Anthropic API 的 `web_search` 工具与 Responses API 的 `web_search` 工具
 - 文件解析与 OCR：文件解析、OCR API 每 1,000 页 1.5 元
 - 语音：语音合成（TTS）每 10,000 字符刊例价 3 元、限时 5 折 1.5 元；语音识别（ASR）每小时音频刊例价 0.78 元、限时 5 折 0.39 元
 
@@ -565,6 +565,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/26：DeepSeek 的 Search API 覆盖**文本与图片搜索**，仍按每 1,000 次**成功请求** 5 元计费；Fetch API 仍为每 1,000 次成功请求 5 元；调用模型时触发的服务端搜索与网页抓取工具调用本身不计费、结果按模型 Token 用量计费的规则，以及 deepseek-flash 与 deepseek-v4-pro 的模型单价、峰谷时段、文件解析与 OCR、语音价格均未变
 
 - 2026/12/26：商汤 SenseNova TokenPlan 新增 **SenseNova Decision**（`sensenova-decision`）多模态决策模型，支持模型由 5 款增至 **6 款**——SenseNova 6.9 Flash、SenseNova 6.8 Flash Lite、SenseNova U1.6 Lite、SenseNova Decision、DeepSeek V4.1 Flash、GLM-5.3；该模型面向 Agent 任务调度与业务自动化，支持文本与图像输入（暂不支持视频），可通过单次调用完成意图识别、质量评分、条件判断、图像理解与工具选择；两类积分池额度、扣减顺序与套餐规则均未变
 

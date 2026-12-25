@@ -514,7 +514,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 - Peak-valley pricing: off-peak prices are half of peak; peak hours are Monday to Friday 9:00–12:00 and 14:00–18:00 Beijing time
 - deepseek-flash (DeepSeek-V4.1-Flash-1214, 1M context, supports image understanding): off-peak cached input 0.02 / uncached input 1 / output 4 RMB per 1M tokens; peak 0.04 / 2 / 8
 - deepseek-v4-pro (DeepSeek-V4-Pro-0813, 1M context, no image understanding): off-peak cached input 0.15 / uncached input 4.5 / output 13.5 RMB per 1M tokens; peak 0.30 / 9.0 / 27.0
-- Web search and fetch (Search, Fetch): the Search API (text) and the Fetch API each cost 5 RMB per 1,000 **successful** requests; server-side search and page fetching triggered by model calls are not billed for the tool calls themselves; the results returned by the tools are appended to the model's context and charged as model token usage, with server-side search triggered through web tools, the Anthropic API `web_search` tool and the Responses API `web_search` tool
+- Web search and fetch (Search, Fetch): the Search API (text and image search) and the Fetch API each cost 5 RMB per 1,000 **successful** requests; server-side search and page fetching triggered by model calls are not billed for the tool calls themselves; the results returned by the tools are appended to the model's context and charged as model token usage, with server-side search triggered through web tools, the Anthropic API `web_search` tool and the Responses API `web_search` tool
 - Document parsing and OCR: document parsing and the OCR API cost 1.5 RMB per 1,000 pages
 - Speech: text-to-speech (TTS) costs 3 RMB per 10,000 characters (list price, 50% off for a limited time at 1.5 RMB); speech recognition (ASR) costs 0.78 RMB per hour of audio (list price, 50% off at 0.39 RMB)
 
@@ -565,6 +565,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/26: DeepSeek's Search API covers **text and image search** and still costs 5 RMB per 1,000 **successful** requests; the Fetch API also stays at 5 RMB per 1,000 successful requests; the rules that server-side search and page-fetch tool calls triggered by model calls are not billed themselves and their results are charged as model token usage, as well as the unit prices, peak/off-peak windows, document parsing and OCR and speech pricing of deepseek-flash and deepseek-v4-pro, are unchanged
 
 - 2026/12/26: SenseTime's SenseNova TokenPlan adds the multimodal decision model **SenseNova Decision** (`sensenova-decision`), taking the supported models from 5 to **6** — SenseNova 6.9 Flash, SenseNova 6.8 Flash Lite, SenseNova U1.6 Lite, SenseNova Decision, DeepSeek V4.1 Flash and GLM-5.3; the model targets agent task scheduling and business automation, accepts text and image input (video input is not supported yet), and can perform intent recognition, quality scoring, conditional judgment, image understanding and tool selection in a single call; both credit pools, the deduction order and the plan rules are unchanged
 
