@@ -565,6 +565,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 
 ## Update History
 
+- 2026/12/25: Alibaba Cloud Bailian adds the music generation model **HappyShrimp** (`happyshrimp-2.0`): input is not billed and output is billed per generated song regardless of duration; output costs **0.2 RMB per song** without reference audio and **0.4 RMB per song** with reference audio (additional reference audio tracks do not cost more); a successful task returns MP3 and WAV download links for the same song and is billed as one song; the model has no free quota and is offered only in China North 2 (Beijing). The tiers, prices, allowances and supported-model lists of Bailian's Token Plan Personal and Team editions and Coding Plan are unchanged
+
 - 2026/12/24: Tencent Cloud LLM Token Plan's **Hy4 flash** is renamed to **Hy4.1 flash** on the Personal Hy Token Plan and Personal Universal Token Plan (model ID remains `hy4-flash`); the tiers, prices, credit allowances and other supported models of both personal plans are unchanged, as are the Enterprise Professional Plan's model list and credit prices
 
 - 2026/12/24: OpenCode Go's **Hy4 flash** is renamed to **Hy4.1 flash** (Model training Not used, data retention 0 days); the three plan prices and every other model's token prices and monthly allowances are unchanged
