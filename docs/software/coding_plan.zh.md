@@ -381,8 +381,9 @@
 
 - 积分池（公测期权益）：通用积分池滚动 5 小时窗口上限 **120,000** 积分、滚动周窗口上限 **1,200,000** 积分；Flash-Lite 专属积分池为滚动 5 小时 60,000 积分、滚动周 600,000 积分
 - 扣减顺序：使用 Flash-Lite 时先扣专属积分，专属积分用尽后再扣通用积分（通用积分未耗尽即可继续使用 Flash-Lite）；使用其他模型只扣通用积分
-- 支持模型（5 款）：SenseNova 6.9 Flash、SenseNova 6.8 Flash Lite、SenseNova U1.6 Lite、DeepSeek V4.1 Flash（`deepseek-flash`，1214 版）、GLM-5.3
+- 支持模型（6 款）：SenseNova 6.9 Flash、SenseNova 6.8 Flash Lite、SenseNova U1.6 Lite、SenseNova Decision、DeepSeek V4.1 Flash（`deepseek-flash`，1214 版）、GLM-5.3
 - SenseNova U1.6 Lite（`sensenova-u1.6-lite`）：最新一代图片创作模型，强化美学表现与自然质感，增强图中文字自修正能力，支持文字描述与区域定位两种图片编辑方式；同步图片生成接口支持 2K / 4K 尺寸与 `self_correction` 参数
+- SenseNova Decision（`sensenova-decision`）：轻量级多模态决策模型，面向 Agent 任务调度与业务自动化，结合文本与图像信息提供决策依据；支持文本与图像输入（暂不支持视频），每次请求可提交 1–4 张静态 PNG / JPEG 图片，单图不超过 16 MiB、请求体不超过 32 MiB；通过单次调用完成意图识别、质量评分、条件判断、图像理解（含单图定位与多图对比）与工具选择，返回各选项概率与置信度，输出 Token 为 0
 - GLM-5.3（`glm-5.3`）：智谱新一代旗舰模型，面向大型代码库开发、终端操作、端到端项目与代码安全分析等复杂软件工程和 Agent 任务；1M 上下文，单次生成上限默认 65536、范围 1–131072，思考模式始终开启（`thinking.type` 仅接受 `enabled`，传入 `disabled` 会报错，`reasoning_effort` 可选 `low` / `high` / `max`），仅支持文本输入，`tool_choice` 支持 `required`
 - SenseNova 6.9 Flash（`sensenova-6.9-flash`）：1M 上下文，单次生成上限默认 65536、范围 1–393216，支持图像输入（JPG / JPEG / PNG / WebP，可传公网 URL 或 Base64 Data URL；URL 单张最大 128 MiB、Base64 单张最大 32 MiB、整次请求体最大 300 MiB）；思考模式默认开启，可通过 `thinking.type` 设为 `disabled` 或 `reasoning_effort` 设为 `none` 关闭，`reasoning_effort` 默认 `high`，可选 `low` / `high` / `max`（`minimal` 映射为 `low`，`medium`、`xhigh` 映射为 `high`），Responses 协议不支持传入 `thinking` 字段；日常任务推荐 SenseNova 6.8 Flash Lite，复杂长链路、专业交付与视觉理解任务推荐 SenseNova 6.9 Flash
 
@@ -564,6 +565,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/26：商汤 SenseNova TokenPlan 新增 **SenseNova Decision**（`sensenova-decision`）多模态决策模型，支持模型由 5 款增至 **6 款**——SenseNova 6.9 Flash、SenseNova 6.8 Flash Lite、SenseNova U1.6 Lite、SenseNova Decision、DeepSeek V4.1 Flash、GLM-5.3；该模型面向 Agent 任务调度与业务自动化，支持文本与图像输入（暂不支持视频），可通过单次调用完成意图识别、质量评分、条件判断、图像理解与工具选择；两类积分池额度、扣减顺序与套餐规则均未变
 
 - 2026/12/25：阿里云百炼 Token Plan 的月额度在续费后不立即恢复：当前订阅月尚未结束时，手动续费或自动续费只延长订阅有效期，月额度不会立即重置；即使本月额度已经用完，也要等到下一个订阅月开始才恢复，额度重置日期取决于订阅日期。个人版与团队版的档位、价格、额度、支持模型与其余计费规则均未变
 
