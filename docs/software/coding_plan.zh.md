@@ -288,7 +288,7 @@
 - DeepSeek V4.1 Flash 额度：每月 Credit 额度中，DeepSeek V4.1 Flash 的月度使用上限为套餐月度总额度的 10%；Step 系列模型与 DeepSeek V4.1 Flash 共用套餐总余额，调用 Step 系列模型不占用 DeepSeek 额度，当月 DeepSeek 额度用完后剩余余额仍可继续用于 Step 系列模型
 - 分时段扣减：调用 step-5 或 DeepSeek V4.1 Flash 时，高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，其余时间为低谷时段按常规扣减；DeepSeek V4.1 Flash 的高峰时段不含中国法定节假日，按低谷时段 API 单价与对应时段倍率折算为 Credit；部分历史订阅调用 step-5 时不受该规则约束，调用 DeepSeek V4.1 Flash 时所有 Credit 套餐均按高峰 2 倍、低谷 1 倍扣减
 - 加油包（仅向已订阅用户开放，有效期 30 天、与套餐有效期分别计算）：小油包 49 RMB / 400M Credit、大油包 99 RMB / 1600M Credit；套餐 Credit 与加油包 Credit 同时存在时优先扣减先到期的额度
-- 支持模型：国内版 15 款——step-5（面向 Agentic Work 的最新旗舰模型）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、StepAudio 3 Realtime、StepAudio 3 Chat、StepAudio 3 TTS、StepAudio 3 Gen、StepAudio 3 Music、StepAudio 3 ASR（`stepaudio-3-asr-max`、`stepaudio-3-asr`）、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr、DeepSeek V4.1 Flash（第三方推理模型，月度使用上限为套餐月度 Credit 的 10%）；国际版 7 款——step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr、DeepSeek V4.1 Flash（第三方推理模型，月度使用上限为套餐月度 Credit 的 10%），不含 stepaudio-2.5-realtime、stepaudio-2.5-chat；两版均不再提供 step-router-v1
+- 支持模型：国内版 15 款——step-5（面向 Agentic Work 的最新旗舰模型）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、StepAudio 3 Realtime、StepAudio 3 Chat、StepAudio 3 TTS、StepAudio 3 Gen、StepAudio 3 Music、StepAudio 3 ASR（`stepaudio-3-asr-max`、`stepaudio-3-asr`）、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr、DeepSeek V4.1 Flash（第三方推理模型，月度使用上限为套餐月度 Credit 的 10%）；国际版 13 款——step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、StepAudio 3 Realtime、StepAudio 3 Chat、StepAudio 3 TTS、StepAudio 3 Gen、StepAudio 3 Music、StepAudio 3 ASR Max、stepaudio-2.5-tts、stepaudio-2.5-asr、DeepSeek V4.1 Flash（第三方推理模型，月度使用上限为套餐月度 Credit 的 10%），不含 stepaudio-2.5-realtime、stepaudio-2.5-chat；两版均不再提供 step-router-v1
 
 #### 小米 MiMo Token Plan 个人版
 
@@ -372,7 +372,7 @@
 
 [文档](https://platform.stepfun.ai/docs/en/step-plan/overview)
 
-- 套餐与计费规则同阶跃星辰 Step Plan；支持模型见上（国际版 7 款）
+- 套餐与计费规则同阶跃星辰 Step Plan；支持模型见上（国际版 13 款）
 - 国际版档位与价格（USD 每月）：Flash Plus 13.99（1,600M Credit）、Flash Pro 29（8,000M）、Flash Max 59（20,000M）；季付 37.99 / 79 / 159、年付 129.99 / 289 / 589；Flash Plus 的月付 / 季付 / 年付由 9.99 / 26.99 / 95.99 上调；2026-12-24 之前购买的 Flash Plus 订阅的续费与重新购买适用单独规则
 
 #### 商汤 SenseNova TokenPlan
@@ -568,6 +568,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/29：阶跃星辰国际版 Step Plan 支持模型新增 **StepAudio 3** 系列 6 款——**StepAudio 3 Realtime**（双向语音对话）、**StepAudio 3 Chat**（语音输入与文本回复）、**StepAudio 3 TTS**（语音合成）、**StepAudio 3 Gen**（对话、音效与背景音乐）、**StepAudio 3 Music**（歌曲与器乐曲）、**StepAudio 3 ASR Max**（语音识别与文件转写）：国际版支持模型由 7 款增至 **13 款**，同时保留 stepaudio-2.5-tts、stepaudio-2.5-asr；国内版仍为 15 款；两版套餐档位与价格、季付与年付、加油包与额度扣减规则均未变
 
 - 2026/12/29：Kimi Code 的下线安排：**kimi-for-coding**（当前对应 **K2.8 Preview**）与 **kimi-for-coding-highspeed**（K2.7 Code 高速版）将于 **2027-01-12 20:00（UTC+8）** 下线，其中 `kimi-for-coding` 下线后该模型 ID 路由到 **K3.2 Flash**；`k3` 与 `k3-256k` 仍标注即将下线、具体下线时间未公布；可用模型 ID 仍为 7 个，各 ID 的会员档位要求、四档订阅价格（Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 元每月）与 API 价格均未变
 
