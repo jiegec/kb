@@ -473,7 +473,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 | Gemini 4 Carbon | 1M | 2.00 | 10.00 | 0.10 | — | Pro | Pro monthly credits 30 |
 | Gemini 4 Neon | 1M | 3.00 | 15.00 | 0.15 | — | Pro | — |
 | DeepSeek V4.1 Flash 1214 (latest) | 1M | 0.15 / 0.30 | 0.60 / 1.20 | 0.003 / 0.006 | — | Go / GOAT / Pro | Off-peak / peak; peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday |
-| DeepSeek V4.1 Flash Ultrafast | 1M | 1.20 | 4.80 | 0.024 | — | GOAT / Pro | Priced at several times DeepSeek V4.1 Flash, so it carries less credit than the plan's other models |
+| DeepSeek V4.1 Flash Ultrafast | 1M | 0.375 | 1.50 | 0.0075 | — | GOAT / Pro | Priced above DeepSeek V4.1 Flash, so it carries less credit than the plan's other models |
 
 - Estimated requests per model (5 hours / week / month):
 
@@ -506,7 +506,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 | Gemini 4 Carbon | — | — | 698 / 1,740 / 3,490 |
 | Gemini 4 Neon | — | — | 310 / 775 / 1,550 |
 | DeepSeek V4.1 Flash 1214 (latest) | 7,690 / 15,400 / 25,600 | 51,300 / 128,000 / 256,000 | 56,400 / 141,000 / 282,000 |
-| DeepSeek V4.1 Flash Ultrafast | — | 641 / 1,600 / 3,210 | 1,280 / 3,210 / 6,410 |
+| DeepSeek V4.1 Flash Ultrafast | — | 2,050 / 5,130 / 10,300 | 4,100 / 10,300 / 20,500 |
 
 - Zero data retention (ZDR): available on every model and enforced with `CMD_ZDR=1` (e.g. `CMD_ZDR=1 cmd`); models where ZDR is included carry no extra cost, while on the rest ZDR requests meter at the plan's default usage (Go: \$6) even when the model carries a boosted figure
 
@@ -568,6 +568,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/28: Command Code lowers the token prices of **DeepSeek V4.1 Flash Ultrafast** (1M context, GOAT and Pro only): per 1M tokens, input / output / cache read drop from \$1.20 / \$4.80 / \$0.024 to **\$0.375 / \$1.50 / \$0.0075** (no cache-write price); monthly credits stay at GOAT \$10 / Pro \$20, and estimated requests (5 hours / week / month) rise accordingly to **2,050 / 5,130 / 10,300** on GOAT and **4,100 / 10,300 / 20,500** on Pro. Plan prices (Go \$1, GOAT \$10, Pro \$20, Max \$100, MOAT \$10 per month), the model catalogue (122 models) and every other model's token prices and monthly credits are unchanged
 
 - 2026/12/28: Command Code adds **Kimi K3.2 Flash** (1M context, on Go, GOAT and Pro alike): token prices (per 1M tokens: input / output / cache read / cache write) **\$0.30 / \$1.20 / \$0.006 / \$0.30**, monthly credits Go **\$6** / GOAT **\$15** / Pro **\$25** (new-model starting credits), and estimated requests (5 hours / week / month) 2,310 / 4,620 / 7,690 on Go, 3,850 / 9,620 / 19,200 on GOAT and 6,410 / 16,000 / 32,100 on Pro. The model catalogue grows from 121 to **122 models** (Go from 69 to **70**, GOAT from 88 to **89** and Pro from 107 to **108**). Plan prices (Go \$1, GOAT \$10, Pro \$20, Max \$100, MOAT \$10 per month) and every other model's token prices and monthly credits are unchanged
 
