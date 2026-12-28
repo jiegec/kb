@@ -410,7 +410,7 @@
     - **Max**：\$100/月含 \$150 额度（叠加优惠最高 \$300 等效），约 385K 次请求；含开源与高级模型、API 访问、更高限速与优先支持
     - **MOAT**（官方称「AI 界的 Costco」）：\$10/月或每年 \$60，额度支付享折扣价、按量付费、无用量窗口；使用额度支付的请求最高比标价优惠 **70%**，当前热门折扣为 GLM-5.3 Flash 优惠 70%、DeepSeek V4.1 Flash 1214（latest）优惠 60%、GLM-5.3 优惠 60%；兼容 OpenAI 与 Anthropic 客户端，也可按标价购买额度
 - 限时免费模型：Glyph Cluster（256K 上下文，Go、GOAT、Pro、Max 各档位）、**Crux Alpha**（1M 上下文，Go、GOAT、Pro、Max 各档位，免费期截至 2027-01-05 00:00 UTC）、Flint 1.1（262K 上下文，Go、GOAT、Pro、Max 10×、Max 20× 五档一致提供）与 **Beam 1.0 Contributor**（1M 上下文，Go、GOAT、Pro 三档一致提供），免费期内每次请求计费 \$0、不消耗额度
-- 模型库款数：共 122 款，Go 列出 70 款、GOAT 89 款、Pro 108 款
+- 模型库款数：共 121 款，Go 列出 69 款、GOAT 88 款、Pro 107 款
 - 支持模型（部分）：taste-1（官方自研模型）、Ergo 1.0（1M 上下文）、GLM-5.4（1M 上下文，仅 GOAT 与 Pro 档）、DeepSeek V4.1 Flash 1214（latest）（1M 上下文）、DeepSeek V4.1 Flash Ultrafast（仅 GOAT 与 Pro 档）、DeepSeek V4.1 Flash Fast 1214（latest）、GLM-5.3 FlashX、GLM-5.2、Qwen 3.8 Omni Flash、Qwen 3.8 27B、Qwen 3.8 Max Prime、Qwen 3.7 Max、Qwen 3.7 Plus、Qwen 4 Max（1M 上下文）、Tencent Hy3、Tencent Hy4.1 Flash（1M 上下文）、Tencent Hy4 Flash（1M 上下文）、Tencent Hy4（1M 上下文）、MiMo V2.6 Flash / Pro / Pro UltraSpeed、Grok 4.7、Step 5（1M 上下文，仅 GOAT 与 Pro 档）、Muse Spark Open、GPT-6 Luna、GPT-6 Sol、GPT-6.1 Terra（1.1M 上下文，仅 Pro 档）、GPT-6.2 Sol（1.1M 上下文，仅 Pro 档）、Claude Haiku 5.5、Claude Sonnet 5.5、Claude Sonnet 5.6、Gemini 4 Argon、Gemini 4 Carbon（1M 上下文，仅 Pro 档）、Gemini 4 Neon（1M 上下文，仅 Pro 档）、Gemini Helium（1M 上下文，仅 GOAT 与 Pro 档）、Mistral Large 4、Mistral 5 Flash（1M 上下文）、Mistral 5 Nano（1M 上下文）、Jev（决策模型，仅可通过 headless `cmd -p` 与 API 使用）、Jev 1.14.0（决策模型，32K 上下文，与 Jev 同样仅可通过 headless `cmd -p` 与 API 使用）、Ling 3.1、Nemotron、Nemotron 3.5 Super VL、MiniMax M4（1M 上下文）、MiniMax M3.1 Flash、Ornith 1.5 122B、Muse Ember（1M 上下文）、Muse Ember 1.1（1M 上下文）、Inkling、Inkling 2 Small（1M 上下文）、Inkling 2 Mini（1M 上下文）、SubQ Snap 1.3（决策模型，393K 上下文，仅可通过 headless `cmd -p` 与 API 使用，不在 `/model` 中，仅 GOAT 与 Pro 档）、SubQ Savant 1.5（4.2M 上下文）、SubQ Savant 1.4（4.2M 上下文）、Flint 1.1（262K 上下文，限时免费）等
 - 各套餐月额度（按模型分配，单位美元）：
 
@@ -565,6 +565,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/28：Command Code 不再提供 **Kimi K2.6**（256K 上下文），Go、GOAT 与 Pro 三档均下线该模型；模型库由 122 款减至 **121 款**（Go 由 70 款减至 **69** 款、GOAT 由 89 款减至 **88** 款、Pro 由 108 款减至 **107** 款）。各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）与其余模型的 token 价格、月额度均未变
 
 - 2026/12/26：DeepSeek 的 Search API 覆盖**文本与图片搜索**，仍按每 1,000 次**成功请求** 5 元计费；Fetch API 仍为每 1,000 次成功请求 5 元；调用模型时触发的服务端搜索与网页抓取工具调用本身不计费、结果按模型 Token 用量计费的规则，以及 deepseek-flash 与 deepseek-v4-pro 的模型单价、峰谷时段、文件解析与 OCR、语音价格均未变
 
