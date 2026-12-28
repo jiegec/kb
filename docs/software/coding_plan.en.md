@@ -14,8 +14,8 @@
     - `k3.1-pro`: Moderato / Plus or above, with 1M context requiring Allegretto / Pro or above; thinking mode only, defaults to `high`, and rejects requests with thinking disabled
     - `k3.1-pro-highspeed`: Allegretto / Pro or above; output roughly 2–3× faster than `k3.1-pro`, drawing about 2× the allowance, up to 1M context
     - `k3`, `k3-256k`: Moderato / Plus or above (1M context requires Allegretto / Pro or above); marked as leaving Kimi Code Plan soon and still callable, with no concrete retirement time announced; Kimi advises moving sessions or configurations to `k3.1-pro` or another available model
-    - `kimi-for-coding` (K2.8 Preview): Andante / Plus or above; up to 1M context; `low` / `high` / `max` thinking levels
-    - `kimi-for-coding-highspeed` (K2.7 Code HighSpeed): Allegretto / Pro or above
+    - `kimi-for-coding`: currently K2.8 Preview, Andante / Plus or above; up to 1M context; `low` / `high` / `max` thinking levels; K2.8 Preview retires at 2027-01-12 20:00 (UTC+8), after which the model ID routes to K3.2 Flash
+    - `kimi-for-coding-highspeed` (K2.7 Code HighSpeed): Allegretto / Pro or above; retires at 2027-01-12 20:00 (UTC+8)
 - API endpoints (domestic / overseas): Anthropic-compatible `https://api.kimi.com/coding/` / `https://api.kimi.ai/coding/`; OpenAI-compatible (Chat Completions and Responses) `https://api.kimi.com/coding/v1` / `https://api.kimi.ai/coding/v1` (domestic Responses endpoint: `https://api.kimi.com/coding/v1/responses`); Kimi Open Platform `https://api.moonshot.cn/v1` / `https://api.moonshot.ai/v1`
 - API pricing (RMB per 1M tokens):
     - [K3](https://platform.kimi.com/docs/pricing/chat-k3): cached input 2, uncached input 20, output 100, 1M context
@@ -568,6 +568,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/29: Kimi Code retirement schedule: **kimi-for-coding** (currently mapping to **K2.8 Preview**) and **kimi-for-coding-highspeed** (K2.7 Code HighSpeed) retire at **2027-01-12 20:00 (UTC+8)**; after K2.8 Preview retires, the `kimi-for-coding` model ID routes to **K3.2 Flash**. `k3` and `k3-256k` are still marked as retiring soon with no concrete retirement time announced; the 7 usable model IDs, each ID's membership tier requirement, the four subscription prices (Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 RMB per month) and API prices are unchanged
 
 - 2026/12/28: StepFun's Step Plan (mainland edition) adds the **StepAudio 3** series of six models to its supported models — **StepAudio 3 Realtime** (next-generation end-to-end real-time speech dialogue model), **StepAudio 3 Chat** (next-generation speech dialogue model), **StepAudio 3 TTS** (next-generation expressive speech synthesis model), **StepAudio 3 Gen** (audio content creation and sound design model), **StepAudio 3 Music** (end-to-end music creation and arrangement model) and **StepAudio 3 ASR** (next-generation automatic speech recognition model, covering the two model IDs `stepaudio-3-asr-max` and `stepaudio-3-asr`): the mainland edition grows from 9 to **15 models**, while the international edition remains at 7; the plan tiers and prices (Plus 99 / Pro 199 / Max 399 RMB per month with 1,600M / 8,000M / 20,000M Credits), quarterly (269 / 539 / 1,129 RMB) and yearly (936 / 1,860 / 4,266 RMB) billing, booster packs, time-of-day deduction and credit deduction rules are unchanged
 
