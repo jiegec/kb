@@ -288,7 +288,7 @@
 - DeepSeek V4.1 Flash 额度：每月 Credit 额度中，DeepSeek V4.1 Flash 的月度使用上限为套餐月度总额度的 10%；Step 系列模型与 DeepSeek V4.1 Flash 共用套餐总余额，调用 Step 系列模型不占用 DeepSeek 额度，当月 DeepSeek 额度用完后剩余余额仍可继续用于 Step 系列模型
 - 分时段扣减：调用 step-5 或 DeepSeek V4.1 Flash 时，高峰时段（北京时间周一至周五 09:00–12:00、14:00–18:00）消耗的 Credit 为低谷时段的 2 倍，其余时间为低谷时段按常规扣减；DeepSeek V4.1 Flash 的高峰时段不含中国法定节假日，按低谷时段 API 单价与对应时段倍率折算为 Credit；部分历史订阅调用 step-5 时不受该规则约束，调用 DeepSeek V4.1 Flash 时所有 Credit 套餐均按高峰 2 倍、低谷 1 倍扣减
 - 加油包（仅向已订阅用户开放，有效期 30 天、与套餐有效期分别计算）：小油包 49 RMB / 400M Credit、大油包 99 RMB / 1600M Credit；套餐 Credit 与加油包 Credit 同时存在时优先扣减先到期的额度
-- 支持模型：国内版 9 款——step-5（面向 Agentic Work 的最新旗舰模型）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr、DeepSeek V4.1 Flash（第三方推理模型，月度使用上限为套餐月度 Credit 的 10%）；国际版 7 款——step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr、DeepSeek V4.1 Flash（第三方推理模型，月度使用上限为套餐月度 Credit 的 10%），不含 stepaudio-2.5-realtime、stepaudio-2.5-chat；两版均不再提供 step-router-v1
+- 支持模型：国内版 15 款——step-5（面向 Agentic Work 的最新旗舰模型）、step-3.7-flash、step-3.5-flash-2603、step-3.5-flash、StepAudio 3 Realtime、StepAudio 3 Chat、StepAudio 3 TTS、StepAudio 3 Gen、StepAudio 3 Music、StepAudio 3 ASR（`stepaudio-3-asr-max`、`stepaudio-3-asr`）、stepaudio-2.5-realtime、stepaudio-2.5-chat、stepaudio-2.5-tts、stepaudio-2.5-asr、DeepSeek V4.1 Flash（第三方推理模型，月度使用上限为套餐月度 Credit 的 10%）；国际版 7 款——step-5、step-3.7-flash、step-3.5-flash、step-3.5-flash-2603、stepaudio-2.5-tts、stepaudio-2.5-asr、DeepSeek V4.1 Flash（第三方推理模型，月度使用上限为套餐月度 Credit 的 10%），不含 stepaudio-2.5-realtime、stepaudio-2.5-chat；两版均不再提供 step-router-v1
 
 #### 小米 MiMo Token Plan 个人版
 
@@ -568,6 +568,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/28：阶跃星辰 Step Plan（国内版）支持模型新增 **StepAudio 3** 系列 6 款——**StepAudio 3 Realtime**（新一代端到端实时语音对话模型）、**StepAudio 3 Chat**（新一代语音对话模型）、**StepAudio 3 TTS**（新一代高表现力语音合成模型）、**StepAudio 3 Gen**（综合音频内容创作与声音设计模型）、**StepAudio 3 Music**（端到端音乐创作与编曲模型）、**StepAudio 3 ASR**（新一代自动语音识别模型，含 `stepaudio-3-asr-max` 与 `stepaudio-3-asr` 两个模型 ID）：国内版支持模型由 9 款增至 **15 款**，国际版仍为 7 款；套餐档位与价格（Plus 99 / Pro 199 / Max 399 元每月，1,600M / 8,000M / 20,000M Credit）、季付（269 / 539 / 1,129 元）与年付（936 / 1,860 / 4,266 元）、加油包、分时段扣减与额度扣减规则均未变
 
 - 2026/12/28：Command Code 下调 **DeepSeek V4.1 Flash Ultrafast**（1M 上下文，仅 GOAT 与 Pro 档）的 token 价格：每 1M tokens 输入 / 输出 / 缓存读取由 \$1.20 / \$4.80 / \$0.024 降至 **\$0.375 / \$1.50 / \$0.0075**（无缓存写入价）；月额度维持 GOAT \$10 / Pro \$20 不变，预估请求数（5 小时 / 周 / 月）相应增至 GOAT **2,050 / 5,130 / 10,300**、Pro **4,100 / 10,300 / 20,500**。各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）、模型库（122 款）与其余模型的 token 价格、月额度均未变
 
