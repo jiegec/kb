@@ -569,6 +569,8 @@
 
 ## 更新历史
 
+- 2026/12/29：阿里云百炼 **antdigital/ling-3.2-air**（Ling-蚂蚁数科部署，华北 2（北京））价格下调：输入由 2 元降至 **0.5 元**、输出由 6 元降至 **1.5 元**每百万 Token，无免费额度，上下文缓存命中仍按输入单价的 **20%** 计费；该模型仍不在百炼 Token Plan 个人版与团队版、Coding Plan 的支持模型中，上述套餐的档位、价格、额度与支持模型名单均未变
+
 - 2026/12/29：阶跃星辰国际版 Step Plan 支持模型新增 **StepAudio 3** 系列 6 款——**StepAudio 3 Realtime**（双向语音对话）、**StepAudio 3 Chat**（语音输入与文本回复）、**StepAudio 3 TTS**（语音合成）、**StepAudio 3 Gen**（对话、音效与背景音乐）、**StepAudio 3 Music**（歌曲与器乐曲）、**StepAudio 3 ASR Max**（语音识别与文件转写）：国际版支持模型由 7 款增至 **13 款**，同时保留 stepaudio-2.5-tts、stepaudio-2.5-asr；国内版仍为 15 款；两版套餐档位与价格、季付与年付、加油包与额度扣减规则均未变
 
 - 2026/12/29：Kimi Code 的下线安排：**kimi-for-coding**（当前对应 **K2.8 Preview**）与 **kimi-for-coding-highspeed**（K2.7 Code 高速版）将于 **2027-01-12 20:00（UTC+8）** 下线，其中 `kimi-for-coding` 下线后该模型 ID 路由到 **K3.2 Flash**；`k3` 与 `k3-256k` 仍标注即将下线、具体下线时间未公布；可用模型 ID 仍为 7 个，各 ID 的会员档位要求、四档订阅价格（Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 元每月）与 API 价格均未变
