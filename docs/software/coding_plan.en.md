@@ -473,7 +473,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 | Gemini 4 Carbon | 1M | 2.00 | 10.00 | 0.10 | — | Pro | Pro monthly credits 30 |
 | Gemini 4 Neon | 1M | 3.00 | 15.00 | 0.15 | — | Pro | — |
 | DeepSeek V4.1 Flash 1214 (latest) | 1M | 0.15 / 0.30 | 0.60 / 1.20 | 0.003 / 0.006 | — | Go / GOAT / Pro | Off-peak / peak; peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday |
-| DeepSeek V4.1 Flash Ultrafast | 1M | 0.375 | 1.50 | 0.0075 | — | GOAT / Pro | Priced above DeepSeek V4.1 Flash, so it carries less credit than the plan's other models |
+| DeepSeek V4.1 Flash Ultrafast | 1M | 1.20 | 4.80 | 0.024 | — | GOAT / Pro | Priced above DeepSeek V4.1 Flash, so it carries less credit than the plan's other models |
 
 - Estimated requests per model (5 hours / week / month):
 
@@ -506,7 +506,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 | Gemini 4 Carbon | — | — | 698 / 1,740 / 3,490 |
 | Gemini 4 Neon | — | — | 310 / 775 / 1,550 |
 | DeepSeek V4.1 Flash 1214 (latest) | 7,690 / 15,400 / 25,600 | 51,300 / 128,000 / 256,000 | 56,400 / 141,000 / 282,000 |
-| DeepSeek V4.1 Flash Ultrafast | — | 2,050 / 5,130 / 10,300 | 4,100 / 10,300 / 20,500 |
+| DeepSeek V4.1 Flash Ultrafast | — | 641 / 1,600 / 3,210 | 1,280 / 3,210 / 6,410 |
 
 - Zero data retention (ZDR): available on every model and enforced with `CMD_ZDR=1` (e.g. `CMD_ZDR=1 cmd`); models where ZDR is included carry no extra cost, while on the rest ZDR requests meter at the plan's default usage (Go: \$6) even when the model carries a boosted figure
 
@@ -568,6 +568,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/29: Command Code raises the token prices of **DeepSeek V4.1 Flash Ultrafast** (1M context, GOAT and Pro only): per 1M tokens, input / output / cache read rise from \$0.375 / \$1.50 / \$0.0075 to **\$1.20 / \$4.80 / \$0.024** (no cache-write price); monthly credits stay at GOAT \$10 / Pro \$20, and estimated requests (5 hours / week / month) drop accordingly to **641 / 1,600 / 3,210** on GOAT and **1,280 / 3,210 / 6,410** on Pro. Plan prices (Go \$1, GOAT \$10, Pro \$20, Max \$100, MOAT \$10 per month), the model catalogue (122 models) and every other model's token prices and monthly credits are unchanged
 
 - 2026/12/29: Alibaba Cloud Model Studio lowers the price of **antdigital/ling-3.2-air** (deployed by Ling / Ant Digital, China North 2 – Beijing): input drops from RMB 2 to **RMB 0.5** and output from RMB 6 to **RMB 1.5** per million tokens, with no free quota and cache hits still billed at **20%** of the input price; the model remains outside the supported models of Bailian Token Plan Personal/Team and Coding Plan, and those plans' tiers, prices, allowances and supported-model lists are unchanged
 
