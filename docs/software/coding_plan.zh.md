@@ -470,7 +470,7 @@
 | Muse Ember 1.1 | 1M | 0.07 | 0.35 | 0.002 | — | Go / GOAT / Pro | — |
 | GPT-6.1 Terra | 1.1M | 1.00 | 5.00 | 0.05 | 1.25 | Pro | — |
 | GPT-6.2 Sol | 1.1M | 2.00 | 10.00 | 0.10 | 2.50 | Pro | — |
-| Gemini 4 Carbon | 1M | 2.00 | 10.00 | 0.10 | — | Pro | 月额度 Pro 30 |
+| Gemini 4 Carbon | 1M | 4.00 | 20.00 | 0.20 | — | Pro | 月额度 Pro 30 |
 | Gemini 4 Neon | 1M | 3.00 | 15.00 | 0.15 | — | Pro | — |
 | DeepSeek V4.1 Flash 1214（latest） | 1M | 0.15 / 0.30 | 0.60 / 1.20 | 0.003 / 0.006 | — | Go / GOAT / Pro | 空闲 / 高峰；高峰为 UTC 周一至周五 01:00–04:00、06:00–10:00 |
 | DeepSeek V4.1 Flash Ultrafast | 1M | 1.20 | 4.80 | 0.024 | — | GOAT / Pro | 定价高于 DeepSeek V4.1 Flash，额度低于同档其他模型 |
@@ -503,7 +503,7 @@
 | Muse Ember 1.1 | 7,960 / 15,900 / 26,500 | 17,700 / 44,200 / 88,500 | 26,500 / 66,400 / 133,000 |
 | GPT-6.1 Terra | — | — | 976 / 2,440 / 4,880 |
 | GPT-6.2 Sol | — | — | 488 / 1,220 / 2,440 |
-| Gemini 4 Carbon | — | — | 698 / 1,740 / 3,490 |
+| Gemini 4 Carbon | — | — | 349 / 872 / 1,740 |
 | Gemini 4 Neon | — | — | 310 / 775 / 1,550 |
 | DeepSeek V4.1 Flash 1214（latest） | 7,690 / 15,400 / 25,600 | 51,300 / 128,000 / 256,000 | 56,400 / 141,000 / 282,000 |
 | DeepSeek V4.1 Flash Ultrafast | — | 641 / 1,600 / 3,210 | 1,280 / 3,210 / 6,410 |
@@ -568,6 +568,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/29：Command Code 上调 **Gemini 4 Carbon** 与 **Gemini 4 Argon**（均 1M 上下文，仅 Pro 档）的 token 价格：每 1M tokens 输入 / 输出 / 缓存读取由 \$2.00 / \$10.00 / \$0.10 升至 **\$4.00 / \$20.00 / \$0.20**（无缓存写入价）；月额度维持 Gemini 4 Carbon Pro \$30、Gemini 4 Argon Pro \$20 不变，Gemini 4 Carbon 预估请求数（5 小时 / 周 / 月）由 698 / 1,740 / 3,490 降至 **349 / 872 / 1,740**，Gemini 4 Argon 由 465 / 1,160 / 2,330 降至 **233 / 581 / 1,160**。各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）、模型库（122 款）与其余模型的 token 价格、月额度均未变
 
 - 2026/12/29：Kimi Code 的 **kimi-for-coding**（K2.8 Preview）与 **kimi-for-coding-highspeed**（K2.7 Code 高速版）将于 **2027-01-12** 下线；`kimi-for-coding` 下线后不再路由到 **K3.2 Flash**；可用模型 ID 仍为 7 个，各 ID 的会员档位要求、`k3` 与 `k3-256k` 的即将下线标注、四档订阅价格（Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 元每月）与 API 价格均未变
 

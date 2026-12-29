@@ -470,7 +470,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 | Muse Ember 1.1 | 1M | 0.07 | 0.35 | 0.002 | — | Go / GOAT / Pro | — |
 | GPT-6.1 Terra | 1.1M | 1.00 | 5.00 | 0.05 | 1.25 | Pro | — |
 | GPT-6.2 Sol | 1.1M | 2.00 | 10.00 | 0.10 | 2.50 | Pro | — |
-| Gemini 4 Carbon | 1M | 2.00 | 10.00 | 0.10 | — | Pro | Pro monthly credits 30 |
+| Gemini 4 Carbon | 1M | 4.00 | 20.00 | 0.20 | — | Pro | Pro monthly credits 30 |
 | Gemini 4 Neon | 1M | 3.00 | 15.00 | 0.15 | — | Pro | — |
 | DeepSeek V4.1 Flash 1214 (latest) | 1M | 0.15 / 0.30 | 0.60 / 1.20 | 0.003 / 0.006 | — | Go / GOAT / Pro | Off-peak / peak; peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday |
 | DeepSeek V4.1 Flash Ultrafast | 1M | 1.20 | 4.80 | 0.024 | — | GOAT / Pro | Priced above DeepSeek V4.1 Flash, so it carries less credit than the plan's other models |
@@ -503,7 +503,7 @@ Range explanation: maximum tokens assumes all usage in off-peak hours at 0.5× p
 | Muse Ember 1.1 | 7,960 / 15,900 / 26,500 | 17,700 / 44,200 / 88,500 | 26,500 / 66,400 / 133,000 |
 | GPT-6.1 Terra | — | — | 976 / 2,440 / 4,880 |
 | GPT-6.2 Sol | — | — | 488 / 1,220 / 2,440 |
-| Gemini 4 Carbon | — | — | 698 / 1,740 / 3,490 |
+| Gemini 4 Carbon | — | — | 349 / 872 / 1,740 |
 | Gemini 4 Neon | — | — | 310 / 775 / 1,550 |
 | DeepSeek V4.1 Flash 1214 (latest) | 7,690 / 15,400 / 25,600 | 51,300 / 128,000 / 256,000 | 56,400 / 141,000 / 282,000 |
 | DeepSeek V4.1 Flash Ultrafast | — | 641 / 1,600 / 3,210 | 1,280 / 3,210 / 6,410 |
@@ -568,6 +568,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/29: Command Code raises the token prices of **Gemini 4 Carbon** and **Gemini 4 Argon** (both 1M context, Pro only): per 1M tokens, input / output / cache read rise from \$2.00 / \$10.00 / \$0.10 to **\$4.00 / \$20.00 / \$0.20** (no cache-write price); monthly credits stay at \$30 for Gemini 4 Carbon and \$20 for Gemini 4 Argon on Pro, and estimated requests (5 hours / week / month) drop from 698 / 1,740 / 3,490 to **349 / 872 / 1,740** for Gemini 4 Carbon and from 465 / 1,160 / 2,330 to **233 / 581 / 1,160** for Gemini 4 Argon. Plan prices (Go \$1, GOAT \$10, Pro \$20, Max \$100, MOAT \$10 per month), the model catalogue (122 models) and every other model's token prices and monthly credits are unchanged
 
 - 2026/12/29: Kimi Code's **kimi-for-coding** (K2.8 Preview) and **kimi-for-coding-highspeed** (K2.7 Code HighSpeed) retire on **2027-01-12**; `kimi-for-coding` no longer routes to **K3.2 Flash** after retirement; the 7 usable model IDs, each ID's membership tier requirement, the retirement-soon labels on `k3` and `k3-256k`, the four subscription prices (Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 RMB per month) and API prices are unchanged
 
