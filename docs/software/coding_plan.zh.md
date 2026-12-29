@@ -569,6 +569,8 @@
 
 ## 更新历史
 
+- 2026/12/29：火山方舟新增 **Kimi-K3.2-Flash** 的快照 `kimi-k3-2-flash-261221`（1024K 上下文 / 1024K 最大输出，支持深度思考、文本生成、多模态理解、工具调用与结构化输出，最大 RPM 3000 / TPM 5,000,000、最大并发 5（每 1M TPM），提供 Responses、Chat 与 Messages API 及隐式、显式缓存），列入文本生成推荐模型；`kimi-k3-1-pro-261024` 由推荐模型移入更多模型，仍可调用。Coding Plan 与 Agent Plan 的档位、价格、支持模型名单与抵扣系数均未变
+
 - 2026/12/29：Command Code 上调 **Gemini 4 Carbon** 与 **Gemini 4 Argon**（均 1M 上下文，仅 Pro 档）的 token 价格：每 1M tokens 输入 / 输出 / 缓存读取由 \$2.00 / \$10.00 / \$0.10 升至 **\$4.00 / \$20.00 / \$0.20**（无缓存写入价）；月额度维持 Gemini 4 Carbon Pro \$30、Gemini 4 Argon Pro \$20 不变，Gemini 4 Carbon 预估请求数（5 小时 / 周 / 月）由 698 / 1,740 / 3,490 降至 **349 / 872 / 1,740**，Gemini 4 Argon 由 465 / 1,160 / 2,330 降至 **233 / 581 / 1,160**。各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）、模型库（122 款）与其余模型的 token 价格、月额度均未变
 
 - 2026/12/29：Kimi Code 的 **kimi-for-coding**（K2.8 Preview）与 **kimi-for-coding-highspeed**（K2.7 Code 高速版）将于 **2027-01-12** 下线；`kimi-for-coding` 下线后不再路由到 **K3.2 Flash**；可用模型 ID 仍为 7 个，各 ID 的会员档位要求、`k3` 与 `k3-256k` 的即将下线标注、四档订阅价格（Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 元每月）与 API 价格均未变
