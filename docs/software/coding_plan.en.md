@@ -14,8 +14,8 @@
     - `k3.1-pro`: Moderato / Plus or above, with 1M context requiring Allegretto / Pro or above; thinking mode only, defaults to `high`, and rejects requests with thinking disabled
     - `k3.1-pro-highspeed`: Allegretto / Pro or above; output roughly 2–3× faster than `k3.1-pro`, drawing about 2× the allowance, up to 1M context
     - `k3`, `k3-256k`: Moderato / Plus or above (1M context requires Allegretto / Pro or above); marked as leaving Kimi Code Plan soon and still callable, with no concrete retirement time announced; Kimi advises moving sessions or configurations to `k3.1-pro` or another available model
-    - `kimi-for-coding`: currently K2.8 Preview, Andante / Plus or above; up to 1M context; `low` / `high` / `max` thinking levels; K2.8 Preview retires at 2027-01-12 20:00 (UTC+8), after which the model ID routes to K3.2 Flash
-    - `kimi-for-coding-highspeed` (K2.7 Code HighSpeed): Allegretto / Pro or above; retires at 2027-01-12 20:00 (UTC+8)
+    - `kimi-for-coding` (K2.8 Preview): Andante / Plus or above; up to 1M context; `low` / `high` / `max` thinking levels; retires on 2027-01-12
+    - `kimi-for-coding-highspeed` (K2.7 Code HighSpeed): Allegretto / Pro or above; retires on 2027-01-12
 - API endpoints (domestic / overseas): Anthropic-compatible `https://api.kimi.com/coding/` / `https://api.kimi.ai/coding/`; OpenAI-compatible (Chat Completions and Responses) `https://api.kimi.com/coding/v1` / `https://api.kimi.ai/coding/v1` (domestic Responses endpoint: `https://api.kimi.com/coding/v1/responses`); Kimi Open Platform `https://api.moonshot.cn/v1` / `https://api.moonshot.ai/v1`
 - API pricing (RMB per 1M tokens):
     - [K3](https://platform.kimi.com/docs/pricing/chat-k3): cached input 2, uncached input 20, output 100, 1M context
@@ -568,6 +568,8 @@ One prompt typically corresponds to multiple requests, each carrying many input 
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B       | 17B                   | Y      |
 
 ## Update History
+
+- 2026/12/29: Kimi Code's **kimi-for-coding** (K2.8 Preview) and **kimi-for-coding-highspeed** (K2.7 Code HighSpeed) retire on **2027-01-12**; `kimi-for-coding` no longer routes to **K3.2 Flash** after retirement; the 7 usable model IDs, each ID's membership tier requirement, the retirement-soon labels on `k3` and `k3-256k`, the four subscription prices (Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 RMB per month) and API prices are unchanged
 
 - 2026/12/29: Command Code raises the token prices of **DeepSeek V4.1 Flash Ultrafast** (1M context, GOAT and Pro only): per 1M tokens, input / output / cache read rise from \$0.375 / \$1.50 / \$0.0075 to **\$1.20 / \$4.80 / \$0.024** (no cache-write price); monthly credits stay at GOAT \$10 / Pro \$20, and estimated requests (5 hours / week / month) drop accordingly to **641 / 1,600 / 3,210** on GOAT and **1,280 / 3,210 / 6,410** on Pro. Plan prices (Go \$1, GOAT \$10, Pro \$20, Max \$100, MOAT \$10 per month), the model catalogue (122 models) and every other model's token prices and monthly credits are unchanged
 

@@ -14,8 +14,8 @@
     - `k3.1-pro`：Moderato / Plus 及以上会员，1M 上下文需 Allegretto / Pro 及以上会员；仅支持思考模式，默认 `high`，关闭思考的请求会被拒绝
     - `k3.1-pro-highspeed`：Allegretto / Pro 及以上会员；输出速度约为 `k3.1-pro` 的 2–3 倍，额度消耗约为 2 倍，支持最高 1M 上下文
     - `k3`、`k3-256k`：Moderato / Plus 及以上会员（1M 上下文需 Allegretto / Pro 及以上会员）；即将从 Kimi Code Plan 下线，当前仍可调用，具体下线时间未公布；官方建议将会话或配置切换至 `k3.1-pro` 或其他可用模型
-    - `kimi-for-coding`：当前为 K2.8 Preview，Andante / Plus 及以上会员；最高 1M 上下文；支持 `low` / `high` / `max` 三档思考强度；K2.8 Preview 将于 2027-01-12 20:00（UTC+8）下线，此后该模型 ID 路由到 K3.2 Flash
-    - `kimi-for-coding-highspeed`（K2.7 Code 高速版）：Allegretto / Pro 及以上会员；将于 2027-01-12 20:00（UTC+8）下线
+    - `kimi-for-coding`（K2.8 Preview）：Andante / Plus 及以上会员；最高 1M 上下文；支持 `low` / `high` / `max` 三档思考强度；将于 2027-01-12 下线
+    - `kimi-for-coding-highspeed`（K2.7 Code 高速版）：Allegretto / Pro 及以上会员；将于 2027-01-12 下线
 - API 接入点（国内 / 海外）：Anthropic 兼容 `https://api.kimi.com/coding/` / `https://api.kimi.ai/coding/`；OpenAI 兼容（Chat Completions 与 Responses）`https://api.kimi.com/coding/v1` / `https://api.kimi.ai/coding/v1`（Responses 国内接入点：`https://api.kimi.com/coding/v1/responses`）；Kimi 开放平台 `https://api.moonshot.cn/v1` / `https://api.moonshot.ai/v1`
 - API 价格（RMB 每 1M tokens）：
     - [K3](https://platform.kimi.com/docs/pricing/chat-k3)：输入命中缓存 2、输入未命中缓存 20、输出 100，1M 上下文
@@ -568,6 +568,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/29：Kimi Code 的 **kimi-for-coding**（K2.8 Preview）与 **kimi-for-coding-highspeed**（K2.7 Code 高速版）将于 **2027-01-12** 下线；`kimi-for-coding` 下线后不再路由到 **K3.2 Flash**；可用模型 ID 仍为 7 个，各 ID 的会员档位要求、`k3` 与 `k3-256k` 的即将下线标注、四档订阅价格（Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 元每月）与 API 价格均未变
 
 - 2026/12/29：Command Code 上调 **DeepSeek V4.1 Flash Ultrafast**（1M 上下文，仅 GOAT 与 Pro 档）的 token 价格：每 1M tokens 输入 / 输出 / 缓存读取由 \$0.375 / \$1.50 / \$0.0075 升至 **\$1.20 / \$4.80 / \$0.024**（无缓存写入价）；月额度维持 GOAT \$10 / Pro \$20 不变，预估请求数（5 小时 / 周 / 月）相应降至 GOAT **641 / 1,600 / 3,210**、Pro **1,280 / 3,210 / 6,410**。各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）、模型库（122 款）与其余模型的 token 价格、月额度均未变
 
