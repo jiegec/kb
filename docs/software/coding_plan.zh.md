@@ -187,7 +187,7 @@
 ##### 支持模型
 
 - 个人版与团队版共同支持：auto、qwen4-max、qwen4-35b-a3b、qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.6-flash、qwen-image-3.0-pro、qwen-audio-3.0-tts-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-asr-flash、wan2.7-image、wan2.7-image-pro、wan3.0-video、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、glm-5.4、glm-5.3、glm-5.2、happyhorse-1.1-i2v、happyhorse-1.1-t2v、happyhorse-1.1-r2v、happywan、decision-model
-- 团队版额外支持：qwen3.6-plus、qwen-image-2.0、qwen-image-2.0-pro、kimi-k3.1-pro、kimi-k2.7-code、kimi-k2.6、kimi-k2.5、glm-5.1、glm-5、MiniMax-M2.5
+- 团队版额外支持：qwen3.6-plus、qwen-image-2.0、qwen-image-2.0-pro、kimi-k3.1-pro、kimi-k2.7-code（2027-01-01 下线）、kimi-k2.6（2027-01-01 下线）、kimi-k2.5、glm-5.1、glm-5、MiniMax-M2.5（2027-01-01 下线）
 
 ##### 模型价格与规格（个人版与团队版共用）
 
@@ -573,6 +573,8 @@
 ## 更新历史
 
 - 2026/12/30：火山方舟 **Agent Plan 个人版**新增语音模型 **doubao-seed-audio-1.5**（支持文本、图片、音频、视频输入），Large、Max 两档提供，Small、Medium 不支持；AFP 抵扣系数按任务类型区分——文生音频 500 AFP/分钟、多模态参考生音频（输入不含视频）500 AFP/分钟、多模态参考生音频（输入包含视频）3000 AFP/分钟、视频翻配 2000 AFP/分钟、音频分轨 175 AFP/分钟；多模态参考生音频与视频翻配按输出音频时长（分钟）× 抵扣系数计算，音频分轨按音轨数 × 单条音轨时长 × 抵扣系数计算。四档套餐的档位、价格与 AFP 额度，其余模型的抵扣系数与模型库，以及 Coding Plan 的档位、价格和支持模型名单均未变
+
+- 2026/12/30：阿里云百炼的月之暗面直供模型 **kimi/kimi-k2.6**、**kimi/kimi-k2.7-code**、**kimi/kimi-k2.7-code-highspeed** 与稀宇科技直供模型 **MiniMax/MiniMax-M2.7**、**MiniMax/MiniMax-M2.5**、**MiniMax/MiniMax-M2.1** 将于 **2027-01-01** 下线，官方建议提前切换至 **Kimi-K3.2** 或 **MiniMax-M4** 及其他模型；百炼 Token Plan 团队版支持模型中的 kimi-k2.7-code、kimi-k2.6 与 MiniMax-M2.5 同步标注下线日期。百炼 Token Plan 个人版与团队版、Coding Plan 的档位、价格、Credits 额度与支持模型名单均未变
 
 - 2026/12/30：商汤 SenseNova TokenPlan 公布订阅与续费规则：付费套餐权益一经生效不支持退款（无论是否已使用额度、是否开票）；付费套餐默认开启自动续费，可随时在控制台关闭，关闭后本期权益可用至到期、到期回到 Free；连续订阅按首次下单时锁定的价格计费（涨价沿用原价、降价按新低价），关闭自动续费后重新开通按当时价格计费；升级只需补缴新旧套餐价差（已用积分不影响差价，目标档位售罄或下架时暂不可升级），升级成功后新档位模型权限与额度立即生效、新的计费周期自升级支付时起算；每个积分池的 5 小时限额与周限额同时生效，月订阅按自然月计算到期时间，续费成功后有效期顺延，每期未用完的套餐积分不结转、新周期按套餐额度重新计算。积分池额度（通用池滚动 5 小时 120,000 / 滚动周 1,200,000，Flash-Lite 专属池 60,000 / 600,000）、扣减顺序、支持模型（6 款）与模型规格均未变
 
