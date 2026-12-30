@@ -119,7 +119,7 @@
 
 [文档](https://www.volcengine.com/docs/82379/2366394)
 
-- Agent 燃料值（AFP）：文本/向量模型 =（输入 token × 输入抵扣系数 + 输出 token × 输出抵扣系数）/ 10000；视频模型 = tokens / 10000 × 系数；图片模型 = ∑（计费输入图张数 × 对应输入图抵扣系数）+ ∑（成功生成的输出图张数 × 对应输出图抵扣系数）。抵扣系数由模型统一决定，不随输入长度变化
+- Agent 燃料值（AFP）：文本/向量模型 =（输入 token × 输入抵扣系数 + 输出 token × 输出抵扣系数）/ 10000；视频模型 = tokens / 10000 × 系数；图片模型 = ∑（计费输入图张数 × 对应输入图抵扣系数）+ ∑（成功生成的输出图张数 × 对应输出图抵扣系数）；语音模型：doubao-seed-audio-1.5 的多模态参考生音频与视频翻配按输出音频时长（分钟）× 抵扣系数计算、音频分轨按音轨数 × 单条音轨时长 × 抵扣系数计算，doubao-seed-tts-2.0 按文本字符数 / 10,000 × 抵扣系数计算，doubao-seed-asr-2.0 按语音文件时长（小时）× 抵扣系数计算。抵扣系数由模型统一决定，不随输入长度变化
 - 各模型抵扣系数（输入 / 输出相同）：
 
 | 模型 | 抵扣系数 | 说明 |
@@ -143,6 +143,8 @@
 | kimi-k3.1-pro | 7 | 限时 3.5（5 折） |
 | doubao-embedding-vision | 0.5 | — |
 
+- 语音模型抵扣系数：doubao-seed-audio-1.5（Large、Max 支持，支持文本、图片、音频、视频输入）——文生音频 500 AFP/分钟、多模态参考生音频（输入不含视频）500 AFP/分钟、多模态参考生音频（输入包含视频）3000 AFP/分钟、视频翻配 2000 AFP/分钟、音频分轨 175 AFP/分钟；doubao-seed-tts-2.0 为 1350 AFP/万字符、doubao-seed-asr-2.0 为 450 AFP/小时
+
 - 档位（AFP；RMB 每月）：
 
 | 档位 | 月费 | 5 小时 | 每周 | 每月 | 每日 |
@@ -154,7 +156,7 @@
 
 - 限制规则：图片、视频、语音模型与 Harness 无 5 小时与周限制，仅受日额度与月额度限制，日额度为月额度的一半
 - 全套餐支持：doubao-seed-2.2-turbo（1024K 上下文 / 256K 输出，支持文本、图片、视频、音频输入）、coze-2.2-turbo（1024K 上下文 / 256K 输出，支持文本、图片、视频、音频输入）、kimi-k3.2-flash（1049K 上下文 / 1024K 输出，支持文本、图片、视频输入）、doubao-seed-2.1-pro、doubao-seed-2.1-lite、doubao-seed-2.0-mini、deepseek-v4-flash（即将下线）、deepseek-v3.2、glm-5.3（即将下线）、glm-5.3-flash、glm-5.4（1024K 上下文 / 128K 输出）、minimax-m4（1049K 上下文 / 256K 输出，支持文本与图片输入）、kimi-k2.8-preview（即将下线）、kimi-k3.1-pro、deepseek-v4-pro、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-economy（已更新至 1214 版本）、doubao-embedding-vision、doubao-seedream-5-0-pro（图片生成，输出图单图生成 ≤2.61M 像素 150 AFP/张、>2.61M 像素 300 AFP/张，图层拆分 75 / 150 AFP/张；输入图第一张免费、第二张起 10 AFP/张）、doubao-seedream-5.0-flash（图片生成，输出图 60 AFP/张、输入图不计）、doubao-seedream-5.5（图片生成，输入图 25 AFP/张，输出图 ≤2.61M 像素 65 AFP/张、2.61M～4.63M 像素 115 AFP/张、4.63M～8.30M 像素 260 AFP/张）、doubao-seed-tts-2.0、doubao-seed-asr-2.0
-- Large 以上额外支持：doubao-seedance-2.0、doubao-seedance-2.0-fast、doubao-seedance-2.0-mini、doubao-seedance-2.5、doubao-seedance-2.5-flash（输出 480p / 720p，抵扣系数输入含视频 140、输入不含视频 230）
+- Large 以上额外支持：doubao-seed-audio-1.5（语音模型，支持文本、图片、音频、视频输入）、doubao-seedance-2.0、doubao-seedance-2.0-fast、doubao-seedance-2.0-mini、doubao-seedance-2.5、doubao-seedance-2.5-flash（输出 480p / 720p，抵扣系数输入含视频 140、输入不含视频 230）
 - Harness：含豆包搜索、Agent 进化、AI Native 应用开发底座、Agent 记忆等（Coding Plan 不含 Harness）；豆包搜索每账号每月 500 次免费调用、用尽后每次 5 AFP，Agent 进化前 50 个文件免费
 
 #### 阿里云百炼 Token Plan
@@ -569,6 +571,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/30：火山方舟 **Agent Plan 个人版**新增语音模型 **doubao-seed-audio-1.5**（支持文本、图片、音频、视频输入），Large、Max 两档提供，Small、Medium 不支持；AFP 抵扣系数按任务类型区分——文生音频 500 AFP/分钟、多模态参考生音频（输入不含视频）500 AFP/分钟、多模态参考生音频（输入包含视频）3000 AFP/分钟、视频翻配 2000 AFP/分钟、音频分轨 175 AFP/分钟；多模态参考生音频与视频翻配按输出音频时长（分钟）× 抵扣系数计算，音频分轨按音轨数 × 单条音轨时长 × 抵扣系数计算。四档套餐的档位、价格与 AFP 额度，其余模型的抵扣系数与模型库，以及 Coding Plan 的档位、价格和支持模型名单均未变
 
 - 2026/12/30：商汤 SenseNova TokenPlan 公布订阅与续费规则：付费套餐权益一经生效不支持退款（无论是否已使用额度、是否开票）；付费套餐默认开启自动续费，可随时在控制台关闭，关闭后本期权益可用至到期、到期回到 Free；连续订阅按首次下单时锁定的价格计费（涨价沿用原价、降价按新低价），关闭自动续费后重新开通按当时价格计费；升级只需补缴新旧套餐价差（已用积分不影响差价，目标档位售罄或下架时暂不可升级），升级成功后新档位模型权限与额度立即生效、新的计费周期自升级支付时起算；每个积分池的 5 小时限额与周限额同时生效，月订阅按自然月计算到期时间，续费成功后有效期顺延，每期未用完的套餐积分不结转、新周期按套餐额度重新计算。积分池额度（通用池滚动 5 小时 120,000 / 滚动周 1,200,000，Flash-Lite 专属池 60,000 / 600,000）、扣减顺序、支持模型（6 款）与模型规格均未变
 
