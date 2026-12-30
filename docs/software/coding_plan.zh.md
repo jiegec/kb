@@ -186,7 +186,7 @@
 - 地域：仅支持**华北2（北京）**地域；如需从海外调用须自行确认符合当地法律法规要求
 ##### 支持模型
 
-- 个人版与团队版共同支持：auto、qwen4-max、qwen4-35b-a3b、qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.6-flash、qwen-image-3.0-pro、qwen-audio-3.0-tts-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-asr-flash、wan2.7-image、wan2.7-image-pro、wan3.0-video、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、glm-5.4、glm-5.3、glm-5.2、happyhorse-1.1-i2v、happyhorse-1.1-t2v、happyhorse-1.1-r2v、happywan、decision-model
+- 个人版与团队版共同支持：auto、qwen4-max、qwen4-35b-a3b、qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.6-flash、qwen-image-3.0-pro、qwen-image-3.5、qwen-audio-3.0-tts-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-asr-flash、wan2.7-image、wan2.7-image-pro、wan3.0-video、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、glm-5.4、glm-5.3、glm-5.2、happyhorse-1.1-i2v、happyhorse-1.1-t2v、happyhorse-1.1-r2v、happywan、decision-model
 - 团队版额外支持：qwen3.6-plus、qwen-image-2.0、qwen-image-2.0-pro、kimi-k3.1-pro、kimi-k2.7-code（2027-01-01 下线）、kimi-k2.6（2027-01-01 下线）、kimi-k2.5、glm-5.1、glm-5、MiniMax-M2.5（2027-01-01 下线）
 
 ##### 模型价格与规格（个人版与团队版共用）
@@ -194,6 +194,7 @@
 - deepseek-v4.1-flash-1214（推理模型、视觉理解、文本生成）：上下文窗口 1,000,000 tokens、单次输出上限 65,536 tokens，OpenCode 与 OpenClaw 接入配置包含该模型；按量计费与 deepseek-v4.1-flash 相同——华北 2（北京）与全球部署忙时输入 2 元 / 闲时 1 元、忙时输出 8 元 / 闲时 4 元每百万 Token，华北 2（北京）含 100 万 Token 免费额度；国际部署忙时输入 2.188 元 / 闲时 1.094 元、忙时输出 8.75 元 / 闲时 4.375 元每百万 Token；上下文缓存命中按输入单价的 2% 计费
 - qwen4-max（推理、视觉理解、文本生成）：上下文 1,000,000 tokens；非思考模式单次输出上限 131,072 tokens，思考与最终回答合计上限 262,144 tokens，默认 `reasoning_effort=high`、`thinking_budget=131072`。按量计费输入 **10** 元、输出 **30** 元每百万 Token（中国站全球部署，华北2（北京）免费额度 100 万 Token；国际部署与美国（弗吉尼亚）部署均为 10.938 / 32.813 元），缓存创建（5 分钟）12.5 元、创建（1 小时）20 元、显式与隐式缓存命中 0.5 元每百万 Token（国际与美国（弗吉尼亚）部署均为 13.672 / 21.875 / 0.547 元），缓存单价不按标准输入单价的固定比例计算
 - qwen4-35b-a3b（推理模型、视觉理解、文本生成）：上下文窗口 1,000,000 tokens、单次输出上限 262,144 tokens，支持文本与图片输入；OpenCode 与 OpenClaw 接入配置包含该模型；按量计费输入 **0.4 元**、输出 **2.4 元**每百万 Token（华北 2（北京）与全球部署，华北 2（北京）含 100 万 Token 免费额度），国际部署输入 **0.438 元**、输出 **2.625 元**每百万 Token，支持上下文缓存折扣
+- qwen-image-3.5（图片生成，支持持续编辑与透明背景输出）：按输入与输出图像张数计费——1K 输入 **0.05 元/张**、输出 **0.08 元/张**，2K 输出 **0.16 元/张**；华北 2（北京）输入和输出合计 **10 张**免费额度（有效期自开通百炼/模型发布/申请通过之日起 90 天内，以较晚者为准），其他地域无免费额度；国际部署 1K 输入 **0.058334 元/张**、输出 **0.087501 元/张**，2K 输出 **0.175002 元/张**
 - decision-model（领域模型 - 决策模型，文本生成、视觉理解）：调用消耗 Credits，按量计费输入 **0.3 元**每百万 Token（新加坡部署 **0.306 元**），华北2（北京）另有 **100 万 Token** 免费额度
 - 限时夜间折扣（每晚 22:00–次日 08:00）：qwen3.8-max、qwen3.8-flash 的 Credits 消耗 4 折
 - 限时空闲时段折扣：UTC+8 周一至周五 9:00–12:00、14:00–18:00 为高峰时段，其余时段为空闲时段，周末（含调休补班的周末）及中国法定节假日全天为空闲时段；调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash 的 Credits 消耗享 5 折
@@ -571,6 +572,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2026/12/30：阿里云百炼 **Token Plan 个人版与团队版**的支持模型新增 **qwen-image-3.5**（图片生成，支持持续编辑与透明背景输出）：按输入与输出图像张数计费——1K 输入 **0.05 元/张**、输出 **0.08 元/张**，2K 输出 **0.16 元/张**；华北 2（北京）输入和输出合计 **10 张**免费额度（有效期自开通百炼/模型发布/申请通过之日起 90 天内，以较晚者为准），其他地域无免费额度；国际部署 1K 输入 **0.058334 元/张**、输出 **0.087501 元/张**，2K 输出 **0.175002 元/张**。两版套餐的档位价格、Credits 额度、用量包、坐席价格、夜间折扣与空闲时段五折名单及其余支持模型均未变
 
 - 2026/12/30：火山方舟 **Agent Plan 个人版**新增语音模型 **doubao-seed-audio-1.5**（支持文本、图片、音频、视频输入），Large、Max 两档提供，Small、Medium 不支持；AFP 抵扣系数按任务类型区分——文生音频 500 AFP/分钟、多模态参考生音频（输入不含视频）500 AFP/分钟、多模态参考生音频（输入包含视频）3000 AFP/分钟、视频翻配 2000 AFP/分钟、音频分轨 175 AFP/分钟；多模态参考生音频与视频翻配按输出音频时长（分钟）× 抵扣系数计算，音频分轨按音轨数 × 单条音轨时长 × 抵扣系数计算。四档套餐的档位、价格与 AFP 额度，其余模型的抵扣系数与模型库，以及 Coding Plan 的档位、价格和支持模型名单均未变
 
