@@ -366,7 +366,7 @@
 （DeepSeek 高峰时段为 UTC 周一至周五 01:00–04:00 与 06:00–10:00。）
 
 - 决策模型与向量化模型：两类模型按目录价计费、不享 Go 折扣，月额度与其价格等值——Go \$10、Go Plus \$40、Go Teams \$15（比 Go 高 5 美元）；请求无需 `x-opencode-session` 会话头，任意客户端（如 RAG 库、记忆服务或脚本）均可直接用 Go 密钥调用
-    - 决策模型针对 `state` 回答结构化问题、不生成文本，接入点为 System One `https://opencode.ai/inference/go/systemone/v1/systemone`（OpenAI Decisions 格式为 `https://opencode.ai/inference/go/openai/v1/decisions`），输出均免费；每 1M tokens 输入 / 缓存读取 / 缓存写入：Jev 1.14（`jev-1.14`）\$0.042；Jev 1.16（`jev-1.16`）\$0.021（限时 5 折，原价 \$0.042，优惠截至 2026-12-31）；Gemini Decision 1（`gemini-decision-1`）\$0.10；GPT 6 Luna Decision（`gpt-6-luna-decision`）≤272K tokens 为 \$0.10 / \$0.01 / \$0.125，>272K tokens 为 \$0.20 / \$0.02 / \$0.25
+    - 决策模型针对 `state` 回答结构化问题、不生成文本，接入点为 System One `https://opencode.ai/inference/go/systemone/v1/systemone`（OpenAI Decisions 格式为 `https://opencode.ai/inference/go/openai/v1/decisions`），输出均免费；每 1M tokens 输入 / 缓存读取 / 缓存写入：Jev 1.14（`jev-1.14`）\$0.042；Jev 1.16（`jev-1.16`）\$0.042；Gemini Decision 1（`gemini-decision-1`）\$0.10；GPT 6 Luna Decision（`gpt-6-luna-decision`）≤272K tokens 为 \$0.10 / \$0.01 / \$0.125，>272K tokens 为 \$0.20 / \$0.02 / \$0.25
     - 向量化模型接入 OpenAI Embeddings API `https://opencode.ai/inference/go/openai/v1/embeddings`，请求另支持 `dimensions` 与 `encoding_format`；每 1M 输入 tokens：text-embedding-3-small（`text-embedding-3-small`）\$0.02、Qwen3 Embedding 8B（`qwen3-embedding-8b`）\$0.01、Gemini Embedding 2（`gemini-embedding-2`）\$0.20
 - 客户端要求：请求需携带会话头 `x-opencode-session` 以便路由与提示缓存优化（决策模型与向量化模型除外）；官方列出已验证客户端（Hermes、Claude Code、Codex、ZCode、Pi、jcode、OpenClaw、Kilo Code CLI、MiMo Code，其中 OpenClaw 的浏览器登录需 2026.11.7 或更高版本，MiMo Code 需 v0.1.16 或更高版本）与已知有问题的客户端（DeepSeek Harness、GitHub Copilot Chat、Kimi Code）
 - 受限模型与隐私：默认阻止会在请求数据上训练的付费端点、允许区域为欧洲与美国，未保存隐私设置的工作区对中国区请求额外允许 Global；DeepSeek V4.1 Flash 1214 与 V4 Pro 需由 owner / admin 在 Settings › Privacy 的 Regions 中选 Global；Gemini 4 Argon 不使用请求数据训练，其请求数据为滥用监控保留最多 55 天（依据 Google Gemini API 条款），不受该开关限制；Beam Contributor 需开启「Allow paid endpoints that train on request data」，以允许使用提示词与补全结果训练模型换取免费，数据保留 30 天（依据 Reflection 服务条款）；Iceman Contributor Free 以允许使用提示词与补全结果改进模型换取限时免费，数据保留标注为 Not ZDR；LongCat 2.5 托管于中国，同样需在 Regions 中选 Global，Model training 为 Not used、数据保留 0 天；Hy4.1 flash 不用于训练（Model training 为 Not used）、数据保留 0 天；Kimi K3.2 Flash 数据保留 0 天；SubQ Savant 1.5 与 SubQ Savant 1.4 不使用请求数据训练模型，数据保留 30 天，被标记为安全审查的内容可能保留更久；Muse Ember 1.1 同样不用于训练（Model training 为 Not used），数据保留 30 天，可用地区限于 Meta 地理使用政策（Geographic Use Policy）允许的范围
@@ -572,6 +572,8 @@
 | [Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)                  | 397B | 17B            | 是  |
 
 ## 更新历史
+
+- 2027/01/01：OpenCode Go 的决策模型 **Jev 1.16**（`jev-1.16`）限时 5 折结束，输入价格由 \$0.021 恢复为 **\$0.042**（每 1M tokens），输出仍免费，与 Jev 1.14 相同；三档套餐价格、其余模型的 token 价格与月额度均未变
 
 - 2027/01/01：Command Code 的 **Gemini 3.8 Flash** 与 **Gemini 3.7 Flash**（均 1M 上下文，GOAT 与 Pro 档）限时月额度提升结束，月额度恢复为常规值——GOAT 由 \$40 恢复为 **\$20**，Pro 由 \$50 恢复为 **\$30**；预估请求数（5 小时 / 周 / 月）相应回落，GOAT 的 Gemini 3.8 Flash 与 Gemini 3.7 Flash 均由 784 / 1,960 / 3,920 降至 **392 / 980 / 1,960**，Pro 的两款模型均由 980 / 2,450 / 4,900 降至 **588 / 1,470 / 2,940**。两款模型的 token 价格不变（每 1M tokens 输入 \$1.50 / 输出 \$7.50 / 缓存读取 \$0.15，Gemini 3.7 Flash 另有缓存写入 \$0.08334）；各套餐价格（Go \$1、GOAT \$10、Pro \$20、Max \$100、MOAT \$10 每月）、模型库（122 款）与其余模型的 token 价格、月额度均未变
 
